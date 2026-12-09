@@ -34,7 +34,7 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 
 ## A shared package of standards and checks
 
-![](figures/logo-epiawarepackagetools.png){.absolute top="-20" right="0" width="110"
+![](figures/logo-epiawarepackagetools.png){.absolute top="-40" right="0" width="170"
 fig-alt="EpiAwarePackageTools.jl hex logo"}
 
 :::: {.columns}
