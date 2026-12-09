@@ -2,18 +2,19 @@
 
 :::: {.columns}
 ::: {.column width="42%"}
-![](figures/optimise-loop.png){width="80%" fig-align="center"
-fig-alt="Agents write new code. Independent tests check it matches a
-reference set of R, Julia and Stan packages, runs on the GPU, and is
-faster. Failures go back to the agents. A dashed arrow from the agents to
-the tests is crossed out: reward hacking is blocked, as the agents can't
-change the tests. Code that passes goes to main."}
-:::: {.cbox .teal}
+:::: {.cbox .teal style="font-size: 0.72em;"}
 - Porting is so easy as we can test against known code. Existing
   packages are a reference set
 - Getting something working on a GPU is a good target. So is run time
 - But we need rigid, independent testing, as agents try and reward hack
 ::::
+
+![](figures/optimise-loop.png){width="100%"
+fig-alt="Agents write new code. Independent tests check it matches a
+reference set of R, Julia and Stan packages, runs on the GPU, and is
+faster. Failures go back to the agents. A dashed arrow from the agents to
+the tests is crossed out: reward hacking is blocked, as the agents can't
+change the tests. Code that passes goes to main."}
 :::
 ::: {.column width="58%"}
 ![](figures/recurrences-benchmarks-relative.svg){width="100%"

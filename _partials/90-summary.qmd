@@ -2,21 +2,21 @@
 
 ::::: {.summary-list}
 :::: {.sitem .teal}
-[🔁]{.emoji} **Pick the loop for the project**
+[🔁]{.emoji} **Multiple workflows. Different projects likely need different ones**
 ::::
 :::: {.sitem .brick}
 [💡]{.emoji} **Yeah, we can all do some cool stuff now**
 ::::
 :::: {.sitem .slate}
-[📐]{.emoji} **Good docs for people. Point agents at them**
+[👀]{.emoji} **Odd bugs are hard to spot. Inspect the results visually**
 ::::
 :::: {.sitem .teal}
-[🗺️]{.emoji} **Follow a workflow**
+[📐]{.emoji} **Good docs for people. Point agents at them**
 ::::
 :::: {.sitem .brick}
-[🎯]{.emoji} **Set targets with independent tests**
+[🗺️]{.emoji} **Follow a workflow**
 ::::
 :::: {.sitem .slate}
-[✋]{.emoji} **Say no**
+[🎯]{.emoji} **Set targets with independent tests**
 ::::
 :::::

@@ -106,3 +106,8 @@ In the order I sent them.
 1. Add to what I noticed for Ebola outbreak size: very odd bugs, hard to spot, but visual inspection of the results seems to work quite well.
 1. In the examples the colour scheme is off, with repeated boxes on some pages.
 1. Cut "Leave it at that".
+1. The EpiAwarePackageTools schematic should use one of the new factory schematics as part of it.
+1. Add second to last on skills: I really like skills loaded with hooks to guide behaviour at certain times, like during a pull request.
+1. The optimisation loops slide has broken and is overly empty and weird.
+1. "Pick the loop for the project" is still vague. Multiple workflows; different projects likely require different ones.
+1. Try and get the summary points from our deck, in the order of the deck.

@@ -437,11 +437,11 @@
 <path clip-rule="nonzero" d="M 568 541 L 984 541 L 984 543 L 568 543 Z M 568 541 "/>
 </clipPath>
 </defs>
-<rect x="-100" y="-74" width="1200" height="888" fill="rgb(98.431373%, 98.039216%, 96.862745%)" fill-opacity="1"/>
-<path fill-rule="nonzero" fill="rgb(98.431373%, 98.039216%, 96.862745%)" fill-opacity="1" d="M 79 220 L 495 220 L 495 43 L 79 43 Z M 79 220 "/>
-<path fill-rule="nonzero" fill="rgb(98.431373%, 98.039216%, 96.862745%)" fill-opacity="1" d="M 568 220 L 984 220 L 984 43 L 568 43 Z M 568 220 "/>
-<path fill-rule="nonzero" fill="rgb(98.431373%, 98.039216%, 96.862745%)" fill-opacity="1" d="M 79 585 L 495 585 L 495 408 L 79 408 Z M 79 585 "/>
-<path fill-rule="nonzero" fill="rgb(98.431373%, 98.039216%, 96.862745%)" fill-opacity="1" d="M 568 585 L 984 585 L 984 408 L 568 408 Z M 568 585 "/>
+<rect x="-100" y="-74" width="1200" height="888" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 79 220 L 495 220 L 495 43 L 79 43 Z M 79 220 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 568 220 L 984 220 L 984 43 L 568 43 Z M 568 220 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 79 585 L 495 585 L 495 408 L 79 408 Z M 79 585 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 568 585 L 984 585 L 984 408 L 568 408 Z M 568 585 "/>
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(89.411765%, 88.235295%, 84.705883%)" stroke-opacity="1" stroke-miterlimit="1.154701" d="M 79 193.472656 L 495 193.472656 "/>
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(89.411765%, 88.235295%, 84.705883%)" stroke-opacity="1" stroke-miterlimit="1.154701" d="M 79 133.863281 L 495 133.863281 "/>
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(89.411765%, 88.235295%, 84.705883%)" stroke-opacity="1" stroke-miterlimit="1.154701" d="M 79 88.769531 L 495 88.769531 "/>

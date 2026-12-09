@@ -187,5 +187,6 @@ card(ax, 4.5, 0.95, ["main"], INK, w=0.95)
 tick(ax, 4.9, 1.2)
 
 out = ROOT / "figures" / "optimise-loop.png"
-fig.savefig(out, dpi=150, facecolor="white")
+fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+            pad_inches=0.1)
 print(f"wrote {out}")
