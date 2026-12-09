@@ -41,6 +41,8 @@ format:
 
 # 3. Lessons learnt
 
+{{< include _partials/35-what-worked.qmd >}}
+
 {{< include _partials/40-template.qmd >}}
 
 {{< include _partials/50-workflow.qmd >}}

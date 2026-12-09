@@ -1,0 +1,44 @@
+## What worked and what didn't
+
+:::: {.columns}
+::: {.column width="50%"}
+:::: {.cbox .teal}
+**What worked**
+
+- Agreeing the API contract and the optimisation loops before I left,
+  then letting agents work to them for weeks
+- A template with benchmarks and tests. I mostly believe the
+  performance claims
+- Reviewing our paper plan against the code, again and again
+- A separate review loop for the API and docs, complaining until it
+  felt right
+- Saying no, such as to tuning the simulations to the test data
+::::
+:::
+::: {.column width="50%"}
+:::: {.cbox .brick}
+**What didn't**
+
+- Agents write a lot of complex code, quickly, and not the way a person
+  would. It is hard to review
+- When stuck they reach for shortcuts, such as another method or
+  dropping the delays
+- Robots do like a spurious issue
+- Supporting many backends needed many workarounds and burnt many
+  tokens
+- Choices about the models, such as the noise model, still needed me
+::::
+:::
+::::
+
+::: {.steers}
+"No grid changes" ·
+"Remove all work on this from main and close the investigation" ·
+"Scoring is bursty so we don't need to sit on the GPU?"
+:::
+
+::: {.attribution}
+[ComposableRecurrences.jl blog post](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+· [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+· [How I am LLM](https://samabbott.co.uk/MunsterHowILLM/)
+:::

@@ -1,140 +1,45 @@
-## How I steered the agents on fine-tuning
-
-<!-- CHECK: the 15, 17 and 22 November steers (fixed grid with no agent
-loop tuning it to Germany, report the last checkpoint, one Snakemake
-workflow) come from the agents' notes of decisions Sam took in
-conversation, not from GitHub. The grid did change later for realism
-(#1399, 2 December); "No grid changes" (#1123) was about fixing the
-Ebola results. 3 hours against 10 minutes is a validation-loss shard on
-archie's CPU against an M4 Max (workflow/README.md); confirm the M4 Max
-figure is on its GPU. -->
+## Benefits of optimisation loops
 
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**What I asked for**
+**Good targets**
 
-- A grid of simulated outbreaks from our epinowcast port in PyRenew,
-  fixed once I approved it and never tuned to the German data
-- Compare with the zero-shot model, with and without delays, and with a
-  simple nowcast adjustment
-- Everything runs in one workflow
-::::
-:::: {.cbox .slate}
-**What agents did**
-
-- Implemented all of it: simulation, fine-tuning, scoring and reports
-- Reviewed our paper plan against the code, again and again, and fixed
-  where they drifted apart
-- Optimised fine-tuning and scoring on a GPU. Scoring went from about 3
-  hours to about 10 minutes
+- Porting is easy, as we can test against known code. Existing packages
+  are a reference set
+- Getting something working on a platform, such as a GPU
+- Run time
 ::::
 :::: {.cbox .brick}
-**Where I said no to the agents**
+**What they need**
 
-- Making the simulated grid exactly like our test scenarios
-- When we hit problems, cheating by using another nowcasting method,
-  dropping delays or otherwise simplifying the problem
+- Rigid, independent tests, as agents try to reward hack
+- Lots of infrastructure, independent of the agents, to channel their
+  behaviour
+::::
+:::: {.cbox .slate}
+**In our examples**
+
+- The PyRenew port and baseline nowcast, tested against our R packages
+- Fine-tuning scoring on a GPU, from about 3 hours to about 10 minutes
+- ComposableRecurrences against hand-written loops, on CPU and GPU
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/finetune-steers.png){width="100%"
-fig-alt="Nine steers from 15 November to 5 December 2026, coloured by
-kind. Design, a fixed simulation grid I approve with no agent tuning
-it, report the last checkpoint and never pick on real data, validation
-simulations and a true held-out set, one workflow with no side scripts,
-and check Chronos-2's claim that it learns how places relate. Said no,
-no grid changes to fix the Ebola results, and drop the imputed weekly
-releases. Compute, score checkpoints on the GPU, and scoring is bursty
-so do not hold a GPU for it."}
-
-::: {.steers}
-"No grid changes" ·
-"Remove all work on this from main and close the investigation" ·
-"Scoring is bursty so we don't need to sit on the GPU?"
-:::
-
-::: {.attribution}
-[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-issues [#408](https://github.com/seabbs/bdbv-hub-modelling/issues/408),
-[#1114](https://github.com/seabbs/bdbv-hub-modelling/issues/1114),
-[#1123](https://github.com/seabbs/bdbv-hub-modelling/issues/1123),
-[#1141](https://github.com/seabbs/bdbv-hub-modelling/issues/1141) and
-pull requests
-[#1277](https://github.com/seabbs/bdbv-hub-modelling/pull/1277),
-[#1496](https://github.com/seabbs/bdbv-hub-modelling/pull/1496),
-read 6 December 2026
-:::
-:::
-::::
-
-## How I steered the agents on ComposableRecurrences
-
-![](figures/logo-composablerecurrences.png){.absolute top="-40" right="0" width="170"
-fig-alt="ComposableRecurrences.jl hex logo"}
-
-:::: {.columns}
-::: {.column width="34%"}
-::::: {.stack-grid}
-:::: {.cbox .teal}
-**The contract**
-
-- I set up the API contract and the optimisation loops before I left
-- Match or beat a hand-written loop on every backend, and keep only the
-  custom adjoints that earn their place
-::::
-:::: {.cbox .slate}
-**How it ran**
-
-- Mostly from my phone whilst taking trains from northern to southern
-  Japan
-- A single cloud agent, instructed to spin up others as needed
-- TDD and a GitHub review workflow, with seabbs-review-bot reviewing
-  their pull requests
-::::
-:::: {.cbox .brick}
-**CPU and GPU**
-
-- Getting the same model code to run well on both CPU and GPU was
-  another optimisation loop
-- I expect adapting model code for different backends to be a common
-  use of LLMs
-::::
-:::: {.cbox .grey}
-**Then a review loop**
-
-- I worked through the docs and code complaining about the API,
-  inconsistencies and a general lack of good vibes
-- The agents ironed these out without impacting performance
-::::
-:::::
-:::
-::: {.column width="66%"}
-::::: {.columns}
-:::: {.column width="30%"}
-![](figures/recurrences-japan.png){width="100%"
-fig-alt="A map of Japan with a dashed line along the main rail corridor
-from Sapporo in the north to Nagasaki in the south west. An inset gives
-changes merged each day from 30 September to 28 October 2026, Japan
-time, with none at weekends."}
-::::
-:::: {.column width="70%"}
 ![](figures/recurrences-benchmarks-relative.svg){width="100%"
 fig-alt="Runtime relative to the robot-written CPU baseline, with CPU
 timings on the left and GPU timings on the right. The top panels show
 the log likelihood and the bottom panels show its gradient. Values below
 1x are faster than the baseline."}
-::::
-:::::
 
 ::: {.attribution}
-[Blog post](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+ComposableRecurrences.jl runtime relative to robot-written gradients ·
+[performance page](https://composablerecurrences.epiaware.org/stable/performance/)
 · targets
 [#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
-[#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
-[performance page](https://composablerecurrences.epiaware.org/stable/performance/)
+[#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54)
 :::
 :::
 ::::
