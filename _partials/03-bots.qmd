@@ -1,0 +1,31 @@
+## How my two GitHub bots run
+
+![](figures/how-bots.png){width="80%" fig-align="center"
+fig-alt="Two pipelines, each headed by its bot's avatar. The seabbs-bot
+worker runs every six hours. A
+cloud session with Opus reads bot-worker.md, a scan script decides that
+only Sam's tags are tasks, subagents take one task each on a branch with
+a pull request, and it reports what it did and what needs Sam. The
+seabbs-review-bot runs hourly in the cloud. A Sonnet driver reads
+bot-reviewer.md, review-bot.sh applies gates in bash and picks the pull
+requests, a Sonnet reviewer with read-only tools and no token reads each
+one inside a bwrap sandbox, and the script posts as the app after the
+reviewer exits."}
+
+:::: {.columns}
+::: {.column width="50%"}
+- Each run is told to read a prompt file and follow it
+- The prompt files are public, in git
+:::
+::: {.column width="50%"}
+- Simple checks are code. The model is only used for judgement
+- The model that reads a diff never holds a credential
+:::
+::::
+
+::: {.attribution}
+[dotfiles/cloud](https://github.com/seabbs/dotfiles/tree/main/cloud)
+`README.md` and `routines/*.json` ·
+[scripts/bot-common.sh](https://github.com/seabbs/dotfiles/blob/main/scripts/bot-common.sh)
+:::
+

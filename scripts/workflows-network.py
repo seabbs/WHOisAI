@@ -57,7 +57,7 @@ def bubble(ax, x, y, colour, tail, w=0.62, h=0.3):
 
 def tick(ax, x, y, colour=TEAL, r=0.13):
     ax.add_patch(plt.Circle((x, y), r, color=colour, zorder=8))
-    ax.text(x, y - 0.005, "✓", ha="center", va="center", fontsize=10,
+    ax.text(x, y - 0.005, "✓", ha="center", va="center", fontsize=12,
             color="white", fontweight="bold", zorder=9)
 
 
@@ -70,7 +70,7 @@ def card(ax, x, y, lines, colour, w=0.95):
                                 zorder=3))
     for k, s in enumerate(lines):
         ax.text(x, y + h / 2 - 0.2 - 0.2 * k, s, ha="center", va="center",
-                fontsize=9, color=colour, fontweight="bold", zorder=4)
+                fontsize=12, color=colour, fontweight="bold", zorder=4)
 
 
 def arrow(ax, p, q, colour, rad=0.0, lw=2, ls="-"):
@@ -95,7 +95,7 @@ def crowd(ax, x, y, n=4, seed=0):
         avatar(ax, bot, px, py, 0.26, SLATE, alpha=0.85)
 
 
-W, ROW = 16, 2.3
+W, ROW = 12.3, 2.2
 fig = plt.figure(figsize=(12.5, 12.5 * 3 * ROW / W))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -103,7 +103,7 @@ ax.set_ylim(0, 3 * ROW)
 ax.set_aspect("equal")
 ax.axis("off")
 
-XS = [3.75, 6.85, 9.95, 13.05]
+XS = [3.25, 5.8, 8.35, 10.9]
 rows = [
     ("Person in\nthe loop", TEAL,
      ["I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
@@ -123,10 +123,10 @@ for r, (name, colour, steps) in enumerate(rows):
                                 boxstyle="round,pad=0,rounding_size=0.18",
                                 facecolor="white", edgecolor=colour, lw=2.4,
                                 zorder=0))
-    ax.text(1.25, y0 + ROW / 2, name, ha="center", va="center",
-            fontsize=15, color=colour, fontweight="bold", linespacing=1.2)
+    ax.text(1.2, y0 + ROW / 2, name, ha="center", va="center",
+            fontsize=19, color=colour, fontweight="bold", linespacing=1.2)
     for k, s in enumerate(steps):
-        ax.text(XS[k], y0 + 0.42, s, ha="center", va="center", fontsize=11,
+        ax.text(XS[k], y0 + 0.4, s, ha="center", va="center", fontsize=14,
                 color=colour, fontweight="bold" if k == 3 else None,
                 linespacing=1.2)
         if k < 3:
