@@ -1,4 +1,4 @@
-## How my two GitHub bots run
+## Meet my agents
 
 ![](figures/how-bots.png){width="80%" fig-align="center"
 fig-alt="Two pipelines, each headed by its bot's avatar. The seabbs-bot
