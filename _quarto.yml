@@ -10,7 +10,7 @@ website:
     A 15 minute talk on what works when working with AI agents, for the
     Open Agent Skills Hackathon, Berlin.
     Sam Abbott.
-  site-url: "https://samabbott.co.uk/WhoisAI"
+  site-url: "https://samabbott.co.uk/WHOisAI"
   repo-url: "https://github.com/seabbs/WhoisAI"
   favicon: figures/sam.jpg
   search: false

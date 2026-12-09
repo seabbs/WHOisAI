@@ -134,9 +134,10 @@ for r, (name, colour, steps) in enumerate(rows):
     yc = y0 + ROW * 0.6
     ax.text(1.15, y0 + ROW / 2 + 0.1, name, ha="center", va="center",
             fontsize=20, color=colour, fontweight="bold", linespacing=1.15)
-    if r:
-        ax.plot([0.2, W - 0.2], [y0 + ROW, y0 + ROW], color="#d1d5db",
-                lw=1.5, zorder=0)
+    tint = {TEAL: "#e8f1f5", SLATE: "#eef0f7", BRICK: "#f8ecea"}[colour]
+    ax.add_patch(FancyBboxPatch((0.1, y0 + 0.08), W - 0.2, ROW - 0.16,
+                                boxstyle="round,pad=0,rounding_size=0.25",
+                                facecolor=tint, edgecolor="none", zorder=-1))
     for k, s in enumerate(steps):
         ax.text(XS[k], y0 + 0.4, s, ha="center", va="center", fontsize=14,
                 color=colour, fontweight="bold" if k == 4 else None,

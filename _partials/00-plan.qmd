@@ -5,17 +5,13 @@
 1. Ways of working with agents
 2. Some example projects
 3. Lessons learnt
-    - What worked and what didn't
-    - Constrain agents with a template
-    - Constrain agents with a workflow
-    - Give agents a target to optimise against
 4. Summary
 :::
 ::: {.column width="32%"}
 ![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
 
 ::: {.attribution}
-[samabbott.co.uk/WhoisAI][talk]
+[samabbott.co.uk/WHOisAI][talk]
 
 Open Agent Skills Hackathon, Berlin.
 :::

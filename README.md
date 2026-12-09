@@ -4,7 +4,7 @@ A 15 minute talk on what works when working with AI agents in infectious disease
 Sam Abbott, London School of Hygiene & Tropical Medicine.
 10 December 2026, Berlin.
 
-Rendered: [samabbott.co.uk/WhoisAI](https://samabbott.co.uk/WhoisAI)
+Rendered: [samabbott.co.uk/WHOisAI](https://samabbott.co.uk/WHOisAI)
 
 ## Building
 

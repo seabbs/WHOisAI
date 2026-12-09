@@ -136,7 +136,7 @@ If you have any ideas, please get in touch at
 [recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
 [hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
 [epidisttree]: https://github.com/epinowcast/epidisttree
-[talk]: https://samabbott.co.uk/WhoisAI/
+[talk]: https://samabbott.co.uk/WHOisAI/
 [munster]: https://samabbott.co.uk/MunsterHowILLM/
 [note]: https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/
 [bdbv-hub]: https://samabbott.co.uk/bdbv-hub-modelling/

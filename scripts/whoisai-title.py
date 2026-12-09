@@ -4,11 +4,13 @@
 Usage:
     ./scripts/whoisai-title.py
 
-Sam talks to seabbs-bot, with seabbs-review-bot beside it reviewing. Three
-chips above them, docs, workflow and target, constrain the bot. The bot
-hands work to a crowd of agents, which feed the talk's four examples: the
-Ebola outbreak size model, the Ebola hub port, fine-tuning, and
-ComposableRecurrences.
+Sam, with his issues, talks to seabbs-bot, and seabbs-review-bot ticks off
+the work. The bot hands work to a crowd of agents that run between two
+rails, independent infrastructure labelled docs, workflow, tests and
+targets. The crowd feeds the talk's four examples, each arrow coloured by
+how the project is run: teal for a person in the loop, slate for a
+twilight factory and brick for a dark factory. Text is set in Alata, the
+heading font of samabbott.co.uk, fetched from Google Fonts.
 Coastlines are Natural Earth 1:50m admin 0 countries (public domain).
 Writes figures/whoisai-title.png at 2000 by 484 pixels.
 """
@@ -30,7 +32,23 @@ TEAL = "#1f6f8b"
 SLATE = "#4a5899"
 BRICK = "#b5432f"
 GREY = "#8a8f98"
-INK = "#333333"
+INK = "#1d2733"
+LINE = "#e4e1d8"
+
+
+def use_alata():
+    """Fetch Alata once and make it the default font."""
+    from matplotlib import font_manager
+    url = ("https://raw.githubusercontent.com/google/fonts/main/ofl/alata/"
+           "Alata-Regular.ttf")
+    path = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
+    if not path.exists():
+        urllib.request.urlretrieve(url, path)
+    font_manager.fontManager.addfont(str(path))
+    plt.rcParams["font.family"] = "Alata"
+
+
+use_alata()
 BOTS = ["seabbs-bot.jpg", "seabbs-review-bot.jpg"]
 W, H = 16, 3.872  # axes units, matching the 2000 by 484 pixel image
 
@@ -70,7 +88,7 @@ def box(ax, x, y, w, h, text, colour, size=11, fill="white"):
                                 facecolor=fill, edgecolor=colour, lw=2,
                                 zorder=3))
     ax.text(x, y, text, ha="center", va="center", fontsize=size,
-            color=colour, fontweight="bold", zorder=4)
+            color=colour, fontweight="normal", zorder=4)
 
 
 def arrow(ax, p, q, colour=TEAL, rad=0.0, scale=12, lw=1.8):
@@ -81,8 +99,8 @@ def arrow(ax, p, q, colour=TEAL, rad=0.0, scale=12, lw=1.8):
 
 
 def label(ax, x, text):
-    ax.text(x, 0.1, text, ha="center", va="center", fontsize=12,
-            color=INK, fontweight="bold")
+    ax.text(x, 0.18, text, ha="center", va="center", fontsize=12,
+            color=INK, fontweight="normal")
 
 
 def outbreak(ax, cx):
@@ -108,7 +126,7 @@ def outbreak(ax, cx):
 def porting(ax, cx):
     """Julia, Stan and R models flowing into one Python model."""
     for k, name in enumerate(["Julia", "Stan", "R"]):
-        y = 1.42 - k * 0.48
+        y = 1.5 - k * 0.47
         box(ax, cx - 0.65, y, 0.72, 0.34, name, SLATE)
         arrow(ax, (cx - 0.26, y), (cx + 0.2, 0.94), TEAL)
     box(ax, cx + 0.72, 0.94, 0.98, 0.42, "Python", TEAL, size=12)
@@ -175,29 +193,41 @@ ax.set_ylim(0, H)
 ax.set_aspect("equal")
 ax.axis("off")
 
-# Sam talks to seabbs-bot, and seabbs-review-bot reviews beside it.
-avatar(ax, "sam.jpg", 0.9, 0.9, 1.3, BRICK)
-avatar(ax, "seabbs-bot.jpg", 3.25, 1.05, 1.1, SLATE)
-bubble(ax, 1.9, 2.05, BRICK, (1.4, 1.55))
-bubble(ax, 3.05, 2.25, SLATE, (3.25, 1.7))
-avatar(ax, "seabbs-review-bot.jpg", 4.25, 0.42, 0.62, SLATE)
-ax.add_patch(plt.Circle((4.53, 0.66), 0.13, color=TEAL, zorder=8))
-ax.text(4.53, 0.655, "✓", ha="center", va="center", fontsize=10,
-        color="white", fontweight="bold", zorder=9)
+# Sam, with his issues, talks to seabbs-bot; the review bot ticks it off.
+avatar(ax, "sam.jpg", 0.9, 0.95, 1.3, BRICK)
+for k in range(3):
+    d = 0.07 * (2 - k)
+    ax.add_patch(FancyBboxPatch((0.25 + d, 2.25 + d), 0.95, 0.5,
+                                boxstyle="round,pad=0.02,rounding_size=0.08",
+                                facecolor="white", edgecolor=TEAL, lw=2,
+                                zorder=3 + k))
+ax.text(0.72, 2.5, "issues", ha="center", va="center", fontsize=12,
+        color=TEAL, zorder=7)
+ax.plot([0.9, 0.9], [1.65, 2.22], color=GREY, lw=1.6, ls="--", zorder=1)
+avatar(ax, "seabbs-bot.jpg", 3.0, 1.05, 1.1, SLATE)
+bubble(ax, 1.95, 2.0, BRICK, (1.45, 1.55))
+bubble(ax, 3.0, 2.3, SLATE, (3.0, 1.7))
+avatar(ax, "seabbs-review-bot.jpg", 4.05, 0.45, 0.62, SLATE)
+ax.add_patch(plt.Circle((4.33, 0.69), 0.13, color=TEAL, zorder=8))
+ax.text(4.33, 0.685, "✓", ha="center", va="center", fontsize=10,
+        color="white", fontfamily="DejaVu Sans", zorder=9)
 
-# Docs, a workflow and a target hold the bot in.
-for x, name, colour in [(0.75, "docs", TEAL), (2.15, "workflow", SLATE),
-                        (3.55, "target", BRICK)]:
-    box(ax, x, 3.3, 1.2, 0.42, name, colour, size=12)
-    arrow(ax, (x, 3.07), (3.2 + (x - 2.15) * 0.25, 2.55), colour,
-          scale=12, lw=1.6)
+# Two rails of independent infrastructure channel the agents.
+for y in (2.42, 3.62):
+    ax.plot([4.55, 15.8], [y, y], color=LINE, lw=5, solid_capstyle="round",
+            zorder=0)
+for x, y, name, colour in [(6.42, 3.62, "docs", TEAL),
+                           (9.45, 3.62, "workflow", SLATE),
+                           (7.17, 2.42, "tests", TEAL),
+                           (13.23, 2.42, "targets", BRICK)]:
+    box(ax, x, y, 1.05, 0.32, name, colour, size=11, fill="white")
 
 # The crowd of agents, talking to each other above the projects.
 rng = np.random.default_rng(3)
 pts = []
-for i, x in enumerate(np.linspace(4.7, 15.4, 15)):
-    y = 3.22 if i % 2 else 2.7
-    pts.append((x + rng.uniform(-0.1, 0.1), y + rng.uniform(-0.08, 0.08)))
+for i, x in enumerate(np.linspace(4.9, 15.5, 15)):
+    y = 3.22 if i % 2 else 2.82
+    pts.append((x + rng.uniform(-0.04, 0.04), y + rng.uniform(-0.04, 0.04)))
 pts = np.array(pts)
 for i in range(len(pts)):
     for j in range(i + 1, min(i + 3, len(pts))):
@@ -219,11 +249,14 @@ arrow(ax, (3.7, 1.55), pts[0] - (0.1, 0.25), SLATE, rad=-0.2, scale=16,
 centres = [6.1, 8.75, 11.4, 14.2]
 names = ["Ebola outbreak size", "Ebola hub port", "fine-tuning",
          "ComposableRecurrences"]
-for cx, draw, name, i in zip(centres, [outbreak, porting, finetune, japan],
-                             names, (1, 5, 9, 12)):
+loops = [TEAL, BRICK, SLATE, BRICK]
+for cx, draw, name, i, loop in zip(centres,
+                                   [outbreak, porting, finetune, japan],
+                                   names, (1, 5, 9, 12), loops):
     draw(ax, cx)
     label(ax, cx, name)
-    arrow(ax, (pts[i][0], pts[i][1] - 0.28), (cx, 1.75), TEAL)
+    arrow(ax, (pts[i][0], pts[i][1] - 0.28), (cx, 1.75), loop, lw=2.6,
+          scale=16)
 
 fig.savefig("figures/whoisai-title.png", dpi=160, transparent=True)
 print("wrote figures/whoisai-title.png")

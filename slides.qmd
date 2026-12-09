@@ -92,7 +92,7 @@ alt="sbfnk-review-bot avatar">sbfnk-review-bot</div>
 fig-alt="QR code to the talk page"}
 
 ::: {.attribution}
-[samabbott.co.uk/WhoisAI][talk]
+[samabbott.co.uk/WHOisAI][talk]
 
 Thank you to Sebastian Funk ·
 LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
@@ -103,7 +103,7 @@ LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
 :::
 ::::
 
-[talk]: https://samabbott.co.uk/WhoisAI/
+[talk]: https://samabbott.co.uk/WHOisAI/
 [workflow]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [wf]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [bvd-repo]: https://github.com/epiforecasts/BVDOutbreakSize

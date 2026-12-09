@@ -89,7 +89,7 @@ models improve). -->
 <!-- CHECK: "fixes go back into the kit" in the figure is inferred from
 the kit's self-drift workflow and how it is used; confirm. -->
 
-## Skills that record how I work
+## Skills
 
 :::: {.columns}
 ::: {.column width="40%"}
