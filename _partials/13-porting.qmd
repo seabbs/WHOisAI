@@ -1,0 +1,49 @@
+## Porting our models into CDC's PyRenew
+
+![](figures/logo-epinowcast.png){.absolute top="-20" right="0" width="110"
+fig-alt="epinowcast hex logo"}
+
+<!-- CHECK: "something like our Julia model" is Sam's wording. The first
+PyRenew code came in as "Sync the PyRenew model code from the prototype"
+(27 October); where the prototype lived is not in this repo. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**The idea**
+
+- PyRenew is the Python package for renewal models from the US Centers
+  for Disease Control and Prevention (CDC)
+- Can an institute keep one code base and port in any method it wants?
+::::
+:::: {.cbox .slate}
+**What we ported**
+
+- Something like our Julia model
+- Reporting delays from epinowcast, our R and Stan package
+::::
+:::: {.cbox .brick}
+**How we checked**
+
+- The delay and baseline ports are tested against the original R
+  packages
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/bdbv-porting-ports.png){width="100%"
+fig-alt="Three coloured source boxes point into a PyRenew box labelled
+Python and JAX. BVDOutbreakSize in Julia and Turing.jl becomes the
+renewal model, something like it rather than line by line. epinowcast
+delays in R and Stan become the reporting delays, checked live against
+epinowcast in R. baselinenowcast in R becomes the baseline nowcast,
+checked against R fixtures."}
+
+::: {.attribution}
+[PyRenew](https://github.com/CDCgov/PyRenew) ·
+[epinowcast](https://package.epinowcast.org) ·
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+:::
+:::
+::::

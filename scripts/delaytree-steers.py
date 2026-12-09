@@ -2,12 +2,12 @@
 """Speed-up after each of Sam's steers on chronodist.
 
 Usage:
-    ./scripts/chronodist-steers.py
+    ./scripts/delaytree-steers.py
 
 The numbers are copied from the seabbs/chronodist pull requests and issues
 named on each row. All are the Ebola benchmark, 500 cases, max_delay = 60.
 Most are milliseconds per gradient; the root curve row is seconds per fit.
-Writes figures/chronodist-steers.png.
+Writes figures/delaytree-steers.png.
 """
 
 from pathlib import Path
@@ -15,7 +15,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent.parent
-out = root / "figures" / "chronodist-steers.png"
+out = root / "figures" / "delaytree-steers.png"
 
 # (steer, where, before, after, unit, adopted)
 steers = [

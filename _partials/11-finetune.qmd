@@ -1,0 +1,73 @@
+## Fine-tuning a time series foundation model on simulated outbreaks
+
+<!-- CHECK: the fine-tuning work first appears in bdbv-hub-modelling on
+13 November 2026 (paper skeleton, Figure 1); the dashboard of
+16 November already shows rounds r4 and "slots", so earlier work lived
+elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A foundation model is a neural network trained on very many time
+  series. It forecasts new ones with no setup
+- Fine-tuning trains it further on data from your problem
+- Chronos-2 can take other series as covariates, such as reporting
+  delays
+::::
+:::: {.cbox .slate}
+**What we did**
+
+- We simulate outbreaks, and how they are reported, with
+  [our PyRenew port](#porting-our-models-into-cdcs-pyrenew) from
+  the hub
+- We fine-tune Chronos-2 on them
+- We tell it which series belong together, such as one place's delays
+- Tested on past German COVID-19 data, and live for Ebola
+::::
+:::: {.cbox .brick}
+**Why we did it**
+
+- Foundation models were turning up in forecasting hubs
+- Mostly used zero-shot, or fed by improvised nowcasts
+- No one appeared to be passing reporting delays to these models
+::::
+:::: {.cbox .grey}
+**Where it came from**
+
+- "An outbreak-specific foundation model that handles data changing
+  over time is a project I would like to be involved in." September 2026
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-pipeline-inputs.png){width="100%"
+fig-alt="Top, five boxes in a row for the simulation layers, infections,
+observation, reporting delays, reporting system, and places and strata.
+Below, the model inputs for three places, C and its two children A and
+B. Each place has a target row, three lag rows of counts reported so
+far, and a 7-day sum row. A vertical line marks the last complete date,
+then a nowcast stretch where the lag rows fill in a staircase, then a
+forecast stretch."}
+
+::: {.attribution}
+Abbott et al., in preparation, Fine-tuning a time series foundation model
+on synthetic infectious disease surveillance data,
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/`, Fig. 1 A and B · Ansari et al. 2025, Chronos-2 ·
+[Kalahasti et al. 2026](https://doi.org/10.1016/j.epidem.2026.100916),
+Epidemics ·
+[FluSight](https://github.com/cdcepi/FluSight-forecast-hub) and
+[RespiCast](https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators)
+hubs · BDBV Modeling Hub metadata,
+[OHTJHU-BM](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/OHTJHU-BM.yml)
+and
+[ACCIDDA-insightcast](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/ACCIDDA-insightcast.yml)
+· Quote from my
+[VUB keynote](https://samabbott.co.uk/AIandIDVUB/keynote/slides.html#/foundation-time-series-models),
+September 2026
+:::
+:::
+::::

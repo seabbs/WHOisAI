@@ -1,0 +1,29 @@
+## Summary
+
+::::: {.summary-list}
+:::: {.sitem .teal}
+[💡]{.emoji} **Examples.** An outbreak size model, a fine-tuned foundation
+model and delaytree, with agents building the tools around each
+::::
+:::: {.sitem .slate}
+[🔁]{.emoji} **Patterns.** Person in the loop, twilight factory or dark
+factory, depending on the project
+::::
+:::: {.sitem .brick}
+[👀]{.emoji} **Never be the first reviewer.** Tests, checks and a review bot
+read agent output before you do
+::::
+:::: {.sitem .grey}
+[📐]{.emoji} **Constrain with a template.** Write good docs for people. Point
+agents at them. Leave it at that
+::::
+:::: {.sitem .teal}
+[🗺️]{.emoji} **Constrain with a workflow.** A structured workflow for the
+agent to follow
+::::
+:::: {.sitem .slate}
+[🎯]{.emoji} **Optimise against a set target.** Port the code, then test
+speed and GPU use. Gradients 2.6 to 3.7 times faster, scoring from about 3
+hours to about 10 minutes
+::::
+:::::

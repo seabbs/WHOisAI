@@ -1,0 +1,218 @@
+## How I steered the agents on delaytree
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What I asked for**
+
+- Marginalise the true dates, and compute only unique events, as had
+  worked so well in epidist
+- Reuse epidist and the analytical solutions in primarycensored
+- Follow the epidist approach, with formulas for every model component
+::::
+:::: {.cbox .slate}
+**How they worked**
+
+- One pull request per change, 144 in all
+- seabbs-review-bot reviewed them, and agents fixed what it found
+- Benchmarks and tests ran before each merge
+- I steered through comments on issues and pull requests
+::::
+:::::
+<!-- CHECK: "What I asked for" is from Sam's steer relayed by seabbs-bot
+on #46 (Sat 5 Dec 04:02, "From @seabbs: ... much faster"). #37 (closed
+form) was filed by the bot; #45 says it came from Sam's review on 5 Dec.
+Confirm the closed-form idea was Sam's. Analytical solutions: Sam on
+#83, and #74 notes the pmfs already use primarycensored's. -->
+<!-- CHECK: "per step" is ms per gradient, 35.1 to 2.49 at D = 60 (#64).
+100 times is min bulk ESS/s, 37 against 0.39, flat prior, 500 Ebola
+cases (#74). The 2 to 4 times is from #25 via #46. -->
+<!-- CHECK: the last bar is k = 3 as the default root curve (#245) after
+Sam questioned "he decided" on #244. Confirm this counts as a steer. The
+fast path is Sam's "curve that is actually constant" idea on #244;
+0% of Ebola rows qualified for smooth or monthly curves. -->
+:::
+::: {.column width="60%"}
+![](figures/delaytree-steers.png){width="100%"
+fig-alt="Bars show how many times faster delaytree became after each of
+six steers, on a log scale. Summing in closed form rather than day by day
+gave 14 times. Building lookups once gave 1.2 times, building each delay
+once 1.8 times and not repeating unchanged work 1.3 times. C++ functions
+from primarycensored gave 1.1 times and were not adopted. Questioning the
+slow default prior gave 3.8 times."}
+
+::: {.attribution}
+Ebola line list, 500 cases, maximum delay 60 days ·
+[epinowcast/delaytree](https://github.com/epinowcast/delaytree) issues
+[#46](https://github.com/epinowcast/delaytree/issues/46),
+[#143](https://github.com/epinowcast/delaytree/issues/143),
+[#162](https://github.com/epinowcast/delaytree/issues/162) and
+[#244](https://github.com/epinowcast/delaytree/issues/244), pull requests
+[#64](https://github.com/epinowcast/delaytree/pull/64),
+[#74](https://github.com/epinowcast/delaytree/pull/74),
+[#98](https://github.com/epinowcast/delaytree/pull/98),
+[#159](https://github.com/epinowcast/delaytree/pull/159),
+[#225](https://github.com/epinowcast/delaytree/pull/225) and
+[#245](https://github.com/epinowcast/delaytree/pull/245)
+:::
+:::
+::::
+
+## How I steered the agents on fine-tuning
+
+<!-- CHECK: the 15, 17 and 22 November steers (fixed grid with no agent
+loop tuning it to Germany, report the last checkpoint, one Snakemake
+workflow) come from the agents' notes of decisions Sam took in
+conversation, not from GitHub. The grid did change later for realism
+(#1399, 2 December); "No grid changes" (#1123) was about fixing the
+Ebola results. 3 hours against 10 minutes is a validation-loss shard on
+archie's CPU against an M4 Max (workflow/README.md); confirm the M4 Max
+figure is on its GPU. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What I asked for**
+
+- A grid of simulated outbreaks from our epinowcast port in PyRenew,
+  fixed once I approved it and never tuned to the German data
+- Compare with the zero-shot model, with and without delays, and with a
+  simple nowcast adjustment
+- Everything runs in one workflow
+::::
+:::: {.cbox .slate}
+**What agents did**
+
+- Implemented all of it: simulation, fine-tuning, scoring and reports
+- Reviewed our paper plan against the code, again and again, and fixed
+  where they drifted apart
+- Optimised fine-tuning and scoring on a GPU. Scoring went from about 3
+  hours to about 10 minutes
+::::
+:::: {.cbox .brick}
+**Where I said no to the agents**
+
+- Making the simulated grid exactly like our test scenarios
+- When we hit problems, cheating by using another nowcasting method,
+  dropping delays or otherwise simplifying the problem
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-steers.png){width="100%"
+fig-alt="Nine steers from 15 November to 5 December 2026, coloured by
+kind. Design, a fixed simulation grid I approve with no agent tuning
+it, report the last checkpoint and never pick on real data, validation
+simulations and a true held-out set, one workflow with no side scripts,
+and check Chronos-2's claim that it learns how places relate. Said no,
+no grid changes to fix the Ebola results, and drop the imputed weekly
+releases. Compute, score checkpoints on the GPU, and scoring is bursty
+so do not hold a GPU for it."}
+
+::: {.steers}
+"No grid changes" ·
+"Remove all work on this from main and close the investigation" ·
+"Scoring is bursty so we don't need to sit on the GPU?"
+:::
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues [#408](https://github.com/seabbs/bdbv-hub-modelling/issues/408),
+[#1114](https://github.com/seabbs/bdbv-hub-modelling/issues/1114),
+[#1123](https://github.com/seabbs/bdbv-hub-modelling/issues/1123),
+[#1141](https://github.com/seabbs/bdbv-hub-modelling/issues/1141) and
+pull requests
+[#1277](https://github.com/seabbs/bdbv-hub-modelling/pull/1277),
+[#1496](https://github.com/seabbs/bdbv-hub-modelling/pull/1496),
+read 6 December 2026
+:::
+:::
+::::
+
+## How we used agents to develop ComposableRecurrences
+
+![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
+fig-alt="ComposableRecurrences.jl hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A shared engine for renewal processes and reporting delays
+- Our other packages build their models on it
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Fitting a model needs its gradient
+- Custom gradients make models much faster. By hand they are slow to
+  write, hard to share and need expertise
+- With LLMs, writing them is now easy
+::::
+:::: {.cbox .slate}
+**How agents help**
+
+- I agreed the API design and metrics to optimise against before a
+  holiday in Japan
+- Agents then worked to those metrics for three weeks, run from my phone on
+  trains
+- Its gradients are 2.6 to 3.7 times faster than automatic ones
+::::
+:::: {.cbox .grey}
+**Where it is now**
+
+- A fast, flexible tool for writing these models
+- The code is close to a black box, so we test it against simple loops
+  and numerical gradients
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/recurrences-japan.png){width="92%" fig-align="center"
+fig-alt="A map of Japan with a dashed line along the main rail corridor
+from Sapporo in the north to Nagasaki in the south west. An inset gives
+changes merged each day from 30 September to 28 October 2026, Japan
+time. Weekday bars from 4 to 26 October are teal, for agents running in
+the cloud, at between 2 and 22 changes a day. Weekends have none."}
+
+::: {.attribution}
+[ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl),
+GitHub API and git log, 6 December 2026 · design and target
+[#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
+[#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
+[performance page](https://composablerecurrences.epiaware.org/stable/performance/)
+· Natural Earth
+:::
+:::
+::::
+
+<!-- CHECK: trip dates inferred from commits. Commits authored by
+claude.ai/code cloud sessions (962 in all) run 4 to 26 October 2026,
+Japan time, weekdays only; none on 10-11, 17-18 or 24-25 October. 165
+pull requests merged in that window. Confirm the trip dates and whether
+the empty weekends fit the trip. -->
+<!-- CHECK: the route is the main Shinkansen corridor (Hakodate, Sendai,
+Tokyo, Osaka, Hiroshima, Fukuoka), not the stops Sam took. Send the real
+route if it differs. -->
+<!-- CHECK: "design" is the issues opened 30 Sep 2026 in the UK, before
+the cloud sessions start: #16 (a custom adjoint is kept only if it gives
+about 10% or more speed-up), #54 (match or beat a hand-written loop on
+every backend) and #53 (specialisation). No single design document
+found; confirm this is the design Sam means. -->
+<!-- CHECK: "18 of 22" is from benchmark/results/docs.csv (revision
+bbbd9265, Julia 1.13.4, committed 2 Dec 2026): package gradient against
+a hand loop with hand-written Mooncake rules, largest size per example.
+Geometric mean ratio 0.87, from 0.45 (2.2x faster) to 3.2 (slower).
+This is today's state, not the state at the end of the trip. Against
+plain AD the package is 3.7x faster on Mooncake (0.27) and 2.6x on
+Enzyme (0.39), geometric means. -->
+<!-- CHECK: "tested against" examples are from test/ on main, 6 Dec 2026:
+use cases checked against hand-written loops and against model code from
+BVDOutbreakSize, ComposableTuringIDModels and EpiBranch
+(test/usecases/references), and gradients checked against ForwardDiff,
+which is checked against central differences (test/ad/checks.jl). No
+closed-form analytical results found, so those are left out. -->

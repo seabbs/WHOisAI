@@ -2,11 +2,11 @@
 """Merged chronodist pull requests over the weekend it was built.
 
 Usage:
-    ./scripts/chronodist-weekend.py
+    ./scripts/delaytree-weekend.py
 
 Needs an authenticated gh. Counts pull requests opened by seabbs-bot and
 leaves out the README render pull requests from GitHub Actions. Times are
-UTC, which is UK time in December. Writes figures/chronodist-weekend.png.
+UTC, which is UK time in December. Writes figures/delaytree-weekend.png.
 """
 
 import json
@@ -18,7 +18,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent.parent
-out = root / "figures" / "chronodist-weekend.png"
+out = root / "figures" / "delaytree-weekend.png"
 prs = json.loads(subprocess.run(
     ["gh", "pr", "list", "-R", "seabbs/chronodist", "--state", "merged",
      "--limit", "1000", "--json", "number,author,mergedAt"],

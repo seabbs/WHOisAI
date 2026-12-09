@@ -1,0 +1,126 @@
+## Agent instructions link to the docs we write for people
+
+:::: {.sitem .teal}
+**Write good docs for people. Point agents at them. Leave it at that**
+::::
+
+:::: {.columns}
+::: {.column width="40%"}
+- Each package has an `AGENTS.md` file that agents read first
+- It only links to our docs and conventions
+- Every package gets the same file
+:::
+::: {.column width="60%"}
+```markdown
+# {{PACKAGE}}
+
+Standards and how-to live in the docs, not here.
+
+- [Ecosystem design](https://epiaware.org/approaches/)
+- [Package standards](…/reference/standards)
+- [Test infrastructure](…/explanation/test-infrastructure)
+- [Infrastructure and template sync](…/explanation/infrastructure)
+- [{{PACKAGE}} documentation](https://{{DOCS_URL}})
+- [EpiAware](https://epiaware.org)
+- [ColPrac](https://github.com/SciML/ColPrac)
+```
+
+::: {.attribution}
+[`templates/AGENTS.md`](https://github.com/EpiAware/EpiAwarePackageTools.jl/blob/main/templates/AGENTS.md),
+EpiAwarePackageTools.jl, 6 December 2026, links shortened
+:::
+:::
+::::
+
+## A shared package of standards and checks
+
+![](figures/logo-epiawarepackagetools.png){.absolute top="-20" right="0" width="110"
+fig-alt="EpiAwarePackageTools.jl hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**EpiAwarePackageTools**
+
+- One call sets up tests, docs and automatic checks in a new package
+- Each week it opens a pull request, a proposed change, in any package
+  that has drifted
+::::
+:::: {.cbox .slate}
+**Written standards**
+
+- 22 rules written for people
+- Tests catch some. A reviewer catches the rest
+::::
+:::: {.cbox .brick}
+**Checks on each change**
+
+- Automatic checks, then an agent review, then a person or an agent
+  merges
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-org.png){width="100%"
+fig-alt="On the left a teal box, EpiAwarePackageTools, holding
+templates for CI, docs and tests, 22 written standards, shared quality
+and AD checks, and agent files that point to the docs. Arrows labelled
+scaffold once and weekly sync opens a PR run to ten package boxes,
+from ComposedDistributions.jl to EpiAwareADTools.jl. A grey arrow
+labelled fixes go back into the kit runs back. Below, on each change, an
+agent opens a pull request, then tests, AD, JET, format and docs build,
+then a review agent, then a person reviews and merges."}
+
+::: {.attribution}
+[EpiAwarePackageTools.jl](https://github.com/EpiAware/EpiAwarePackageTools.jl)
+· [Package standards](https://epiawarepackagetools.epiaware.org/stable/reference/standards)
+· [Template sync](https://epiawarepackagetools.epiaware.org/stable/explanation/infrastructure)
+:::
+:::
+::::
+
+<!-- CHECK: ten packages list the kit in test/Project.toml in local
+clones. CensoredDistributions.jl does not on GitHub main (6 Dec 2026),
+though the kit README says every org package adopts it. -->
+<!-- CHECK: framing of AGENTS.md and checks follows Sam's steer of
+6 Dec 2026 (point agents at human docs; constraints matter less as
+models improve). -->
+<!-- CHECK: "fixes go back into the kit" in the figure is inferred from
+the kit's self-drift workflow and how it is used; confirm. -->
+
+## Skills that record how I work
+
+:::: {.columns}
+::: {.column width="40%"}
+- A skill is a named file of instructions. The agent loads it when a
+  task needs it
+- Many write down a guide I like, such as a blog post on pull requests
+- Others record my own workflow, such as keeping one Julia session open
+- Agents on my laptop loaded my skills 614 times from 20 July to
+  6 December
+- Hooks start the two pull request skills
+- Skills and hooks matter less as models improve
+- Instruction files mostly link to docs written for people, as in the
+  EpiAware example. Mine add habits such as writing style
+:::
+::: {.column width="60%"}
+![](figures/how-skills-use.png){width="100%"
+fig-alt="Horizontal bars of how often agents loaded each of my eight most
+used skills. pre-pr-checks 100, r-development 97, stan-development 75,
+julia-development 66, pr-automate 61, lint 52, test 47, commit 41.
+Language guides are teal and workflow steps slate."}
+
+::: {.attribution}
+Skill tool calls in the Claude Code session logs on my laptop, subagents
+included, 20 July to 6 December 2026, skills from
+[seabbs/skills](https://github.com/seabbs/skills) and my dotfiles only ·
+[Willison 2026](https://simonwillison.net/2026/Nov/9/details-summary/)
+:::
+:::
+::::
+
+<!-- CHECK: archie's session logs were not reachable (ssh timed out), so
+the count is the laptop only. 680 Skill calls in all, 614 of them to
+Sam's own skills; the rest are built-in or plugin skills such as
+dataviz. -->

@@ -1,0 +1,56 @@
+## Building delaytree over a weekend whilst I was at the allotment
+
+![](figures/delaytree-logo.png){.absolute top="-20" right="0" width="110"
+fig-alt="delaytree hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What agents built**
+
+- delaytree, now on epinowcast. It began as chronodist
+- The first model ran on Friday afternoon
+- The rest of the weekend went on checks, speed and documentation
+::::
+:::: {.cbox .slate}
+**What it adds**
+
+- Our ideas for improving chronofix, an R package from Imperial that
+  corrects line-list dates, in one model
+- Articles comparing it with chronofix
+::::
+:::: {.cbox .brick}
+**By Sunday night**
+
+- 131 changes merged since Friday afternoon
+- About 4,800 lines of R and 2,600 of Stan, with 204 tests
+::::
+:::::
+<!-- CHECK: "whilst I was at the allotment" is from Sam's brief. Merges
+also ran overnight (agents working unattended). Confirm framing. -->
+:::
+::: {.column width="60%"}
+![](figures/delaytree-weekend.png){width="100%"
+fig-alt="Merged delaytree pull requests over time from Friday 4 December
+2026 at 16:00 to midnight on Sunday, with nights shaded. The count rises
+in steps to 131. Marked points are the first model,
+on Friday afternoon, the comparison with chronofix on Ebola on Friday
+evening, speed measured against chronofix and the smooth prior on onset
+dates on Saturday, and real-time fits checked against final data on
+Sunday morning."}
+
+::: {.attribution}
+[epinowcast/delaytree](https://github.com/epinowcast/delaytree) and GitHub
+API, 6 December 2026, when it was seabbs/chronodist · Pull requests opened
+by seabbs-bot, UK time · [epidist](https://epidist.epinowcast.org/) ·
+[chronofix](https://github.com/epic-ic/chronofix)
+:::
+:::
+::::
+
+<!-- CHECK: delaytree is the renamed chronodist, now at
+epinowcast/delaytree. The docs URL https://delaytree.epinowcast.org/ is
+assumed; confirm. Issue and pull request numbers should redirect after the
+transfer; confirm. The figures still say chronodist and need regenerating
+(scripts/chronodist-*). -->

@@ -1,0 +1,62 @@
+## A workflow for infectious disease modelling
+
+:::: {.sitem .teal}
+**Nine steps with feedback loops.** Later decisions change earlier choices
+::::
+
+![](figures/agents-abbott2025-workflow.png){height="640px" fig-align="center"
+fig-alt="The infectious disease modelling workflow in nine steps. Research
+questions, process DAG development, data source selection, observation DAG
+construction, modularise DAGs, inference and computation choices, model
+implementation, model specification and validation, and data integration
+choices. Arrows run left to right, and feedback arrows run back from later
+steps to earlier ones, such as identifiability issues leading to more data
+or a simpler or more complex model."}
+
+:::: {.sitem .slate}
+**A structured workflow for the agent to follow**
+::::
+
+::: {.attribution}
+Abbott et al. 2025,
+[A workflow for infectious disease modelling][workflow] ·
+[paper](https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/paper.pdf) ·
+[source](https://github.com/seabbs/a-workflow-for-infectious-disease-modelling)
+:::
+
+## Where agents fit in the workflow
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .slate}
+**Models**
+
+- Proposing candidate models and variations on them
+- Optimising and differentiating model code
+- Maths, such as analytical solutions
+::::
+:::: {.cbox .brick}
+**Infrastructure**
+
+- Checks that rerun whenever the model or data change
+- Managing complex experimental workflows
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/agents-workflow-agents.png){width="100%"
+fig-alt="The six-step workflow, question, data, model, fit, check and
+report, with a tag over each. People over question; agents read and
+digitise over data; people choose, agents write over model; agents,
+every push over fit; agents run, people judge over check; agents draft,
+people sign over report."}
+
+::: {.attribution}
+After Abbott et al. 2025,
+[A workflow for infectious disease modelling][workflow] ·
+BVDOutbreakSize [checks](https://github.com/epiforecasts/BVDOutbreakSize/blob/main/.github/workflows/docs.yml)
+and [report](https://epiforecasts.io/BVDOutbreakSize/stable/)
+:::
+:::
+::::
