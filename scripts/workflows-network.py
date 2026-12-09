@@ -107,7 +107,7 @@ def issues(ax, x, y, colour):
             color=colour, fontweight="bold", zorder=7)
 
 
-W, ROW = 15.3, 2.2
+W, ROW = 16.4, 2.6
 fig = plt.figure(figsize=(W, 3 * ROW))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -115,7 +115,7 @@ ax.set_ylim(0, 3 * ROW)
 ax.set_aspect("equal")
 ax.axis("off")
 
-XS = [3.75, 6.25, 8.75, 11.25, 13.75]
+XS = [3.8, 6.55, 9.3, 12.05, 14.8]
 rows = [
     ("Person in\nthe loop", TEAL,
      ["I open or steer\nevery issue", "I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
