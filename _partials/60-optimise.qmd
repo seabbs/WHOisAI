@@ -173,11 +173,22 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 :::::
 :::
 ::: {.column width="60%"}
+::::: {.columns}
+:::: {.column width="38%"}
+![](figures/recurrences-japan.png){width="100%"
+fig-alt="A map of Japan with a dashed line along the main rail corridor
+from Sapporo in the north to Nagasaki in the south west. An inset gives
+changes merged each day from 30 September to 28 October 2026, Japan
+time, with none at weekends."}
+::::
+:::: {.column width="62%"}
 ![](figures/recurrences-benchmarks-relative.svg){width="100%"
 fig-alt="Runtime relative to the robot-written CPU baseline, with CPU
 timings on the left and GPU timings on the right. The top panels show
 the log likelihood and the bottom panels show its gradient. Values below
 1x are faster than the baseline."}
+::::
+:::::
 
 ::: {.attribution}
 [ComposableRecurrences.jl: Composable and differentiable recurrences and
