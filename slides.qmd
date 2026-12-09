@@ -23,6 +23,8 @@ format:
 
 {{< include _partials/00-plan.qmd >}}
 
+{{< include _partials/20-patterns.qmd >}}
+
 {{< include _partials/10-bvd.qmd >}}
 
 {{< include _partials/11-finetune.qmd >}}
@@ -31,7 +33,7 @@ format:
 
 {{< include _partials/13-porting.qmd >}}
 
-{{< include _partials/20-patterns.qmd >}}
+{{< include _partials/14-recurrences.qmd >}}
 
 {{< include _partials/30-hints.qmd >}}
 

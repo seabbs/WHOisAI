@@ -131,7 +131,7 @@ read 6 December 2026
 :::
 ::::
 
-## How we used agents to develop ComposableRecurrences
+## How I steered the agents on ComposableRecurrences
 
 ![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
 fig-alt="ComposableRecurrences.jl hex logo"}
@@ -139,20 +139,6 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
-:::: {.cbox .teal}
-**What it is**
-
-- A shared engine for renewal processes and reporting delays
-- Our other packages build their models on it
-::::
-:::: {.cbox .brick}
-**The problem**
-
-- Fitting a model needs its gradient
-- Custom gradients make models much faster. By hand they are slow to
-  write, hard to share and need expertise
-- With LLMs, writing them is now easy
-::::
 :::: {.cbox .slate}
 **How agents help**
 

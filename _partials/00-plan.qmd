@@ -2,8 +2,8 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
+- Ways of working with agents
 - Some example projects
-- Working patterns
 - Hints, tips and challenges
 - Constraining agents with a template
 - Constraining agents with a workflow

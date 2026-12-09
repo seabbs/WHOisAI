@@ -1,0 +1,27 @@
+## ComposableRecurrences.jl
+
+![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
+fig-alt="ComposableRecurrences.jl hex logo"}
+
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A shared engine for renewal processes and reporting delays
+- Our other packages build their models on it
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Fitting a model needs its gradient
+- Custom gradients make models much faster. By hand they are slow to
+  write, hard to share and need expertise
+- With LLMs, writing them is now easy
+::::
+:::::
+
+::: {.attribution}
+[ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl)
+· [docs](https://composablerecurrences.epiaware.org/)
+· [Composable recurrences](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+:::
