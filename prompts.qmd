@@ -111,3 +111,4 @@ In the order I sent them.
 1. The optimisation loops slide has broken and is overly empty and weird.
 1. "Pick the loop for the project" is still vague. Multiple workflows; different projects likely require different ones.
 1. Try and get the summary points from our deck, in the order of the deck.
+1. Cut "Benefits of" from the optimisation loops title.

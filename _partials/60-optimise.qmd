@@ -1,4 +1,4 @@
-## Benefits of optimisation loops
+## Optimisation loops
 
 :::: {.columns}
 ::: {.column width="42%"}
