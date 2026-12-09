@@ -51,7 +51,7 @@ fig-alt="EpiAwarePackageTools.jl hex logo"}
 **Written standards**
 
 - 22 rules written for people
-- Tests catch some. A reviewer catches the rest
+- Tests catch some. A robot reviewer catches the rest
 ::::
 :::: {.cbox .brick}
 **Checks on each change**
