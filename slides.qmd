@@ -2,9 +2,7 @@
 title: "WHO is AI: What works when working with AI?"
 author: "Sam Abbott"
 institute: "London School of Hygiene & Tropical Medicine"
-subtitle: >-
-  Institute of Epidemiology and Social Medicine and IMMIDD, University of
-  Münster
+subtitle: "Open Agent Skills Hackathon, Berlin"
 date: 2026-12-10
 date-format: "D MMMM YYYY"
 title-slide-attributes:
@@ -23,108 +21,49 @@ format:
     link-external-newwindow: true
 ---
 
-## Four short talks
+<!-- CHECK: the title banner and the QR code on the plan and thank you
+slides still point at the Münster talk. Regenerate with task qr once the
+page is live. -->
 
-:::: {.columns}
-::: {.column width="68%"}
-1. AI agents in infectious disease modelling
-2. Some example LLM-driven projects
-3. How I work with agents
-4. The bigger picture
-:::
-::: {.column width="32%"}
-![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
+{{< include _partials/00-plan.qmd >}}
 
-::: {.attribution}
-[samabbott.co.uk/WhoisAI][talk]
+{{< include _partials/10-bvd.qmd >}}
 
-Institute of Epidemiology and Social Medicine and IMMIDD, University of
-Münster.
-:::
-:::
-::::
+{{< include _partials/11-finetune.qmd >}}
 
-# 1. AI agents in infectious disease modelling
+{{< include _partials/12-delaytree.qmd >}}
 
-## Talk plan
+{{< include _partials/13-porting.qmd >}}
 
-:::: {.columns}
-::: {.column width="68%"}
-- What is infectious disease modelling?
-- What are infectious disease models used for?
-- What is an agent?
-- Where can agents be used in infectious disease modelling?
-- Challenges
-- How do we collaborate when agents write the code?
-- Summary
-:::
-::: {.column width="32%"}
-![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
+{{< include _partials/20-patterns.qmd >}}
 
-::: {.attribution}
-[samabbott.co.uk/WhoisAI][talk]
+{{< include _partials/30-hints.qmd >}}
 
-Institute of Epidemiology and Social Medicine and IMMIDD, University of
-Münster.
-:::
-:::
-::::
+{{< include _partials/40-template.qmd >}}
 
-{{< include _partials/hpru/01-what-is-idm.qmd >}}
+{{< include _partials/50-workflow.qmd >}}
 
-{{< include _partials/hpru/02-used-for.qmd >}}
+{{< include _partials/60-optimise.qmd >}}
 
-{{< include _partials/hpru/03-agent.qmd >}}
-
-{{< include _partials/hpru/04-where.qmd >}}
-
-{{< include _partials/hpru/05-challenges.qmd >}}
-
-{{< include _partials/hpru/06-collaborate.qmd >}}
-
-{{< include _partials/hpru/08-summary.qmd >}}
-
-# 2. Some example LLM-driven projects
-
-{{< include _partials/20-plan.qmd >}}
-
-{{< include _partials/21-chronodist.qmd >}}
-
-{{< include _partials/22-bdbv-porting.qmd >}}
-
-{{< include _partials/23-finetune.qmd >}}
-
-{{< include _partials/24-epiaware.qmd >}}
-
-{{< include _partials/29-summary.qmd >}}
-
-# 3. How I work with agents
-
-{{< include _partials/30-plan.qmd >}}
-
-{{< include _partials/31-how-i-work.qmd >}}
-
-{{< include _partials/39-summary.qmd >}}
-
-# 4. The bigger picture
-
-{{< include _partials/40-plan.qmd >}}
-
-{{< include _partials/42-themes.qmd >}}
-
-{{< include _partials/49-summary.qmd >}}
+{{< include _partials/90-summary.qmd >}}
 
 ## Thank you
 
 :::: {.columns}
 ::: {.column width="38%"}
+- [Münster talk: How I LLM](https://samabbott.co.uk/MunsterHowILLM/)
+- [HPRU network talk](https://samabbott.co.uk/HPRUNetworkAgentsandIDM/)
 - [How I LLM](https://samabbott.co.uk/how-I-llm)
 - [A workflow for infectious disease modelling][workflow]
-- [EpiNow2](https://epiforecasts.io/EpiNow2/)
 - [BVDOutbreakSize report](https://epiforecasts.io/BVDOutbreakSize/dev/)
-- [chronodist](https://github.com/seabbs/chronodist)
+  and [repo][bvd-repo]
+- [delaytree](https://github.com/epinowcast/delaytree)
 - [BDBV hub modelling](https://samabbott.co.uk/bdbv-hub-modelling/)
+- [EpiAware](https://epiaware.org)
+- [ComposableRecurrences note][note]
 - [My skills](https://github.com/seabbs/skills)
+- [epinowcast](https://www.epinowcast.org/) and
+  [EpiNow2](https://epiforecasts.io/EpiNow2/)
 :::
 ::: {.column width="34%"}
 ```{=html}
@@ -151,59 +90,11 @@ fig-alt="QR code to the talk page"}
 ::: {.attribution}
 [samabbott.co.uk/WhoisAI][talk]
 
+Thank you to Sebastian Funk ·
 LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
+[epinowcast.org](https://www.epinowcast.org/) ·
 [github.com/seabbs](https://github.com/seabbs) ·
 [github.com/sbfnk](https://github.com/sbfnk)
-:::
-:::
-::::
-
-## How these slides were built
-
-:::: {.columns}
-::: {.column width="40%"}
-::::: {.stat-grid}
-:::: {.stat .brick}
-[~2 h]{.stat-num}
-[from my first message to my last]{.stat-label}
-::::
-:::: {.stat .brick}
-[86]{.stat-num}
-[messages from me, mostly one-line steers]{.stat-label}
-::::
-:::: {.stat .slate}
-[~1,100]{.stat-num}
-[tool calls by one agent and 21 subagents]{.stat-label}
-::::
-:::: {.stat .teal}
-[65]{.stat-num}
-[commits]{.stat-label}
-::::
-:::: {.stat .grey}
-[~$55]{.stat-num}
-[at API prices]{.stat-label}
-::::
-:::: {.stat .grey}
-[55]{.stat-num}
-[slides in four short talks]{.stat-label}
-::::
-:::::
-:::
-::: {.column width="60%"}
-![](figures/build-timeline.png){width="100%"
-fig-alt="Cumulative commits through the evening of 6 December 2026, rising
-in bursts from 22:15 to 23:20 UTC to 65. Beneath, ticks mark the 86
-messages I sent, in bursts alongside the commits."}
-
-::: {.steers}
-"Make the first draft please use subagents" · "No, don't shorten" ·
-"Cut this from title" ·
-"I don't think we really need the maths and AI stuff, right?"
-:::
-
-::: {.attribution}
-Claude Code with Claude Opus 5.5, one session. Counts from the session
-logs and git.
 :::
 :::
 ::::
@@ -212,3 +103,4 @@ logs and git.
 [workflow]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [wf]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [bvd-repo]: https://github.com/epiforecasts/BVDOutbreakSize
+[note]: https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/
