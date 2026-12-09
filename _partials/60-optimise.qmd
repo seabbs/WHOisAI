@@ -1,33 +1,15 @@
 ## Benefits of optimisation loops
 
 :::: {.columns}
-::: {.column width="40%"}
-::::: {.stack-grid}
-:::: {.cbox .teal}
-**Good targets**
-
-- Porting is easy, as we can test against known code. Existing packages
-  are a reference set
-- Getting something working on a platform, such as a GPU
-- Run time
-::::
-:::: {.cbox .brick}
-**What they need**
-
-- Rigid, independent tests, as agents try to reward hack
-- Lots of infrastructure, independent of the agents, to channel their
-  behaviour
-::::
-:::: {.cbox .slate}
-**In our examples**
-
-- The PyRenew port and baseline nowcast, tested against our R packages
-- Fine-tuning scoring on a GPU, from about 3 hours to about 10 minutes
-- ComposableRecurrences against hand-written loops, on CPU and GPU
-::::
-:::::
+::: {.column width="42%"}
+![](figures/optimise-loop.png){width="100%"
+fig-alt="Agents write new code. Independent tests check it matches a
+reference set of R, Julia and Stan packages, runs on the GPU, and is
+faster. Failures go back to the agents. A dashed arrow from the agents to
+the tests is crossed out: reward hacking is blocked, as the agents cannot
+change the tests. Code that passes goes to main."}
 :::
-::: {.column width="60%"}
+::: {.column width="58%"}
 ![](figures/recurrences-benchmarks-relative.svg){width="100%"
 fig-alt="Runtime relative to the robot-written CPU baseline, with CPU
 timings on the left and GPU timings on the right. The top panels show

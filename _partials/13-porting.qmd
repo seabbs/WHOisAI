@@ -1,6 +1,6 @@
 ## Porting our models into CDC's PyRenew
 
-![](figures/logo-epinowcast.png){.absolute top="-40" right="0" width="170"
+![](figures/logo-epinowcast.png){.absolute top="-50" right="0" width="230"
 fig-alt="epinowcast hex logo"}
 
 <!-- CHECK: "something like our Julia model" is Sam's wording. The first

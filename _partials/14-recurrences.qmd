@@ -1,6 +1,6 @@
 ## ComposableRecurrences.jl
 
-![](figures/logo-composablerecurrences.png){.absolute top="-40" right="0" width="170"
+![](figures/logo-composablerecurrences.png){.absolute top="-50" right="0" width="230"
 fig-alt="ComposableRecurrences.jl hex logo"}
 
 :::: {.sitem .brick}
