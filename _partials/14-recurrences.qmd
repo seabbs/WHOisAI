@@ -31,7 +31,7 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 ::::
 :::::
 
-![](figures/recurrences-japan.png){width="75%" fig-align="center"
+![](figures/recurrences-japan.png){width="55%" fig-align="center"
 fig-alt="A map of Japan with a dashed line along the main rail corridor
 from Sapporo in the north to Nagasaki in the south west, with changes
 merged each day of the trip. Built from my phone on trains across
