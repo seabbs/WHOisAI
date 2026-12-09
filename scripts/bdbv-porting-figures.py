@@ -1,27 +1,32 @@
 #!/usr/bin/env -S uv run --with matplotlib --script
-"""Schematics for the BDBV hub porting slides.
-
-Shares its style with scripts/agents-time.py.
+"""Schematic for the BDBV hub porting slide.
 
 Usage:
     ./scripts/bdbv-porting-figures.py
 
-Writes figures/bdbv-porting-ports.png, figures/bdbv-porting-timeline.png
-and figures/bdbv-porting-chain.png.
-Dates are from the git log of seabbs/bdbv-hub-modelling and the commit
-history of InsightNet-US/BDBV-Modeling-Hub, read 6 December 2026.
+Writes figures/bdbv-porting-ports.png.
 """
 
+import tempfile
+import urllib.request
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 figs = Path(__file__).resolve().parent.parent / "figures"
 
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
-ink, muted, grey = "#333333", "#6b7280", "#f3f4f6"
-plt.rcParams.update({"font.size": 15, "font.family": "DejaVu Sans"})
+ink, muted, grey = "#1d2733", "#8a8f98", "#f4f2ec"
+font = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
+if not font.exists():
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/alata/"
+        "Alata-Regular.ttf", font)
+font_manager.fontManager.addfont(str(font))
+plt.rcParams.update({"font.size": 15,
+                     "font.family": ["Alata", "DejaVu Sans"]})
 
 
 def canvas(w, h):
@@ -70,14 +75,14 @@ def ports():
         yc = 50 - i * 17
         box(ax, 1, yc - 6.5, 31, yc + 6.5, col, col)
         text(ax, 16, yc + 2.2, name, "white", fontsize=16,
-             fontweight="bold")
+             fontweight="normal")
         text(ax, 16, yc - 2.8, lang, "white", fontsize=14)
         arrow(ax, 32, yc, 40, yc, col)
         text(ax, 94, yc, check, muted, fontsize=13)
         ax.plot([71, 79], [yc, yc], color=muted, lw=1.5, ls=":")
     box(ax, 41, 3, 70, 59, teal, grey, lw=2.5)
     text(ax, 55.5, 61.5, "PyRenew (Python, JAX)", teal, fontsize=16,
-         fontweight="bold")
+         fontweight="normal")
     for i in range(3):
         yc = 50 - i * 17
         box(ax, 43.5, yc - 5, 67.5, yc + 5, muted)
@@ -85,62 +90,4 @@ def ports():
     fig.savefig(figs / "bdbv-porting-ports.png", facecolor="white")
 
 
-def timeline():
-    fig, ax = canvas(110, 44)
-    events = [
-        (19, "Oct", "Hub opens a\nnowcasting round", muted, True),
-        (26, "Oct", "We ask the hub\nabout imputation", muted, False),
-        (27, "Oct", "First commit,\nPyRenew model", teal, True),
-        (28, "Oct", "epinowcast delays,\nbaselinenowcast port", slate,
-         False),
-        (2, "Nov", "baselinenowcast\nin JAX", brick, True),
-        (3, "Nov", "First two\nsubmissions", teal, False),
-    ]
-    x0, x1 = 12, 98
-    ax.plot([4, 106], [22, 22], color=ink, lw=2)
-    for i, (day, month, label, col, up) in enumerate(events):
-        # Evenly spaced, so the labels fit; the dates carry the timing.
-        x = x0 + (x1 - x0) * i / (len(events) - 1)
-        ax.plot(x, 22, "o", ms=13, color=col, mec="white", mew=2)
-        sign = 1 if up else -1
-        ax.plot([x, x], [22 + sign * 2, 22 + sign * 6], color=col, lw=1.5)
-        text(ax, x, 22 + sign * 4.2 - sign * 6.5, f"{day} {month}", col,
-             fontsize=13, fontweight="bold")
-        text(ax, x, 22 + sign * 11.5, label, ink, fontsize=14)
-    fig.savefig(figs / "bdbv-porting-timeline.png", facecolor="white")
-
-
-def chain():
-    fig, ax = canvas(110, 66)
-    models = [
-        ("Renewal model informed by BVDOutbreakSize", teal),
-        ("Renewal model, each province on its own", teal),
-        ("Renewal model of health zones", teal),
-        ("Random walk from a baseline nowcast", brick),
-        ("Random walk", muted),
-    ]
-    text(ax, 30, 63, "Candidates, most to least complex", muted,
-         fontsize=14)
-    for i, (label, col) in enumerate(models):
-        yc = 54 - i * 11.5
-        box(ax, 1, yc - 4.2, 59, yc + 4.2, col, col)
-        text(ax, 30, yc, label, "white", fontsize=14, fontweight="bold")
-        arrow(ax, 60, yc, 69, yc, col)
-        if i < len(models) - 1:
-            arrow(ax, 30, yc - 4.4, 30, yc - 7.1, muted, lw=1.8)
-            text(ax, 39, yc - 5.75, "fails", muted, fontsize=12)
-    box(ax, 70, 4, 92, 60, slate, grey, lw=2.5)
-    text(ax, 81, 46, "Checks", slate, fontsize=15, fontweight="bold")
-    text(ax, 81, 34, "Hub format\n\nFit\nconverged", slate, fontsize=13)
-    text(ax, 81, 16,
-         "Plausibility\nonly warns.\nI read it in\nthe pull\nrequest",
-         muted, fontsize=12)
-    arrow(ax, 93, 32, 99, 32, slate)
-    text(ax, 104, 32, "First\nto pass\nis\nsubmitted", ink,
-         fontsize=13, fontweight="bold")
-    fig.savefig(figs / "bdbv-porting-chain.png", facecolor="white")
-
-
 ports()
-timeline()
-chain()

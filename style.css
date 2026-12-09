@@ -46,7 +46,7 @@
 /* Skeleton only. Marks where a figure will go until it is drawn or copied. */
 .reveal .placeholder {
   border: 3px dashed #9aa0aa;
-  color: #6b7280;
+  color: #8a8f98;
   padding: 1.2em;
   font-size: 0.7em;
   text-align: center;
@@ -63,7 +63,7 @@
   flex-direction: column;
   align-items: center;
   font-size: 0.5em;
-  color: #6b7280;
+  color: #8a8f98;
 }
 .reveal .harnesses img {
   height: 64px;
@@ -81,7 +81,7 @@
   flex-direction: column;
   align-items: center;
   font-size: 0.6em;
-  color: #6b7280;
+  color: #8a8f98;
 }
 .reveal .bots img {
   height: 110px;
@@ -112,11 +112,11 @@
 .reveal .cbox.teal { border-color: #1f6f8b; }
 .reveal .cbox.slate { border-color: #4a5899; }
 .reveal .cbox.brick { border-color: #b5432f; }
-.reveal .cbox.grey { border-color: #6b7280; }
+.reveal .cbox.grey { border-color: #8a8f98; }
 .reveal .cbox.teal p strong { color: #1f6f8b; }
 .reveal .cbox.slate p strong { color: #4a5899; }
 .reveal .cbox.brick p strong { color: #b5432f; }
-.reveal .cbox.grey p strong { color: #4b5563; }
+.reveal .cbox.grey p strong { color: #5b6170; }
 
 /* People and their agents on the closing slide */
 .reveal .people,
@@ -132,7 +132,7 @@
   flex-direction: column;
   align-items: center;
   font-size: 0.5em;
-  color: #4b5563;
+  color: #5b6170;
 }
 .reveal .people img {
   height: 170px;
@@ -164,7 +164,7 @@
 .reveal .sitem.teal { border-color: #1f6f8b; }
 .reveal .sitem.slate { border-color: #4a5899; }
 .reveal .sitem.brick { border-color: #b5432f; }
-.reveal .sitem.grey { border-color: #6b7280; }
+.reveal .sitem.grey { border-color: #8a8f98; }
 
 /* Tighter boxes beside a figure */
 .reveal .where-grid { gap: 18px; margin-top: 8px; }
@@ -223,9 +223,9 @@
 .reveal .stat.teal { border-color: #1f6f8b; }
 .reveal .stat.slate { border-color: #4a5899; }
 .reveal .stat.brick { border-color: #b5432f; }
-.reveal .stat.grey { border-color: #6b7280; }
+.reveal .stat.grey { border-color: #8a8f98; }
 .reveal .stat-num { display: block; font-size: 1.6em; font-weight: 700; }
-.reveal .stat-label { display: block; font-size: 0.55em; color: #4b5563; }
+.reveal .stat-label { display: block; font-size: 0.55em; color: #5b6170; }
 .reveal .steers {
   font-size: 0.6em;
   font-style: italic;

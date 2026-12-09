@@ -12,14 +12,17 @@ Usage:
 Writes figures/how-skills-use.png, 2400 px wide.
 """
 
+import tempfile
+import urllib.request
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 out = Path(__file__).resolve().parent.parent / "figures" / "how-skills-use.png"
 
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
-ink, muted = "#333333", "#6b7280"
+ink, muted = "#1d2733", "#8a8f98"
 
 counts = [
     ("pre-pr-checks", 100, slate),
@@ -32,7 +35,14 @@ counts = [
     ("commit", 41, slate),
 ]
 
-plt.rcParams.update({"font.size": 17, "font.family": "DejaVu Sans"})
+font = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
+if not font.exists():
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/alata/"
+        "Alata-Regular.ttf", font)
+font_manager.fontManager.addfont(str(font))
+plt.rcParams.update({"font.size": 17,
+                     "font.family": ["Alata", "DejaVu Sans"]})
 fig, ax = plt.subplots(figsize=(12, 6), dpi=200)
 names = [n for n, _, _ in counts][::-1]
 values = [v for _, v, _ in counts][::-1]

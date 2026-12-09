@@ -115,3 +115,4 @@ In the order I sent them.
 1. Cut text on the ComposableRecurrences slide using a schematic of the project details, above the current plot, which gets smaller.
 1. You reverted the title page schematic rather than improving it with the loops combined into one large workflow.
 1. The emojis on the summary are bad.
+1. Make sure the colour scheme is reminiscent of the website and consistent across all schematics.
