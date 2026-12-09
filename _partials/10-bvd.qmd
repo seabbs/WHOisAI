@@ -14,7 +14,7 @@
 :::: {.cbox .slate}
 **What agents built**
 
-- A replication of the first published estimate, the next day
+- A replication of the first published estimate
 - A submodel for each of its 25 data streams
 - An interactive dashboard, with features added as users ask
 - Forecast evaluation in real time

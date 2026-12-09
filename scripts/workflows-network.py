@@ -95,7 +95,19 @@ def crowd(ax, x, y, n=4, seed=0):
         avatar(ax, bot, px, py, 0.26, SLATE, alpha=0.85)
 
 
-W, ROW = 10.2, 2.2
+def issues(ax, x, y, colour):
+    """A small stack of issue cards."""
+    for k, n in enumerate(["#12", "#9", "#4"]):
+        dx, dy = 0.08 * (2 - k), 0.08 * (2 - k)
+        ax.add_patch(FancyBboxPatch((x - 0.3 + dx, y - 0.18 + dy), 0.6, 0.36,
+                                    boxstyle="round,pad=0.02,rounding_size=0.06",
+                                    facecolor="white", edgecolor=colour, lw=2,
+                                    zorder=3 + k))
+    ax.text(x - 0.0, y - 0.0, "issue", ha="center", va="center", fontsize=12,
+            color=colour, fontweight="bold", zorder=7)
+
+
+W, ROW = 12.65, 2.2
 fig = plt.figure(figsize=(12.5, 12.5 * 3 * ROW / W))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -103,16 +115,17 @@ ax.set_ylim(0, 3 * ROW)
 ax.set_aspect("equal")
 ax.axis("off")
 
-XS = [1.15, 3.7, 6.25, 8.8]
+XS = [1.4, 3.9, 6.4, 8.9, 11.4]
 rows = [
     ("Person in\nthe loop", TEAL,
-     ["I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
+     ["I open or steer\nevery issue", "I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
       "Tests and\nreview agent", "I review\nand merge"]),
     ("Twilight\nfactory", SLATE,
-     ["Agent opens a\npull request", "Tests, AD, JET,\nformat, docs",
+     ["Agents manage issues,\nI add steers", "Agent opens a\npull request", "Tests, AD, JET,\nformat, docs",
       "Review agent", "Person reviews\nand merges"]),
     ("Dark\nfactory", BRICK,
-     ["Agent opens a\npull request", "Tests and\nreview agent",
+     ["Agents manage issues,\nI add steers", "Agent opens a\npull request",
+      "Tests and\nreview agent",
       "Agent merges", "I steer by reading\nthe docs and main"]),
 ]
 
@@ -125,63 +138,76 @@ for r, (name, colour, steps) in enumerate(rows):
                                 zorder=0))
     for k, s in enumerate(steps):
         ax.text(XS[k], y0 + 0.4, s, ha="center", va="center", fontsize=14,
-                color=colour, fontweight="bold" if k == 3 else None,
+                color=colour, fontweight="bold" if k == 4 else None,
                 linespacing=1.2)
-        if k < 3:
-            arrow(ax, (XS[k] + 0.85, yc), (XS[k + 1] - 0.85, yc), colour)
+        if k < 4:
+            arrow(ax, (XS[k] + (1.0 if k == 0 else 0.85), yc),
+                  (XS[k + 1] - 0.85, yc), colour)
+
+    if r == 0:
+        # Every issue comes from me or is steered by me.
+        avatar(ax, "sam.jpg", XS[0] - 0.4, yc, 0.66, BRICK)
+        issues(ax, XS[0] + 0.45, yc, TEAL)
+    else:
+        # Agents manage the issues, and I add steers.
+        avatar(ax, "seabbs-bot.jpg", XS[0] - 0.4, yc - 0.05, 0.6, SLATE)
+        issues(ax, XS[0] + 0.45, yc - 0.05, colour)
+        avatar(ax, "sam.jpg", XS[0] + 0.45, yc + 0.62, 0.34, BRICK)
+        ax.plot([XS[0] + 0.45] * 2, [yc + 0.43, yc + 0.25], color=GREY,
+                lw=1.4, ls="--", zorder=1)
 
     if r == 0:
         # Sam and seabbs-bot talk the feature through.
-        avatar(ax, "sam.jpg", XS[0] - 0.42, yc - 0.05, 0.62, BRICK)
-        avatar(ax, "seabbs-bot.jpg", XS[0] + 0.42, yc - 0.05, 0.56, SLATE)
-        bubble(ax, XS[0] - 0.25, yc + 0.5, BRICK, (XS[0] - 0.38, yc + 0.28))
-        bubble(ax, XS[0] + 0.5, yc + 0.5, SLATE, (XS[0] + 0.42, yc + 0.28))
+        avatar(ax, "sam.jpg", XS[1] - 0.42, yc - 0.05, 0.62, BRICK)
+        avatar(ax, "seabbs-bot.jpg", XS[1] + 0.42, yc - 0.05, 0.56, SLATE)
+        bubble(ax, XS[1] - 0.25, yc + 0.5, BRICK, (XS[1] - 0.38, yc + 0.28))
+        bubble(ax, XS[1] + 0.5, yc + 0.5, SLATE, (XS[1] + 0.42, yc + 0.28))
         # The bot writes while Sam watches.
-        avatar(ax, "seabbs-bot.jpg", XS[1] - 0.25, yc, 0.62, SLATE)
-        card(ax, XS[1] + 0.48, yc - 0.05, ["code"], SLATE, w=0.62)
-        avatar(ax, "sam.jpg", XS[1] + 0.48, yc + 0.55, 0.34, BRICK)
-        ax.plot([XS[1] + 0.48] * 2, [yc + 0.36, yc + 0.12], color=GREY,
+        avatar(ax, "seabbs-bot.jpg", XS[2] - 0.25, yc, 0.62, SLATE)
+        card(ax, XS[2] + 0.48, yc - 0.05, ["code"], SLATE, w=0.62)
+        avatar(ax, "sam.jpg", XS[2] + 0.48, yc + 0.55, 0.34, BRICK)
+        ax.plot([XS[2] + 0.48] * 2, [yc + 0.36, yc + 0.12], color=GREY,
                 lw=1.4, ls="--", zorder=1)
+        # Tests and the review bot.
+        card(ax, XS[3] - 0.32, yc, ["tests"], TEAL, w=0.7)
+        avatar(ax, "seabbs-review-bot.jpg", XS[3] + 0.4, yc, 0.56, SLATE)
+        tick(ax, XS[3] + 0.62, yc + 0.22)
+        # Sam reviews and merges.
+        avatar(ax, "sam.jpg", XS[4] - 0.2, yc, 0.66, BRICK)
+        card(ax, XS[4] + 0.6, yc, ["main"], INK, w=0.6)
+        tick(ax, XS[4] + 0.88, yc + 0.17)
+    elif r == 1:
+        # The bot and its crowd open a pull request.
+        crowd(ax, XS[1] - 0.3, yc + 0.32, seed=1)
+        avatar(ax, "seabbs-bot.jpg", XS[1] - 0.3, yc - 0.1, 0.56, SLATE)
+        card(ax, XS[1] + 0.48, yc - 0.1, ["PR"], SLATE, w=0.5)
+        # Automatic checks.
+        card(ax, XS[2], yc, ["✓ tests  ✓ AD", "✓ JET  ✓ docs"], TEAL,
+             w=1.3)
+        # The review bot.
+        avatar(ax, "seabbs-review-bot.jpg", XS[3], yc, 0.62, SLATE)
+        tick(ax, XS[3] + 0.26, yc + 0.24)
+        # A person reviews and merges.
+        avatar(ax, "sam.jpg", XS[4] - 0.2, yc, 0.66, BRICK)
+        card(ax, XS[4] + 0.6, yc, ["main"], INK, w=0.6)
+        tick(ax, XS[4] + 0.88, yc + 0.17)
+    else:
+        # The bot and its crowd open a pull request.
+        crowd(ax, XS[1] - 0.3, yc + 0.32, seed=2)
+        avatar(ax, "seabbs-bot.jpg", XS[1] - 0.3, yc - 0.1, 0.56, SLATE)
+        card(ax, XS[1] + 0.48, yc - 0.1, ["PR"], SLATE, w=0.5)
         # Tests and the review bot.
         card(ax, XS[2] - 0.32, yc, ["tests"], TEAL, w=0.7)
         avatar(ax, "seabbs-review-bot.jpg", XS[2] + 0.4, yc, 0.56, SLATE)
         tick(ax, XS[2] + 0.62, yc + 0.22)
-        # Sam reviews and merges.
-        avatar(ax, "sam.jpg", XS[3] - 0.2, yc, 0.66, BRICK)
-        card(ax, XS[3] + 0.6, yc, ["main"], INK, w=0.6)
-        tick(ax, XS[3] + 0.88, yc + 0.17)
-    elif r == 1:
-        # The bot and its crowd open a pull request.
-        crowd(ax, XS[0] - 0.3, yc + 0.32, seed=1)
-        avatar(ax, "seabbs-bot.jpg", XS[0] - 0.3, yc - 0.1, 0.56, SLATE)
-        card(ax, XS[0] + 0.48, yc - 0.1, ["PR"], SLATE, w=0.5)
-        # Automatic checks.
-        card(ax, XS[1], yc, ["✓ tests  ✓ AD", "✓ JET  ✓ docs"], TEAL,
-             w=1.3)
-        # The review bot.
-        avatar(ax, "seabbs-review-bot.jpg", XS[2], yc, 0.62, SLATE)
-        tick(ax, XS[2] + 0.26, yc + 0.24)
-        # A person reviews and merges.
-        avatar(ax, "sam.jpg", XS[3] - 0.2, yc, 0.66, BRICK)
-        card(ax, XS[3] + 0.6, yc, ["main"], INK, w=0.6)
-        tick(ax, XS[3] + 0.88, yc + 0.17)
-    else:
-        # The bot and its crowd open a pull request.
-        crowd(ax, XS[0] - 0.3, yc + 0.32, seed=2)
-        avatar(ax, "seabbs-bot.jpg", XS[0] - 0.3, yc - 0.1, 0.56, SLATE)
-        card(ax, XS[0] + 0.48, yc - 0.1, ["PR"], SLATE, w=0.5)
-        # Tests and the review bot.
-        card(ax, XS[1] - 0.32, yc, ["tests"], TEAL, w=0.7)
-        avatar(ax, "seabbs-review-bot.jpg", XS[1] + 0.4, yc, 0.56, SLATE)
-        tick(ax, XS[1] + 0.62, yc + 0.22)
         # The bot merges.
-        avatar(ax, "seabbs-bot.jpg", XS[2] - 0.38, yc, 0.6, SLATE)
-        card(ax, XS[2] + 0.4, yc, ["main"], INK, w=0.6)
-        tick(ax, XS[2] + 0.68, yc + 0.17)
+        avatar(ax, "seabbs-bot.jpg", XS[3] - 0.38, yc, 0.6, SLATE)
+        card(ax, XS[3] + 0.4, yc, ["main"], INK, w=0.6)
+        tick(ax, XS[3] + 0.68, yc + 0.17)
         # Sam steers from a distance by reading the docs and main.
-        card(ax, XS[3] - 0.45, yc, ["docs", "main"], INK, w=0.6)
-        avatar(ax, "sam.jpg", XS[3] + 0.45, yc, 0.62, BRICK, alpha=0.75)
-        arrow(ax, (XS[3] + 0.1, yc), (XS[3] - 0.12, yc), GREY, lw=1.6,
+        card(ax, XS[4] - 0.45, yc, ["docs", "main"], INK, w=0.6)
+        avatar(ax, "sam.jpg", XS[4] + 0.45, yc, 0.62, BRICK, alpha=0.75)
+        arrow(ax, (XS[4] + 0.1, yc), (XS[4] - 0.12, yc), GREY, lw=1.6,
               ls="--")
 
 out = ROOT / "figures" / "workflows-network.png"
