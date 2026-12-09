@@ -1,9 +1,5 @@
 ## A workflow for infectious disease modelling
 
-:::: {.sitem .teal}
-**Nine steps with feedback loops.** Later decisions change earlier choices
-::::
-
 ![](figures/agents-abbott2025-workflow.png){height="640px" fig-align="center"
 fig-alt="The infectious disease modelling workflow in nine steps. Research
 questions, process DAG development, data source selection, observation DAG
@@ -13,8 +9,8 @@ choices. Arrows run left to right, and feedback arrows run back from later
 steps to earlier ones, such as identifiability issues leading to more data
 or a simpler or more complex model."}
 
-:::: {.sitem .slate}
-**A structured workflow for the agent to follow**
+:::: {.sitem .teal}
+**Nine steps with feedback loops.** Later decisions change earlier choices
 ::::
 
 ::: {.attribution}
