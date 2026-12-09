@@ -105,3 +105,4 @@ In the order I sent them.
 1. Agents tried to oversimplify, on the What I noticed slide.
 1. Add to what I noticed for Ebola outbreak size: very odd bugs, hard to spot, but visual inspection of the results seems to work quite well.
 1. In the examples the colour scheme is off, with repeated boxes on some pages.
+1. Cut "Leave it at that".

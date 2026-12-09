@@ -1,7 +1,7 @@
 ## Agent instructions link to the docs we write for people
 
 :::: {.sitem .teal}
-**Write good docs for people. Point agents at them. Leave it at that**
+**Write good docs for people. Point agents at them**
 ::::
 
 :::: {.columns}
