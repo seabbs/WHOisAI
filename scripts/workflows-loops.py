@@ -4,8 +4,7 @@
 Usage:
     ./scripts/workflows-loops.py
 
-Each way of working is a tilted ring, drawn as a disc with depth and a
-shadow, with its five steps around it as a loop. The centre of each ring
+Each way of working is a tilted ring, with its five steps around it as a loop. The centre of each ring
 shows who does the work: Sam alone, a bot with a few agents, or a bot
 with a crowd of agents. Text is set in Alata, the heading font of
 samabbott.co.uk, fetched from Google Fonts.
@@ -29,7 +28,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 TEAL, SLATE, BRICK = "#1f6f8b", "#4a5899", "#b5432f"
 GREY, INK = "#8a8f98", "#1d2733"
-TINT = {TEAL: ("#e8f1f5", "#c9dde6"), SLATE: ("#eef0f7", "#d3d8ea"),
+TINT_UNUSED = {TEAL: ("#e8f1f5", "#c9dde6"), SLATE: ("#eef0f7", "#d3d8ea"),
         BRICK: ("#f8ecea", "#ecd0ca")}
 
 font = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
@@ -138,17 +137,6 @@ def ring_arrow(ax, cx, cy, a, b, t0, t1, colour):
                                  color=colour, lw=3, zorder=2))
 
 
-def disc(ax, cx, cy, a, b, colour):
-    """A tilted disc with depth and a soft shadow."""
-    light, dark = TINT[colour]
-    ax.add_patch(Ellipse((cx, cy - 0.55), 2 * a + 0.6, 2 * b + 0.2,
-                         color="#1d2733", alpha=0.06, lw=0, zorder=-3))
-    ax.add_patch(Ellipse((cx, cy - 0.22), 2 * a + 0.9, 2 * b + 0.9,
-                         color=dark, lw=0, zorder=-2))
-    ax.add_patch(Ellipse((cx, cy), 2 * a + 0.9, 2 * b + 0.9, color=light,
-                         lw=0, zorder=-1))
-
-
 def centre_crowd(ax, cx, cy, n, r, seed):
     rng = np.random.default_rng(seed)
     pts = [(cx + r * np.cos(t) * 1.3, cy + r * np.sin(t) * 0.8)
@@ -158,7 +146,7 @@ def centre_crowd(ax, cx, cy, n, r, seed):
         ax.plot([px, cx], [py, cy], color=SLATE, lw=1, alpha=0.35, zorder=1)
     for i, (px, py) in enumerate(pts):
         bot = "seabbs-bot.jpg" if i % 2 else "seabbs-review-bot.jpg"
-        avatar(ax, bot, px, py, 0.32, SLATE, alpha=0.9)
+        avatar(ax, bot, px, py, 0.42, SLATE, alpha=0.9)
 
 
 W, H = 23.2, 8.6
@@ -187,7 +175,6 @@ panels = [
 ]
 
 for p, (name, colour, cx, steps) in enumerate(panels):
-    disc(ax, cx, CY, A, B, colour)
     ax.text(cx, CY + B + 2.25, name, ha="center", va="center", fontsize=30,
             color=colour)
     gap = 0.36
@@ -220,7 +207,7 @@ for p, (name, colour, cx, steps) in enumerate(panels):
         avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.55, BRICK)
         card(ax, x4 + 0.38, y4, ["main"], INK, w=0.62)
         tick(ax, x4 + 0.66, y4 + 0.15)
-        avatar(ax, "sam.jpg", cx, CY - 0.15, 1.0, BRICK)
+        avatar(ax, "sam.jpg", cx, CY - 0.15, 1.3, BRICK)
     else:
         avatar(ax, "seabbs-bot.jpg", x0 - 0.3, y0, 0.5, SLATE)
         issues(ax, x0 + 0.38, y0, colour)
@@ -235,9 +222,9 @@ for p, (name, colour, cx, steps) in enumerate(panels):
             avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.55, BRICK)
             card(ax, x4 + 0.38, y4, ["main"], INK, w=0.62)
             tick(ax, x4 + 0.66, y4 + 0.15)
-            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.7, SLATE)
-            centre_crowd(ax, cx, CY - 0.15, 6, 0.6, seed=1)
-            avatar(ax, "sam.jpg", cx + 1.1, CY - 0.9, 0.38, BRICK,
+            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.85, SLATE)
+            centre_crowd(ax, cx, CY - 0.15, 6, 0.95, seed=1)
+            avatar(ax, "sam.jpg", cx + 1.55, CY - 1.0, 0.42, BRICK,
                    alpha=0.9)
         else:
             card(ax, x2 - 0.35, y2, ["tests"], TEAL, w=0.66)
@@ -248,8 +235,8 @@ for p, (name, colour, cx, steps) in enumerate(panels):
             tick(ax, x3 + 0.66, y3 + 0.15)
             card(ax, x4 - 0.35, y4, ["docs", "main"], INK, w=0.6)
             avatar(ax, "sam.jpg", x4 + 0.38, y4, 0.5, BRICK, alpha=0.75)
-            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.7, SLATE)
-            centre_crowd(ax, cx, CY - 0.15, 10, 0.68, seed=2)
+            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.85, SLATE)
+            centre_crowd(ax, cx, CY - 0.15, 10, 1.05, seed=2)
 
 out = ROOT / "figures" / "workflows-loops.png"
 fig.savefig(out, dpi=150, facecolor="white")

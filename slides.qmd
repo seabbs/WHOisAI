@@ -55,19 +55,10 @@ format:
 
 :::: {.columns}
 ::: {.column width="38%"}
-- [Münster talk: How I LLM](https://samabbott.co.uk/MunsterHowILLM/)
-- [HPRU network talk](https://samabbott.co.uk/HPRUNetworkAgentsandIDM/)
-- [How I LLM](https://samabbott.co.uk/how-I-llm)
-- [A workflow for infectious disease modelling][workflow]
-- [BVDOutbreakSize report](https://epiforecasts.io/BVDOutbreakSize/dev/)
-  and [repo][bvd-repo]
-- [epidisttree](https://github.com/epinowcast/epidisttree)
-- [BDBV hub modelling](https://samabbott.co.uk/bdbv-hub-modelling/)
-- [EpiAware](https://epiaware.org)
-- [ComposableRecurrences note][note]
-- [My skills](https://github.com/seabbs/skills)
-- [epinowcast](https://www.epinowcast.org/) and
-  [EpiNow2](https://epiforecasts.io/EpiNow2/)
+- [My talks](https://samabbott.co.uk/talks)
+- [ComposableRecurrences blog post][note]
+- [Ebola outbreak size report](https://epiforecasts.io/BVDOutbreakSize/dev/)
+- [PyRenew port and fine-tuning](https://samabbott.co.uk/bdbv-hub-modelling/)
 :::
 ::: {.column width="34%"}
 ```{=html}
