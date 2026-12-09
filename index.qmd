@@ -1,3 +1,24 @@
+---
+title: "WHO is AI: What works when working with AI?"
+subtitle: >-
+  Open Agent Skills Hackathon, Berlin
+description: >-
+  Practical experience of working with AI agents in infectious disease
+  modelling, and what constrains them to do useful work.
+page-layout: full
+---
+
+::: {.session-meta}
+Reusable AI for Pandemic and Epidemic Intelligence Open Agent Skills
+Hackathon, Berlin · 10 December 2026 · 15 minutes · Sam Abbott
+:::
+
+::: {.title-banner}
+![](figures/munster-title.png){width="100%" fig-alt="Sam talks to
+seabbs-bot through chat bubbles, with seabbs-review-bot beside it. The bot
+hands work to a crowd of agents, which feed four small projects. These are
+a delay distribution for delaytree, Julia, Stan and R boxes flowing into
+Python for the Ebola hub port, a reporting triangle feeding a model block
 for fine-tuning, and a map of Japan with a dashed route for
 ComposableRecurrences."}
 :::
@@ -11,13 +32,11 @@ ComposableRecurrences."}
 
 ::: {.abstract}
 AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
-Here I give four short talks on how I use them in my research, what works and what does not.
-The first covers what agents can do in infectious disease modelling, what goes wrong, and how we collaborate when agents write the code.
-The second shows some example LLM-driven projects.
-These are a package built over a weekend from ideas we had no time to try, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
-In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
-The third is how I work in detail, from the setup on every machine and the skills my agents load to the two bots that write and review my code.
-I will finish on where to start, and why we should agree together what to build and review it together now that agents are the core work loop.
+Here I share practical experience of working with them in infectious disease modelling, including the analysis of the 2026 Bundibugyo virus outbreak.
+I start with example projects, from an outbreak size model to a fine-tuned foundation model and delaytree, a package built over a weekend.
+Then I cover the working patterns we use, from a person in the loop to a dark factory, and some hints, tips and challenges.
+The rest is about what makes agents useful.
+That is constraining them with a template of shared standards, checks and skills, constraining them with a workflow, and giving them a target to optimise against, such as porting code, speed or running on a GPU.
 :::
 
 :::
@@ -26,20 +45,26 @@ I will finish on where to start, and why we should agree together what to build 
 
 ## Resources
 
+- [WHO is AI slides][talk].
+  This talk.
+- [Münster talk][munster].
+  How I LLM, the main source for these slides.
+- [AI agents in infectious disease modelling][hpru].
+  The HPRU network talk with Sebastian Funk.
 - [How I LLM][howillm].
   What coding agents do and do not do in a research workflow.
-- [AI agents in infectious disease modelling][hpru].
-  The HPRU network talk given here as talk one.
 - [A workflow for infectious disease modelling][workflow].
   The workflow the agents are asked to follow.
-- [chronodist][chronodist].
-  Line list date correction and delay estimation. From talk two.
+- [BVDOutbreakSize][bvd].
+  A live joint model of the 2026 Ebola outbreak. [Source][bvd-repo].
+- [delaytree][delaytree].
+  Line list date correction and delay estimation, on epinowcast.
 - [BDBV hub modelling][bdbv-hub].
-  Our models for the Ebola forecasting hub, from talk two.
+  Our models for the Ebola forecasting hub.
 - [EpiAware][epiaware].
   Composable infectious disease modelling in Julia, with agent tooling.
-- [ComposableRecurrences.jl][recurrences].
-  The shared engine built on trains across Japan, from talk two.
+- [ComposableRecurrences note][note].
+  How the shared engine was built against a speed target.
 - [My skills][skills].
   The skills my agents use.
 
@@ -107,6 +132,9 @@ If you have any ideas, please get in touch at
 [epiaware]: https://epiaware.org
 [recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
 [hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
-[chronodist]: https://github.com/seabbs/chronodist
+[delaytree]: https://github.com/epinowcast/delaytree
+[talk]: https://samabbott.co.uk/WhoisAI/
+[munster]: https://samabbott.co.uk/MunsterHowILLM/
+[note]: https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/
 [bdbv-hub]: https://samabbott.co.uk/bdbv-hub-modelling/
 [skills]: https://github.com/seabbs/skills

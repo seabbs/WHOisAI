@@ -1,8 +1,8 @@
 # WHO is AI: What works when working with AI?
 
-Four short talks on AI agents in research, for the Institute of Epidemiology and Social Medicine and IMMIDD, University of Münster.
+A 15 minute talk on what works when working with AI agents in infectious disease modelling, for the Reusable AI for Pandemic and Epidemic Intelligence Open Agent Skills Hackathon.
 Sam Abbott, London School of Hygiene & Tropical Medicine.
-7 December 2026, 45 minutes plus discussion.
+10 December 2026, Berlin.
 
 Rendered: [samabbott.co.uk/WhoisAI](https://samabbott.co.uk/WhoisAI)
 
@@ -20,9 +20,8 @@ task lint     # line length and trailing whitespace
 ## Layout
 
 - `index.qmd`. The talk page, with the abstract and resources
-- `slides.qmd`. The deck, four short talks with one partial per section in `_partials/`
-- `_partials/hpru/`. The first talk, from [HPRUNetworkAgentsandIDM](https://github.com/seabbs/HPRUNetworkAgentsandIDM)
+- `slides.qmd`. The deck, with one partial per section in `_partials/`
 - `notes/`. The brief and the style rules for the agents that draft the deck. Read `notes/original-brief.md` and `notes/style.md` first
 - `figures/`. Figures and the QR code, which points at the talk page
 
-The page and slides are drafted by coding agents and steered by the author.
+The slides reuse material from the [Münster talk](https://samabbott.co.uk/MunsterHowILLM/) and the [HPRU network talk](https://samabbott.co.uk/HPRUNetworkAgentsandIDM/).

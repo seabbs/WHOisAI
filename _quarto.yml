@@ -7,8 +7,8 @@ project:
 website:
   title: "WHO is AI: What works when working with AI?"
   description: |
-    Four short talks on AI agents in research, for the Institute of
-    Epidemiology and Social Medicine and IMMIDD, University of Münster.
+    A 15 minute talk on what works when working with AI agents, for the
+    Open Agent Skills Hackathon, Berlin.
     Sam Abbott.
   site-url: "https://samabbott.co.uk/WhoisAI"
   repo-url: "https://github.com/seabbs/WhoisAI"
