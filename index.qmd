@@ -14,14 +14,13 @@ Hackathon, Berlin · 10 December 2026 · 15 minutes · Sam Abbott
 
 ::: {.title-banner}
 ![](figures/whoisai-title.png){width="100%" fig-alt="Sam, with a stack
-of issues, talks to seabbs-bot through chat bubbles, with
-seabbs-review-bot beside it. The bot hands work to a crowd of agents
-between two rails marked docs, workflow, tests and targets. The crowd
-feeds four projects, each arrow coloured by its loop and marked with a
-small loop: case bars with a projected fan for the Ebola outbreak size,
-Julia, Stan and R boxes flowing into Python for the Ebola hub port, a
-reporting triangle feeding a model block for fine-tuning, and a map of
-Japan with a dashed route for ComposableRecurrences."}
+of issues, talks to seabbs-bot, with seabbs-review-bot beside it. The bot
+hands work into three loops between two rails marked docs, tests,
+workflow and targets. A teal loop with Sam on it feeds the Ebola outbreak
+size. A slate loop of agents, with a pause where Sam merges, feeds
+fine-tuning. A wide brick loop crowded with agents, steered by Sam from
+outside, feeds the Ebola hub port, Julia, Stan and R into Python, and
+ComposableRecurrences, a map of Japan with a dashed route."}
 :::
 
 [Slides](slides.qmd){.btn .btn-primary}

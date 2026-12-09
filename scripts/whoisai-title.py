@@ -216,60 +216,95 @@ ax.text(4.33, 0.685, "✓", ha="center", va="center", fontsize=10,
 for y in (2.42, 3.62):
     ax.plot([4.55, 15.8], [y, y], color=LINE, lw=5, solid_capstyle="round",
             zorder=0)
-for x, y, name, colour in [(6.42, 3.62, "docs", TEAL),
-                           (9.45, 3.62, "workflow", SLATE),
-                           (7.17, 2.42, "tests", TEAL),
-                           (13.23, 2.42, "targets", BRICK)]:
+for x, y, name, colour in [(7.2, 3.62, "docs", TEAL),
+                           (10.3, 3.62, "workflow", SLATE),
+                           (7.2, 2.42, "tests", TEAL),
+                           (10.3, 2.42, "targets", BRICK)]:
     box(ax, x, y, 1.05, 0.32, name, colour, size=11, fill="white")
 
-# The crowd of agents, talking to each other above the projects.
-rng = np.random.default_rng(3)
-pts = []
-for i, x in enumerate(np.linspace(4.9, 15.5, 15)):
-    y = 3.22 if i % 2 else 2.82
-    pts.append((x + rng.uniform(-0.04, 0.04), y + rng.uniform(-0.04, 0.04)))
-pts = np.array(pts)
-for i in range(len(pts)):
-    for j in range(i + 1, min(i + 3, len(pts))):
-        ax.plot(*pts[[i, j]].T, color=SLATE, lw=1.2, alpha=0.45, zorder=1)
-for i, (x, y) in enumerate(pts):
-    avatar(ax, BOTS[(i + i // 2) % 2], x, y, 0.46, SLATE, alpha=0.9)
-for i in (2, 7, 11):
-    mx, my = pts[i:i + 2].mean(axis=0)
-    ax.add_patch(FancyBboxPatch((mx - 0.17, my - 0.08), 0.34, 0.16,
-                                boxstyle="round,pad=0.01,rounding_size=0.08",
-                                facecolor="white", edgecolor=SLATE, lw=1.2,
-                                zorder=6))
-    for dx in (-0.08, 0, 0.08):
-        ax.add_patch(plt.Circle((mx + dx, my), 0.022, color=SLATE, zorder=7))
-arrow(ax, (3.7, 1.55), pts[0] - (0.1, 0.25), SLATE, rad=-0.2, scale=16,
+RY, RB = 3.02, 0.42  # rings sit between the rails
+
+
+def ring(ax, cx, a, colour, n_heads=3):
+    """A loop of work, drawn as a ring with clockwise arrowheads."""
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(cx + a * np.cos(t), RY + RB * np.sin(t), color=colour, lw=2.6,
+            zorder=2)
+    for k in range(n_heads):
+        t0 = np.pi / 2 - (k + 0.5) * 2 * np.pi / n_heads
+        p = (cx + a * np.cos(t0), RY + RB * np.sin(t0))
+        q = (cx + a * np.cos(t0 - 0.12), RY + RB * np.sin(t0 - 0.12))
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>",
+                                     mutation_scale=16, color=colour, lw=0,
+                                     zorder=3))
+
+
+def on_ring(cx, a, deg):
+    t = np.radians(deg)
+    return cx + a * np.cos(t), RY + RB * np.sin(t)
+
+
+def pause(ax, x, y):
+    """Work stops here for a person."""
+    ax.add_patch(FancyBboxPatch((x - 0.13, y - 0.11), 0.26, 0.22,
+                                boxstyle="round,pad=0,rounding_size=0.05",
+                                facecolor="white", edgecolor=BRICK, lw=1.8,
+                                zorder=8))
+    for dx in (-0.04, 0.04):
+        ax.add_patch(FancyBboxPatch((x + dx - 0.017, y - 0.06), 0.034, 0.12,
+                                    boxstyle="round,pad=0", facecolor=BRICK,
+                                    edgecolor="none", zorder=9))
+
+
+# Person in the loop: Sam on the loop, with one agent.
+TX, TA = 5.65, 0.95
+ring(ax, TX, TA, TEAL)
+avatar(ax, "sam.jpg", *on_ring(TX, TA, 90), 0.42, BRICK)
+avatar(ax, "seabbs-bot.jpg", *on_ring(TX, TA, 330), 0.4, SLATE)
+avatar(ax, "seabbs-review-bot.jpg", *on_ring(TX, TA, 210), 0.4, SLATE)
+
+# Twilight factory: agents on the loop, a pause for Sam to merge.
+SX, SA = 8.75, 0.95
+ring(ax, SX, SA, SLATE)
+for deg, k in [(90, 0), (20, 1), (320, 0), (250, 1)]:
+    avatar(ax, BOTS[k], *on_ring(SX, SA, deg), 0.38, SLATE, alpha=0.9)
+pause(ax, *on_ring(SX, SA, 160))
+avatar(ax, "sam.jpg", *on_ring(SX, SA, 200), 0.36, BRICK)
+avatar(ax, "seabbs-bot.jpg", SX, RY, 0.36, SLATE)
+
+# Dark factory: a crowd on the loop; Sam outside, steering.
+DX, DA = 13.1, 2.1
+ring(ax, DX, DA, BRICK, n_heads=4)
+for k, dx in enumerate(np.linspace(-1.6, 1.6, 5)):
+    for sign in (1, -1):
+        deg = sign * np.degrees(np.arccos(dx / DA))
+        avatar(ax, BOTS[(k + (sign > 0)) % 2], *on_ring(DX, DA, deg), 0.34,
+               SLATE, alpha=0.9)
+avatar(ax, "seabbs-bot.jpg", DX, RY, 0.38, SLATE)
+for k, dx in enumerate((-0.6, -0.33, 0.33, 0.6)):
+    avatar(ax, BOTS[k % 2], DX + dx, RY, 0.26, SLATE, alpha=0.85)
+sx, sy = 15.6, 2.0
+avatar(ax, "sam.jpg", sx, sy, 0.42, BRICK, alpha=0.85)
+arrow(ax, (sx - 0.05, sy + 0.24), on_ring(DX, DA, 340), BRICK, scale=12,
+      lw=1.6)
+
+# seabbs-bot hands work into the loops.
+arrow(ax, (3.7, 1.55), on_ring(TX, TA, 200), SLATE, rad=-0.2, scale=16,
       lw=2)
 
-# Four projects the crowd works on.
-centres = [6.1, 8.75, 11.4, 14.2]
-def loop_glyph(ax, x, y, colour, r=0.16):
-    """A small ring with an arrowhead: the loop a project runs in."""
-    t = np.linspace(np.radians(40), np.radians(340), 40)
-    ax.plot(x + r * np.cos(t), y + r * np.sin(t), color=colour, lw=2.4,
-            solid_capstyle="round", zorder=6)
-    ax.add_patch(FancyArrowPatch(
-        (x + r * np.cos(t[-3]), y + r * np.sin(t[-3])),
-        (x + r * np.cos(t[-1]), y + r * np.sin(t[-1])),
-        arrowstyle="-|>", mutation_scale=12, color=colour, lw=2.4,
-        zorder=6))
-
-
-names = ["Ebola outbreak size", "Ebola hub port", "fine-tuning",
+# The projects, under the loop each ran in.
+centres = [5.65, 8.75, 11.8, 14.5]
+names = ["Ebola outbreak size", "fine-tuning", "Ebola hub port",
          "ComposableRecurrences"]
-loops = [TEAL, BRICK, SLATE, BRICK]
-for cx, draw, name, i, loop in zip(centres,
-                                   [outbreak, porting, finetune, japan],
-                                   names, (1, 5, 9, 12), loops):
+starts = [on_ring(TX, TA, 270), on_ring(SX, SA, 270),
+          on_ring(DX, DA, 235), on_ring(DX, DA, 310)]
+loops = [TEAL, SLATE, BRICK, BRICK]
+for cx, draw, name, p0, loop in zip(centres,
+                                    [outbreak, finetune, porting, japan],
+                                    names, starts, loops):
     draw(ax, cx)
     label(ax, cx, name)
-    p0 = (pts[i][0], pts[i][1] - 0.28)
-    arrow(ax, p0, (cx, 1.75), loop, lw=2.6, scale=16)
-    loop_glyph(ax, (p0[0] + cx) / 2 + 0.32, (p0[1] + 1.75) / 2, loop)
+    arrow(ax, (p0[0], p0[1] - 0.2), (cx, 1.75), loop, lw=2.6, scale=16)
 
 fig.savefig("figures/whoisai-title.png", dpi=160, transparent=True)
 print("wrote figures/whoisai-title.png")
