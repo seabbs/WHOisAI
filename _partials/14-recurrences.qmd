@@ -22,8 +22,8 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 - Custom gradients make models much faster. By hand they are slow to
   write, hard to share and need expertise
 - With LLMs, writing them is now easy
-- So the code we actually use is best generated on the fly, and
-  shared, modular code struggles to compete
+- This implies the code we actually use is best generated on the fly,
+  or at least custom for a given setting
 ::::
 :::: {.cbox .slate}
 **A robot factory**
