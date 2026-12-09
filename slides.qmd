@@ -23,9 +23,13 @@ format:
 
 {{< include _partials/00-plan.qmd >}}
 
+# 1. Ways of working with agents
+
 {{< include _partials/03-bots.qmd >}}
 
 {{< include _partials/05-patterns.qmd >}}
+
+# 2. Some example projects
 
 {{< include _partials/10-bvd.qmd >}}
 
@@ -35,7 +39,7 @@ format:
 
 {{< include _partials/14-recurrences.qmd >}}
 
-{{< include _partials/30-hints.qmd >}}
+# 3. Lessons learnt
 
 {{< include _partials/40-template.qmd >}}
 

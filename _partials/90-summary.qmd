@@ -10,10 +10,6 @@ factory, depending on the project
 model, a port into PyRenew and ComposableRecurrences
 ::::
 :::: {.sitem .brick}
-[👀]{.emoji} **Never be the first reviewer.** Tests, checks and a review bot
-read agent output before you do
-::::
-:::: {.sitem .grey}
 [📐]{.emoji} **Constrain with a template.** Write good docs for people. Point
 agents at them. Leave it at that
 ::::

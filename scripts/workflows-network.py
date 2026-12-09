@@ -107,15 +107,15 @@ def issues(ax, x, y, colour):
             color=colour, fontweight="bold", zorder=7)
 
 
-W, ROW = 12.65, 2.2
-fig = plt.figure(figsize=(12.5, 12.5 * 3 * ROW / W))
+W, ROW = 15.3, 2.2
+fig = plt.figure(figsize=(W, 3 * ROW))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
 ax.set_ylim(0, 3 * ROW)
 ax.set_aspect("equal")
 ax.axis("off")
 
-XS = [1.4, 3.9, 6.4, 8.9, 11.4]
+XS = [3.75, 6.25, 8.75, 11.25, 13.75]
 rows = [
     ("Person in\nthe loop", TEAL,
      ["I open or steer\nevery issue", "I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
@@ -132,10 +132,11 @@ rows = [
 for r, (name, colour, steps) in enumerate(rows):
     y0 = (2 - r) * ROW
     yc = y0 + ROW * 0.6
-    ax.add_patch(FancyBboxPatch((0.15, y0 + 0.1), W - 0.3, ROW - 0.2,
-                                boxstyle="round,pad=0,rounding_size=0.18",
-                                facecolor="white", edgecolor=colour, lw=2.4,
-                                zorder=0))
+    ax.text(1.15, y0 + ROW / 2 + 0.1, name, ha="center", va="center",
+            fontsize=20, color=colour, fontweight="bold", linespacing=1.15)
+    if r:
+        ax.plot([0.2, W - 0.2], [y0 + ROW, y0 + ROW], color="#d1d5db",
+                lw=1.5, zorder=0)
     for k, s in enumerate(steps):
         ax.text(XS[k], y0 + 0.4, s, ha="center", va="center", fontsize=14,
                 color=colour, fontweight="bold" if k == 4 else None,

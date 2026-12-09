@@ -1,28 +1,5 @@
 ## An agent-driven ecosystem
 
-:::: {.columns}
-::: {.column width="30%"}
-::::: {.stack-grid}
-:::: {.cbox .teal}
-**Person in the loop**
-
-- A person works with an agent on each feature, as for EpiNow2
-::::
-:::: {.cbox .slate}
-**Twilight factory**
-
-- Agents do the work and stop for a person at set points
-- A person approves each change before it lands
-::::
-:::: {.cbox .brick}
-**Dark factory**
-
-- Agents do the work and land it with no person in between
-- People steer by setting goals and reading the results
-::::
-:::::
-:::
-::: {.column width="70%"}
 ![](figures/workflows-network.png){width="100%"
 fig-alt="Three workflows for a change. Person in the loop: I open or
 steer every issue, scope a feature with an agent, the agent writes it
@@ -37,9 +14,4 @@ I steer by reading the docs and main."}
 Mollick 2026, [The Organizational AI
 Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap)
 :::
-:::
-::::
 
-<!-- CHECK: "nearly all the code" is Sam's framing; the evidence is the
-bot's 1,736 of 2,402 merged pull requests (72%), and Dependabot adds
-295 more. -->

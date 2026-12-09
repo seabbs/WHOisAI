@@ -37,7 +37,6 @@ In our recent work, including our model of the 2026 Ebola outbreak in the Democr
 We work with them with a person in the loop, as a twilight factory where agents stop for a person at set points, or as a dark factory where they land changes with no person in between.
 Our examples are a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
 In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
-Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
 What helps is good docs for people that agents are pointed at, a workflow to follow, and a target to optimise against.
 :::
 

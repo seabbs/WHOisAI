@@ -2,13 +2,13 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- Ways of working with agents
-- Some example projects
-- Hints, tips and challenges
-- Constraining agents with a template
-- Constraining agents with a workflow
-- Optimisation loops for set targets
-- Summary
+1. Ways of working with agents
+2. Some example projects
+3. Lessons learnt
+    - Constrain agents with a template
+    - Constrain agents with a workflow
+    - Give agents a target to optimise against
+4. Summary
 :::
 ::: {.column width="32%"}
 ![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
