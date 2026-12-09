@@ -5,6 +5,10 @@
 16 November already shows rounds r4 and "slots", so earlier work lived
 elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 
+:::: {.sitem .slate}
+**Twilight factory, moving to a person in the loop**
+::::
+
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}

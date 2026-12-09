@@ -1,5 +1,9 @@
 ## Estimating the size of the 2026 Bundibugyo virus outbreak
 
+:::: {.sitem .teal}
+**Person in the loop, moving to a twilight factory**
+::::
+
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}

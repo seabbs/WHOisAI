@@ -7,6 +7,10 @@ fig-alt="epinowcast hex logo"}
 PyRenew code came in as "Sync the PyRenew model code from the prototype"
 (27 October); where the prototype lived is not in this repo. -->
 
+:::: {.sitem .brick}
+**Largely a dark factory**
+::::
+
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
