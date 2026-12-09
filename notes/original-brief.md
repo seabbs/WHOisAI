@@ -12,7 +12,7 @@ Title: "What works when working with AI?" (first proposed as "WHO is AI: What wo
 
 > It needs to have the same structure and style as my recent presentations, i.e. Münster, and borrow heavily from their content, i.e. style, wording, whole slides, schematics etc.
 >
-> Content wise, we should have a few slides, as in Münster, on examples of the kind of work you can do, i.e. BVD outbreak size, fine-tune, chronofix updated/adapted to delaytree (now on epinowcast and renamed).
+> Content wise, we should have a few slides, as in Münster, on examples of the kind of work you can do, i.e. BVD outbreak size, fine-tune, chronodist updated and adapted to epidisttree (now on epinowcast and renamed).
 > Then a few slides on working patterns.
 > A slide on the different loops, i.e. person in the loop, twilight, dark etc. from Münster.
 > Then hints, tips, challenges and ideas (from our other slides, wording intact).

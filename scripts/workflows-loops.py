@@ -3,18 +3,14 @@
 
 Usage:
     ./scripts/workflows-loops.py
-    ./scripts/workflows-loops.py --banner
 
 Each way of working is a tilted ring, with its five steps around it as a loop. The centre of each ring
 shows who does the work: Sam alone, a bot with a few agents, or a bot
 with a crowd of agents. Text is set in Alata, the heading font of
 samabbott.co.uk, fetched from Google Fonts.
-Writes figures/workflows-loops.png. With --banner it drops the step
-labels, puts each name under its loop and writes the title and home page
-banner, figures/whoisai-title.png.
+Writes figures/workflows-loops.png.
 """
 
-import sys
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -151,10 +147,9 @@ def centre_crowd(ax, cx, cy, n, r, seed):
         avatar(ax, bot, px, py, 0.42, SLATE, alpha=0.9)
 
 
-BANNER = "--banner" in sys.argv
 A, B, CY = 3.1, 2.0, 3.75
 W = 23.2
-Y0, Y1 = (CY - B - 1.75, CY + B + 1.2) if BANNER else (0, 8.6)
+Y0, Y1 = 0, 8.6
 fig = plt.figure(figsize=(W, Y1 - Y0))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -175,21 +170,24 @@ panels = [
 ]
 
 
-def gate(ax, cx, t, colour):
-    """A bar across the ring: work stops here for a person."""
+def gate(ax, cx, t):
+    """A pause badge on the ring: work stops here for a person."""
     x, y = ring_point(cx, CY, A, B, t)
-    nx, ny = np.cos(t) / A, np.sin(t) / B
-    n = np.hypot(nx, ny)
-    nx, ny = nx / n * 0.42, ny / n * 0.42
-    ax.plot([x - nx, x + nx], [y - ny, y + ny], color=colour, lw=7,
-            solid_capstyle="round", zorder=4)
+    ax.add_patch(FancyBboxPatch((x - 0.24, y - 0.2), 0.48, 0.4,
+                                boxstyle="round,pad=0,rounding_size=0.1",
+                                facecolor="white", edgecolor=BRICK, lw=2.2,
+                                zorder=6))
+    for dx in (-0.07, 0.07):
+        ax.add_patch(FancyBboxPatch((x + dx - 0.03, y - 0.11), 0.06, 0.22,
+                                    boxstyle="round,pad=0,rounding_size=0.03",
+                                    facecolor=BRICK, edgecolor="none",
+                                    zorder=7))
 
 
 for p, (name, colour, cx, steps) in enumerate(panels):
     n = len(steps)
     ang = [np.pi / 2 - k * 2 * np.pi / n for k in range(n)]
-    ny = CY - B - 1.2 if BANNER else CY + B + 2.25
-    ax.text(cx, ny, name, ha="center", va="center", fontsize=30,
+    ax.text(cx, CY + B + 2.25, name, ha="center", va="center", fontsize=30,
             color=colour)
     gap = 0.36 if n == 5 else 0.42
     for k in range(n):
@@ -197,8 +195,6 @@ for p, (name, colour, cx, steps) in enumerate(panels):
         ring_arrow(ax, cx, CY, A, B, ang[k] - gap, end, colour)
     nodes = [ring_point(cx, CY, A, B, t) for t in ang]
     for k, ((x, y), s) in enumerate(zip(nodes, steps)):
-        if BANNER:
-            break
         if abs(x - cx) < 0.5:
             lx, ly = x, y + (0.85 if y > CY else -0.85)
         elif y < CY - 0.5 or abs(y - CY) < 0.3:
@@ -212,7 +208,7 @@ for p, (name, colour, cx, steps) in enumerate(panels):
     (x0, y0), (x1, y1), (x2, y2), (x3, y3) = nodes[:4]
     if n == 5:
         x4, y4 = nodes[4]
-        gate(ax, cx, (ang[3] + ang[4]) / 2, BRICK)
+        gate(ax, cx, (ang[3] + ang[4]) / 2)
         avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.6, BRICK)
         card(ax, x4 + 0.4, y4, ["main"], INK, w=0.62)
         tick(ax, x4 + 0.68, y4 + 0.15)
@@ -253,12 +249,10 @@ for p, (name, colour, cx, steps) in enumerate(panels):
         avatar(ax, "sam.jpg", sx, sy, 0.6, BRICK)
         card(ax, sx - 0.75, sy, ["docs", "main"], INK, w=0.6)
         arrow(ax, (sx + 0.32, sy), (x0 - 0.62, y0 + 0.1), BRICK, ls="--")
-        if not BANNER:
-            ax.text(sx - 0.35, sy - 0.75, "I read docs and\nmain, and steer",
+        ax.text(sx - 0.35, sy - 0.75, "I read docs and\nmain, and steer",
                     ha="center", va="center", fontsize=16, color=BRICK,
                     linespacing=1.15)
 
-out = ROOT / "figures" / ("whoisai-title.png" if BANNER
-                          else "workflows-loops.png")
+out = ROOT / "figures" / "workflows-loops.png"
 fig.savefig(out, dpi=150, facecolor="white")
 print(f"wrote {out}")

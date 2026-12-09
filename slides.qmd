@@ -7,7 +7,7 @@ date: 2026-12-10
 date-format: "D MMMM YYYY"
 title-slide-attributes:
   data-background-image: figures/whoisai-title.png
-  data-background-size: 70%
+  data-background-size: 82%
   data-background-position: 50% 92%
 format:
   revealjs:

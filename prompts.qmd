@@ -29,7 +29,7 @@ In the order I sent them.
 1. Did you accept the bot access invite for the repo as needed?
 1. We should have these other talks locally, but if not you can update them.
 1. If it's one agent's worth of work, you could just do it yourself.
-1. The chronodist to delaytree rename isn't interesting. This is the kind of thing I didn't want, inventing new things for no reason.
+1. The chronodist to epidisttree rename isn't interesting. This is the kind of thing I didn't want, inventing new things for no reason.
 1. If ComposableRecurrences is getting a steer slide, it needs an intro slide as part of the examples.
 1. I think we open with some ways of working with AI, with our person in the loop and factory material.
 1. The ComposableRecurrences slide is terrible. No images. Use the blog post.
@@ -42,7 +42,7 @@ In the order I sent them.
 1. Remove the "WHO is AI" prefix from the slides and website as it looks stupid.
 1. What kind of project each workflow is doesn't make sense on the first slide, as we haven't introduced them yet.
 1. Could make the schematics better using seabbs-bot, me and the others in networks.
-1. The delaytree slide should be about what it is, folding a range of methods together into a brms extension. Get it from the docs.
+1. The epidisttree slide should be about what it is, folding a range of methods together into a brms extension. Get it from the docs.
 1. I think we should drop that example anyway for length. We won't lose much, right?
 1. Make the factory schematics use space more generously.
 1. A first slide introducing seabbs-bot and seabbs-review-bot, their workflows and pictures from Münster.
@@ -50,3 +50,55 @@ In the order I sent them.
 1. The schematics on factories are still too small.
 1. Show, don't tell. Watch for LLM speak. Use the language style from previous talks.
 1. Link to the prompts as you do for other talks.
+1. Drop all the bullets on the first slide and instead include the harness schematic from my Münster "what is an agent" slide.
+1. Can we have a new custom schematic for this talk, for the home page and title?
+1. In the dark factory, agents mostly manage issues, with me as a steer. That needs to be on the schematic. Similar in twilight. In person in the loop, all issues come from me or are steered by me.
+1. Cut "the next day".
+1. Cut "It forecasts new ones with no setup".
+1. Cut "We tell it which series belong together, such as one place's delays".
+1. The gradients box is missing a last bullet on why this is the problem. The code we actually use is best generated on the fly, or at least custom for a given setting.
+1. Cut "A robot factory". It comes later than the intro to ComposableRecurrences.
+1. Give the schematics on "An agent-driven ecosystem" titles and do away with the bullets and boxes.
+1. Not sure we need the challenges or where to start slides.
+1. We need segue slides between the sections.
+1. Package logos bigger in the slides.
+1. "A reviewer catches the rest": add robot.
+1. Cut "Why we did it" and "Where it came from". They don't add anything.
+1. Cut "An experiment" as it is vague. Cut "How we checked".
+1. Each project needs a clear marker for its development style. Ebola outbreak size is person in the loop moving to a twilight factory. ComposableRecurrences is largely a dark factory moving to a twilight factory. Fine-tuning is a twilight factory moving to a person in the loop. Porting the CDC models is largely dark.
+1. The schematics on "An agent-driven ecosystem" need space between them.
+1. Can we move to a less basic colour scheme for this deck, inspired by samabbott.co.uk?
+1. Slim down the skills slide. Note that over time I have relied on them less, and more on agent behaviour as my workflows moved, but I want to revisit this.
+1. Remove the steering slides for ComposableRecurrences and fine-tuning. Instead, give insight points from our blog post and previous slides about what worked and what didn't. Add a slide on the benefits of optimisation loops. Porting is so easy as we can test against known code. Existing packages can be thought of as a reference set. Getting something working on a platform, like a GPU, is also a good target, and so are run time improvements, but they need rigid independent testing as agents try and reward hack. All of these benefit from lots of infrastructure, independent of the agents, to channel their behaviour.
+1. The summary could do with improvement based on our changes.
+1. Make space for the Japan map on the ComposableRecurrences slide, even if small at the bottom.
+1. Cut "A structured workflow for the agent to follow" and move the other callout to the bottom.
+1. The summary is too verbose. Prune it.
+1. Try the home page schematic again, working in more of the ideas of the slides and our new colour scheme.
+1. No need for the sub-bullets under lessons learnt on the plan slide. Just show it as a banner.
+1. Is it all on GitHub, building and passing?
+1. Old colours on "Meet my agents".
+1. The schematic on "An agent-driven ecosystem": the different types aren't visually separate.
+1. Each factory could be more three-dimensional, a loop with many bots, to represent the workflow.
+1. The points on the "what worked" slide are meant to be per project, in the examples.
+1. Don't repeat the later lessons. Call it "Some specific lessons I have learnt".
+1. Cut "that record how I work" from the skills slide title.
+1. A skill is basically markdown with a title and summary the agent sees, so it can choose to load the rest, or a hook loads it at set points. Add that I have a bunch of agent-written skills for different tasks. Put the total in the figure and cut that bullet. Cut "I want to revisit this". Instead say I need to assess what role these play with newer models.
+1. The spacing under the development-style banner is poor, on all the examples.
+1. The new slide theme has logos overlapping the background. Revert to a white background.
+1. Logos bigger on the deck.
+1. The optimisation loops slide has too much text. Use a schematic for these points. The ComposableRecurrences plot is already on the right.
+1. "Lessons learnt" hasn't moved either.
+1. Change the list of examples in the summary to "Yeah, we can all do some cool stuff now".
+1. "can't", not "cannot".
+1. The Thank you slide should link to my talks page, my recent ComposableRecurrences blog post and one link for each other example. The background discs on the loops aren't needed and the central spokes could be bigger. Should these ideas be part of the header for this talk?
+1. Yes, use the loops in the header.
+1. Are we being precise enough on the difference between dark and twilight? Get more into the schematic and less text.
+1. Cut the Japan map. It just doesn't fit.
+1. The points on the lessons slide should be in the examples they refer to, in the space we made, not on their own slide. Then a section heading for the detailed slides. They aren't lessons, as I don't know if they are right: "Some more on potential ways to work well with agents".
+1. All the text on the optimisation slide is now gone. That is a bit much.
+1. Very agent. Use my language and try again.
+1. Get this all updated and working on GitHub.
+1. Nothing embarrassing in the prompts? Clean up if so, and check all my prompts are done.
+1. The red line in the loop schematic is a bit basic. For the title schematic I prefer the approach that combines ideas from across the talk, even if busy, rather than repeating a slide.
+1. Rename "An agent-driven ecosystem" to "Some workflows for working with agents".

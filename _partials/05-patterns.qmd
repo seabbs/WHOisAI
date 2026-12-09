@@ -1,4 +1,4 @@
-## An agent-driven ecosystem
+## Some workflows for working with agents
 
 ![](figures/workflows-loops.png){width="100%"
 fig-alt="Three loops of work. Person in the loop: I open every issue,
