@@ -287,3 +287,7 @@
 
 /* White figure backgrounds blend into the paper. */
 .reveal .slides img { mix-blend-mode: multiply; }
+
+/* Space between a slide's banner and the content under it. */
+.reveal .slides section > .sitem { margin-bottom: 0.8em; }
+.reveal .slides section > .sitem + .columns { margin-top: 0.4em; }
