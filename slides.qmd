@@ -23,7 +23,7 @@ format:
 
 {{< include _partials/00-plan.qmd >}}
 
-{{< include _partials/20-patterns.qmd >}}
+{{< include _partials/05-patterns.qmd >}}
 
 {{< include _partials/10-bvd.qmd >}}
 
