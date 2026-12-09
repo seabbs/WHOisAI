@@ -10,15 +10,6 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
-:::: {.cbox .teal}
-**What it is**
-
-- A domain-specific language for discrete-time models built from
-  recurrences and convolutions
-- Gradients comparable to or faster than robot-written ones, on CPU and
-  GPU
-- Our other packages build their models on it
-::::
 :::: {.cbox .brick}
 **The problem**
 
@@ -42,7 +33,14 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/recurrences-draw.svg){width="100%"
+![](figures/recurrences-schematic.png){width="100%"
+fig-alt="Operators, a recurrence for the renewal and a convolution for
+the delay, and extensions, age groups, regions, a finite population and
+a changing delay, compose into one model. Its gradient runs on every
+automatic differentiation backend, ForwardDiff, ReverseDiff, Enzyme and
+Mooncake, on CPU and GPU."}
+
+![](figures/recurrences-draw.svg){width="52%" fig-align="center"
 fig-alt="One draw from the model for four strata (columns). The top row
 shows the instantaneous reproduction number and the effective
 reproduction number after depletion, the middle row infections, and the

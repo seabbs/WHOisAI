@@ -112,3 +112,4 @@ In the order I sent them.
 1. "Pick the loop for the project" is still vague. Multiple workflows; different projects likely require different ones.
 1. Try and get the summary points from our deck, in the order of the deck.
 1. Cut "Benefits of" from the optimisation loops title.
+1. Cut text on the ComposableRecurrences slide using a schematic of the project details, above the current plot, which gets smaller.
