@@ -7,6 +7,7 @@ The repo was scaffolded from `~/code/seabbs/MunsterHowILLM` and keeps its struct
 ## Rules
 
 - Reuse Münster slides, wording, schematics and figures where they fit; do not rewrite slides that work.
+- Do not add new content or framing the source decks do not have. Change only what the new talk needs.
 - Sam Abbott is the only author; thank Sebastian Funk.
 - UK English, one sentence per line in prose, no LLM-isms (see `notes/llmisms.md`, `notes/style.md`, `notes/drafting-rules.md`).
 - Link generously to our repos, reports, posts and talks.
