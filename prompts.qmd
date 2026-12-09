@@ -102,3 +102,6 @@ In the order I sent them.
 1. Nothing embarrassing in the prompts? Clean up if so, and check all my prompts are done.
 1. The red line in the loop schematic is a bit basic. For the title schematic I prefer the approach that combines ideas from across the talk, even if busy, rather than repeating a slide.
 1. Rename "An agent-driven ecosystem" to "Some workflows for working with agents".
+1. Agents tried to oversimplify, on the What I noticed slide.
+1. Add to what I noticed for Ebola outbreak size: very odd bugs, hard to spot, but visual inspection of the results seems to work quite well.
+1. In the examples the colour scheme is off, with repeated boxes on some pages.

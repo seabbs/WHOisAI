@@ -29,7 +29,7 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 - This implies the code we actually use is best generated on the fly,
   or at least custom for a given setting
 ::::
-:::: {.cbox .brick}
+:::: {.cbox .slate}
 **What I noticed**
 
 - Agreeing the API contract and the optimisation loops before I left let

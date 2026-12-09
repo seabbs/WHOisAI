@@ -29,6 +29,8 @@
 
 - Agents write a lot of complex code, quickly, and not the way a person
   would. It is hard to review
+- Very odd bugs that are hard to spot. Inspecting the results visually
+  seems to work quite well
 ::::
 :::::
 :::

@@ -35,7 +35,7 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 
 - Reviewing our paper plan against the code, again and again, kept them
   together
-- When stuck, agents reached for shortcuts, such as another method or
+- Agents tried to oversimplify, such as switching to another method or
   dropping the delays
 ::::
 :::::
