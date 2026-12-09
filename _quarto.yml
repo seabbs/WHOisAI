@@ -5,7 +5,7 @@ project:
     - "*.qmd"
 
 website:
-  title: "WHO is AI: What works when working with AI?"
+  title: "What works when working with AI?"
   description: |
     A 15 minute talk on what works when working with AI agents, for the
     Open Agent Skills Hackathon, Berlin.
@@ -18,7 +18,7 @@ website:
   open-graph: true
   twitter-card: true
   navbar:
-    title: "WHO is AI: What works when working with AI?"
+    title: "What works when working with AI?"
     left:
       - text: "About"
         href: index.qmd

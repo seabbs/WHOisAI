@@ -1,4 +1,4 @@
-# WHO is AI: What works when working with AI?
+# What works when working with AI?
 
 A 15 minute talk on what works when working with AI agents in infectious disease modelling, for the Reusable AI for Pandemic and Epidemic Intelligence Open Agent Skills Hackathon.
 Sam Abbott, London School of Hygiene & Tropical Medicine.

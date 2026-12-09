@@ -1,5 +1,5 @@
 ---
-title: "WHO is AI: What works when working with AI?"
+title: "What works when working with AI?"
 subtitle: >-
   Open Agent Skills Hackathon, Berlin
 description: >-

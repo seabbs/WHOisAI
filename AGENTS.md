@@ -1,6 +1,6 @@
 # Agent notes for WhoisAI
 
-A 15 minute Quarto revealjs talk, "WHO is AI: What works when working with AI?", for the Open Agent Skills Hackathon in Berlin on 10 December 2026.
+A 15 minute Quarto revealjs talk, "What works when working with AI?", for the Open Agent Skills Hackathon in Berlin on 10 December 2026.
 Read `notes/original-brief.md` first; it holds Sam's steer.
 The repo was scaffolded from `~/code/seabbs/MunsterHowILLM` and keeps its structure, style and build.
 

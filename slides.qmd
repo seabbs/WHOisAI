@@ -1,5 +1,5 @@
 ---
-title: "WHO is AI: What works when working with AI?"
+title: "What works when working with AI?"
 author: "Sam Abbott"
 institute: "London School of Hygiene & Tropical Medicine"
 subtitle: "Open Agent Skills Hackathon, Berlin"

@@ -6,7 +6,7 @@ Billy (organiser) asked for practical experience and learnings in this area, for
 Seb (Sebastian Funk) and Sam were invited together, as for the HPRU talk, but Sam is speaking.
 Sam Abbott only as author on the slides, thanking Seb.
 
-Title: "WHO is AI: What works when working with AI?"
+Title: "What works when working with AI?"
 
 ## Sam's steer, 9 December 2026 (typos corrected)
 
