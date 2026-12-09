@@ -95,14 +95,11 @@ the kit's self-drift workflow and how it is used; confirm. -->
 ::: {.column width="40%"}
 - A skill is a named file of instructions. The agent loads it when a
   task needs it
-- Many write down a guide I like, such as a blog post on pull requests
-- Others record my own workflow, such as keeping one Julia session open
 - Agents on my laptop loaded my skills 614 times from 20 July to
   6 December
-- Hooks start the two pull request skills
-- Skills and hooks matter less as models improve
-- Instruction files mostly link to docs written for people, as in the
-  EpiAware example. Mine add habits such as writing style
+- Over time I have relied on them less, and more on agent behaviour, as
+  my workflows moved
+- I want to revisit this
 :::
 ::: {.column width="60%"}
 ![](figures/how-skills-use.png){width="100%"
@@ -114,8 +111,7 @@ Language guides are teal and workflow steps slate."}
 ::: {.attribution}
 Skill tool calls in the Claude Code session logs on my laptop, subagents
 included, 20 July to 6 December 2026, skills from
-[seabbs/skills](https://github.com/seabbs/skills) and my dotfiles only ·
-[Willison 2026](https://simonwillison.net/2026/Nov/9/details-summary/)
+[seabbs/skills](https://github.com/seabbs/skills) and my dotfiles only
 :::
 :::
 ::::
