@@ -30,6 +30,12 @@ fig-alt="ComposableRecurrences.jl hex logo"}
   or at least custom for a given setting
 ::::
 :::::
+
+![](figures/recurrences-japan.png){width="75%" fig-align="center"
+fig-alt="A map of Japan with a dashed line along the main rail corridor
+from Sapporo in the north to Nagasaki in the south west, with changes
+merged each day of the trip. Built from my phone on trains across
+Japan."}
 :::
 ::: {.column width="60%"}
 ![](figures/recurrences-draw.svg){width="100%"
