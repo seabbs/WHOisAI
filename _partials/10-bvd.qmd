@@ -24,6 +24,12 @@
 - Forecast evaluation in real time
 - Infrastructure to fit and check the model in public
 ::::
+:::: {.cbox .brick}
+**What I noticed**
+
+- Agents write a lot of complex code, quickly, and not the way a person
+  would. It is hard to review
+::::
 :::::
 :::
 ::: {.column width="60%"}

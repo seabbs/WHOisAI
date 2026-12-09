@@ -3,14 +3,18 @@
 
 Usage:
     ./scripts/workflows-loops.py
+    ./scripts/workflows-loops.py --banner
 
 Each way of working is a tilted ring, with its five steps around it as a loop. The centre of each ring
 shows who does the work: Sam alone, a bot with a few agents, or a bot
 with a crowd of agents. Text is set in Alata, the heading font of
 samabbott.co.uk, fetched from Google Fonts.
-Writes figures/workflows-loops.png.
+Writes figures/workflows-loops.png. With --banner it drops the step
+labels, puts each name under its loop and writes the title and home page
+banner, figures/whoisai-title.png.
 """
 
+import sys
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -147,51 +151,71 @@ def centre_crowd(ax, cx, cy, n, r, seed):
         avatar(ax, bot, px, py, 0.42, SLATE, alpha=0.9)
 
 
-W, H = 23.2, 8.6
-fig = plt.figure(figsize=(W, H))
+BANNER = "--banner" in sys.argv
+A, B, CY = 3.1, 2.0, 3.75
+W = 23.2
+Y0, Y1 = (CY - B - 1.75, CY + B + 1.2) if BANNER else (0, 8.6)
+fig = plt.figure(figsize=(W, Y1 - Y0))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
-ax.set_ylim(0, H)
+ax.set_ylim(Y0, Y1)
 ax.set_aspect("equal")
 ax.axis("off")
 
-A, B, CY = 3.1, 2.0, 3.75
-ANG = [np.pi / 2 - k * 2 * np.pi / 5 for k in range(5)]
 panels = [
     ("Person in the loop", TEAL, 4.0,
-     ["I open or steer\nevery issue", "I scope a feature\nwith an agent",
-      "Agent writes it,\nI check as it goes", "Tests and\nreview agent",
-      "I review\nand merge"]),
+     ["I open every issue", "I scope it\nwith an agent",
+      "Agent writes,\nI watch", "Tests and\nreview agent", "I merge"]),
     ("Twilight factory", SLATE, 11.6,
-     ["Agents manage issues,\nI add steers", "Agent opens a\npull request",
-      "Tests, AD, JET,\nformat, docs", "Review agent",
-      "Person reviews\nand merges"]),
+     ["Agents open issues,\nI steer", "Agent opens\na PR",
+      "Tests, AD,\nJET, docs", "Review agent", "I merge"]),
     ("Dark factory", BRICK, 19.2,
-     ["Agents manage issues,\nI add steers", "Agent opens a\npull request",
-      "Tests and\nreview agent", "Agent merges",
-      "I steer by reading\nthe docs and main"]),
+     ["Agents open issues", "Agent opens\na PR",
+      "Tests and\nreview agent", "Agent merges"]),
 ]
 
+
+def gate(ax, cx, t, colour):
+    """A bar across the ring: work stops here for a person."""
+    x, y = ring_point(cx, CY, A, B, t)
+    nx, ny = np.cos(t) / A, np.sin(t) / B
+    n = np.hypot(nx, ny)
+    nx, ny = nx / n * 0.42, ny / n * 0.42
+    ax.plot([x - nx, x + nx], [y - ny, y + ny], color=colour, lw=7,
+            solid_capstyle="round", zorder=4)
+
+
 for p, (name, colour, cx, steps) in enumerate(panels):
-    ax.text(cx, CY + B + 2.25, name, ha="center", va="center", fontsize=30,
+    n = len(steps)
+    ang = [np.pi / 2 - k * 2 * np.pi / n for k in range(n)]
+    ny = CY - B - 1.2 if BANNER else CY + B + 2.25
+    ax.text(cx, ny, name, ha="center", va="center", fontsize=30,
             color=colour)
-    gap = 0.36
-    for k in range(5):
-        ring_arrow(ax, cx, CY, A, B, ANG[k] - gap, ANG[(k + 1) % 5] + gap
-                   if k < 4 else ANG[0] - 2 * np.pi + gap, colour)
-    nodes = [ring_point(cx, CY, A, B, t) for t in ANG]
+    gap = 0.36 if n == 5 else 0.42
+    for k in range(n):
+        end = ang[k + 1] + gap if k < n - 1 else ang[0] - 2 * np.pi + gap
+        ring_arrow(ax, cx, CY, A, B, ang[k] - gap, end, colour)
+    nodes = [ring_point(cx, CY, A, B, t) for t in ang]
     for k, ((x, y), s) in enumerate(zip(nodes, steps)):
-        if k == 0:
-            lx, ly = x, y + 0.85
-        elif k in (2, 3):
-            lx, ly = x, y - 0.8
+        if BANNER:
+            break
+        if abs(x - cx) < 0.5:
+            lx, ly = x, y + (0.85 if y > CY else -0.85)
+        elif y < CY - 0.5 or abs(y - CY) < 0.3:
+            lx, ly = x, y - 0.85
         else:
-            lx, ly = x - np.sign(x - cx) * 1.6, y + 0.5
-        ax.text(lx, ly, s, ha="center", va="center", fontsize=14,
-                color=INK if k != 4 else colour, linespacing=1.15, zorder=9,
-                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none",
-                          alpha=0.85))
-    (x0, y0), (x1, y1), (x2, y2), (x3, y3), (x4, y4) = nodes
+            lx, ly = x - np.sign(x - cx) * 1.55, y + 0.55
+        ax.text(lx, ly, s, ha="center", va="center", fontsize=16,
+                color=colour if s == "I merge" else INK, linespacing=1.15,
+                zorder=9, bbox=dict(boxstyle="round,pad=0.15", fc="white",
+                                    ec="none", alpha=0.85))
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = nodes[:4]
+    if n == 5:
+        x4, y4 = nodes[4]
+        gate(ax, cx, (ang[3] + ang[4]) / 2, BRICK)
+        avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.6, BRICK)
+        card(ax, x4 + 0.4, y4, ["main"], INK, w=0.62)
+        tick(ax, x4 + 0.68, y4 + 0.15)
     if p == 0:
         avatar(ax, "sam.jpg", x0 - 0.3, y0, 0.55, BRICK)
         issues(ax, x0 + 0.38, y0, TEAL)
@@ -199,43 +223,42 @@ for p, (name, colour, cx, steps) in enumerate(panels):
         avatar(ax, "seabbs-bot.jpg", x1 + 0.3, y1, 0.5, SLATE)
         avatar(ax, "seabbs-bot.jpg", x2 - 0.3, y2, 0.5, SLATE)
         card(ax, x2 + 0.35, y2, ["code"], SLATE, w=0.62)
+        avatar(ax, "sam.jpg", x2 + 0.35, y2 + 0.55, 0.3, BRICK)
         card(ax, x3 - 0.35, y3, ["tests"], TEAL, w=0.66)
         avatar(ax, "seabbs-review-bot.jpg", x3 + 0.32, y3, 0.5, SLATE)
         tick(ax, x3 + 0.52, y3 + 0.2)
-        avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.55, BRICK)
-        card(ax, x4 + 0.38, y4, ["main"], INK, w=0.62)
-        tick(ax, x4 + 0.66, y4 + 0.15)
         avatar(ax, "sam.jpg", cx, CY - 0.15, 1.3, BRICK)
-    else:
-        avatar(ax, "seabbs-bot.jpg", x0 - 0.3, y0, 0.5, SLATE)
-        issues(ax, x0 + 0.38, y0, colour)
+        continue
+    avatar(ax, "seabbs-bot.jpg", x0 - 0.3, y0, 0.5, SLATE)
+    issues(ax, x0 + 0.38, y0, colour)
+    avatar(ax, "seabbs-bot.jpg", x1 - 0.3, y1, 0.5, SLATE)
+    card(ax, x1 + 0.32, y1, ["PR"], SLATE, w=0.5)
+    avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.85, SLATE)
+    if p == 1:
         avatar(ax, "sam.jpg", x0 + 1.0, y0 + 0.05, 0.34, BRICK)
-        avatar(ax, "seabbs-bot.jpg", x1 - 0.3, y1, 0.5, SLATE)
-        card(ax, x1 + 0.32, y1, ["PR"], SLATE, w=0.5)
-        if p == 1:
-            card(ax, x2, y2, ["tests · AD", "JET · docs"], TEAL,
-                 w=1.25)
-            avatar(ax, "seabbs-review-bot.jpg", x3, y3, 0.55, SLATE)
-            tick(ax, x3 + 0.22, y3 + 0.22)
-            avatar(ax, "sam.jpg", x4 - 0.3, y4, 0.55, BRICK)
-            card(ax, x4 + 0.38, y4, ["main"], INK, w=0.62)
-            tick(ax, x4 + 0.66, y4 + 0.15)
-            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.85, SLATE)
-            centre_crowd(ax, cx, CY - 0.15, 6, 0.95, seed=1)
-            avatar(ax, "sam.jpg", cx + 1.55, CY - 1.0, 0.42, BRICK,
-                   alpha=0.9)
-        else:
-            card(ax, x2 - 0.35, y2, ["tests"], TEAL, w=0.66)
-            avatar(ax, "seabbs-review-bot.jpg", x2 + 0.32, y2, 0.5, SLATE)
-            tick(ax, x2 + 0.52, y2 + 0.2)
-            avatar(ax, "seabbs-bot.jpg", x3 - 0.3, y3, 0.5, SLATE)
-            card(ax, x3 + 0.38, y3, ["main"], INK, w=0.62)
-            tick(ax, x3 + 0.66, y3 + 0.15)
-            card(ax, x4 - 0.35, y4, ["docs", "main"], INK, w=0.6)
-            avatar(ax, "sam.jpg", x4 + 0.38, y4, 0.5, BRICK, alpha=0.75)
-            avatar(ax, "seabbs-bot.jpg", cx, CY - 0.15, 0.85, SLATE)
-            centre_crowd(ax, cx, CY - 0.15, 10, 1.05, seed=2)
+        card(ax, x2, y2, ["tests · AD", "JET · docs"], TEAL, w=1.25)
+        avatar(ax, "seabbs-review-bot.jpg", x3, y3, 0.55, SLATE)
+        tick(ax, x3 + 0.22, y3 + 0.22)
+        centre_crowd(ax, cx, CY - 0.15, 6, 0.95, seed=1)
+    else:
+        card(ax, x2 - 0.35, y2, ["tests"], TEAL, w=0.66)
+        avatar(ax, "seabbs-review-bot.jpg", x2 + 0.32, y2, 0.5, SLATE)
+        tick(ax, x2 + 0.52, y2 + 0.2)
+        avatar(ax, "seabbs-bot.jpg", x3 - 0.3, y3, 0.5, SLATE)
+        card(ax, x3 + 0.38, y3, ["main"], INK, w=0.62)
+        tick(ax, x3 + 0.66, y3 + 0.15)
+        centre_crowd(ax, cx, CY - 0.15, 10, 1.05, seed=2)
+        # Outside the loop: I read the docs and main, and steer issues.
+        sx, sy = cx - A - 0.2, CY + B + 0.55
+        avatar(ax, "sam.jpg", sx, sy, 0.6, BRICK)
+        card(ax, sx - 0.75, sy, ["docs", "main"], INK, w=0.6)
+        arrow(ax, (sx + 0.32, sy), (x0 - 0.62, y0 + 0.1), BRICK, ls="--")
+        if not BANNER:
+            ax.text(sx - 0.35, sy - 0.75, "I read docs and\nmain, and steer",
+                    ha="center", va="center", fontsize=16, color=BRICK,
+                    linespacing=1.15)
 
-out = ROOT / "figures" / "workflows-loops.png"
+out = ROOT / "figures" / ("whoisai-title.png" if BANNER
+                          else "workflows-loops.png")
 fig.savefig(out, dpi=150, facecolor="white")
 print(f"wrote {out}")

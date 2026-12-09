@@ -30,6 +30,14 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 - We fine-tune Chronos-2 on them
 - Tested on past German COVID-19 data, and live for Ebola
 ::::
+:::: {.cbox .brick}
+**What I noticed**
+
+- Reviewing our paper plan against the code, again and again, kept them
+  together
+- When stuck, agents reached for shortcuts, such as another method or
+  dropping the delays
+::::
 :::::
 :::
 ::: {.column width="60%"}

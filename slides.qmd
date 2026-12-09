@@ -7,7 +7,7 @@ date: 2026-12-10
 date-format: "D MMMM YYYY"
 title-slide-attributes:
   data-background-image: figures/whoisai-title.png
-  data-background-size: 82%
+  data-background-size: 70%
   data-background-position: 50% 92%
 format:
   revealjs:
@@ -39,9 +39,7 @@ format:
 
 {{< include _partials/14-recurrences.qmd >}}
 
-# 3. Lessons learnt
-
-{{< include _partials/35-what-worked.qmd >}}
+# 3. Some more on potential ways to work well with agents
 
 {{< include _partials/40-template.qmd >}}
 

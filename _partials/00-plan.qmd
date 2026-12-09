@@ -4,7 +4,7 @@
 ::: {.column width="68%"}
 1. Ways of working with agents
 2. Some example projects
-3. Lessons learnt
+3. Some more on potential ways to work well with agents
 4. Summary
 :::
 ::: {.column width="32%"}

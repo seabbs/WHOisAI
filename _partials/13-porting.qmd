@@ -27,6 +27,11 @@ PyRenew code came in as "Sync the PyRenew model code from the prototype"
 - Something like our Julia model
 - Reporting delays from epinowcast, our R and Stan package
 ::::
+:::: {.cbox .brick}
+**What I noticed**
+
+- Choices about the models, such as the noise model, still needed me
+::::
 :::::
 :::
 ::: {.column width="60%"}

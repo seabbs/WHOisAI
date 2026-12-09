@@ -1,14 +1,14 @@
 ## An agent-driven ecosystem
 
 ![](figures/workflows-loops.png){width="100%"
-fig-alt="Three workflows for a change. Person in the loop: I open or
-steer every issue, scope a feature with an agent, the agent writes it
-while I check, tests and a review agent run, then I review and merge.
-Twilight factory: agents manage issues and I add steers, an agent opens a
-pull request, tests and a review agent run, then a person reviews and
-merges. Dark factory: agents manage issues and I add steers, an agent
-opens a pull request, tests and a review agent run, the agent merges, and
-I steer by reading the docs and main."}
+fig-alt="Three loops of work. Person in the loop: I open every issue,
+scope it with an agent, watch the agent write it, tests and a review
+agent check it, and I merge. Twilight factory: agents open issues and I
+steer, an agent opens a PR, tests, AD, JET and docs run, a review agent
+checks it, and work stops at a gate for me to merge. Dark factory: four
+steps with no person on the loop. Agents open issues, open a PR, tests
+and a review agent check it, and an agent merges. I sit outside the loop,
+reading the docs and main, and steer issues."}
 
 ::: {.attribution}
 Mollick 2026, [The Organizational AI
