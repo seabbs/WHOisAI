@@ -237,7 +237,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Alata&family=Cardo:ital,wght@0,400;0,700;1,400&display=swap");
 
 :root {
-  --paper: #fbfaf7;
+  --paper: #ffffff;
   --ink: #1d2733;
   --line: #e4e1d8;
   --r-background-color: var(--paper);
@@ -258,6 +258,7 @@
 .reveal .slides section h2 {
   border-bottom: 2px solid var(--line);
   padding-bottom: 0.25em;
+  margin-right: 200px;
 }
 .reveal .cbox strong, .reveal .sitem strong, .reveal .attribution,
 .reveal .stat-num, .reveal .slide-number {
@@ -285,8 +286,6 @@
   background: #b5432f;
 }
 
-/* White figure backgrounds blend into the paper. */
-.reveal .slides img { mix-blend-mode: multiply; }
 
 /* Space between a slide's banner and the content under it. */
 .reveal .slides section > .sitem { margin-bottom: 0.8em; }
