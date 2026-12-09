@@ -2,23 +2,18 @@
 
 ::::: {.summary-list}
 :::: {.sitem .teal}
-[🔁]{.emoji} **Pick the loop for the project.** Person in the loop,
-twilight factory or dark factory. Projects move between them
+[🔁]{.emoji} **Pick the loop for the project**
 ::::
 :::: {.sitem .slate}
-[📐]{.emoji} **Constrain with a template.** Write good docs for people. Point
-agents at them. Leave it at that
+[📐]{.emoji} **Good docs for people. Point agents at them**
 ::::
 :::: {.sitem .brick}
-[🗺️]{.emoji} **Constrain with a workflow.** A structured workflow for the
-agent to follow, and the plan checked against the code again and again
+[🗺️]{.emoji} **Follow a workflow**
 ::::
 :::: {.sitem .teal}
-[🎯]{.emoji} **Give agents a target.** Porting, platforms and run time,
-with independent tests so agents cannot reward hack
+[🎯]{.emoji} **Set targets with independent tests**
 ::::
 :::: {.sitem .slate}
-[✋]{.emoji} **Say no.** Agents reach for shortcuts when stuck. Choices about
-the models still need a person
+[✋]{.emoji} **Say no**
 ::::
 :::::
