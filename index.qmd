@@ -3,8 +3,7 @@ title: "What works when working with AI?"
 subtitle: >-
   Open Agent Skills Hackathon, Berlin
 description: >-
-  Practical experience of working with AI agents in infectious disease
-  modelling, and what constrains them to do useful work.
+  What works when working with AI agents in infectious disease modelling.
 page-layout: full
 ---
 
@@ -24,6 +23,7 @@ ComposableRecurrences."}
 :::
 
 [Slides](slides.qmd){.btn .btn-primary}
+[Prompts](prompts.qmd){.btn .btn-outline-primary}
 
 :::: {.talk-body}
 ::: {.talk-main}
@@ -33,14 +33,11 @@ ComposableRecurrences."}
 ::: {.abstract}
 AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
 In our recent work, including our model of the 2026 Ebola outbreak in the Democratic Republic of the Congo, they have read data, implemented and optimised models, built the checks around them and reviewed code.
-Here I share what works when working with them.
-I start with how we work with agents, from a person in the loop to a twilight or dark factory.
-I then show some example projects.
-These are a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
+We work with them with a person in the loop, as a twilight factory where agents stop for a person at set points, or as a dark factory where they land changes with no person in between.
+Our examples are a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
 In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
 Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
-I finish on what helps.
-Write good docs for people and point agents at them, follow a workflow, and give agents a target to optimise against.
+What helps is good docs for people that agents are pointed at, a workflow to follow, and a target to optimise against.
 :::
 
 :::
@@ -49,10 +46,12 @@ Write good docs for people and point agents at them, follow a workflow, and give
 
 ## Resources
 
-- [WHO is AI slides][talk].
+- [Slides][talk].
   This talk.
-- [Münster talk][munster].
-  How I LLM, the main source for these slides.
+- [Prompts](prompts.qmd).
+  The brief and steers that built these slides.
+- [How I am LLM][munster].
+  Four short talks in Münster, the main source for these slides.
 - [AI agents in infectious disease modelling][hpru].
   The HPRU network talk with Sebastian Funk.
 - [How I LLM][howillm].
@@ -66,7 +65,7 @@ Write good docs for people and point agents at them, follow a workflow, and give
 - [BDBV hub modelling][bdbv-hub].
   Our models for the Ebola forecasting hub.
 - [EpiAware][epiaware].
-  Composable infectious disease modelling in Julia, with agent tooling.
+  Composable infectious disease modelling in Julia.
 - [ComposableRecurrences note][note].
   How the shared engine was built against a speed target.
 - [My skills][skills].

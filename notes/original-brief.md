@@ -1,4 +1,4 @@
-# The brief
+## The brief
 
 A 15 minute talk at the Reusable AI for Pandemic and Epidemic Intelligence Open Agent Skills Hackathon, 10–11 December 2026, Berlin, Germany.
 Day 1, 10 December 2026, 12:15–12:30.
@@ -8,7 +8,7 @@ Sam Abbott only as author on the slides, thanking Seb.
 
 Title: "What works when working with AI?" (first proposed as "WHO is AI: What works when working with AI?"; Sam dropped the prefix on 9 December)
 
-## Sam's steer, 9 December 2026 (typos corrected)
+### Sam's steer, 9 December 2026 (typos corrected)
 
 > It needs to have the same structure and style as my recent presentations, i.e. Münster, and borrow heavily from their content, i.e. style, wording, whole slides, schematics etc.
 >
@@ -27,7 +27,7 @@ Title: "What works when working with AI?" (first proposed as "WHO is AI: What wo
 > Push to GitHub as soon as possible and iterate; pushing to main is fine at the moment.
 > Get a preview up as soon as possible.
 
-## Follow-up steer, 9 December 2026
+### Follow-up steer, 9 December 2026
 
 > My agent files in the template signpost to human docs.
 > I mostly think we should aim to write good human docs and good AI signposts and leave it at that.

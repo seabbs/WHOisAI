@@ -1,6 +1,19 @@
 ## Meet my agents
 
-![](figures/how-bots.png){width="80%" fig-align="center"
+:::: {.columns}
+::: {.column width="45%"}
+![](figures/agents-tool-llm.png){width="100%"
+fig-alt="A coding agent. A language model, at a provider or local, reads
+context and writes text or tool calls. A harness such as Claude Code
+builds the context window from instructions, skills, the conversation
+and tool results, runs each tool call in a shell, GitHub, web search or
+an MCP server such as a Julia session, and puts the result back into the
+context, repeating until done. The harness and tools run on your
+computer, in the cloud or on an HPC cluster, which sets the agent's data
+access, tools and compute. You give the prompt and read the answer."}
+:::
+::: {.column width="55%"}
+![](figures/how-bots.png){width="100%"
 fig-alt="Two pipelines, each headed by its bot's avatar. The seabbs-bot
 worker runs every six hours. A
 cloud session with Opus reads bot-worker.md, a scan script decides that
@@ -11,15 +24,6 @@ bot-reviewer.md, review-bot.sh applies gates in bash and picks the pull
 requests, a Sonnet reviewer with read-only tools and no token reads each
 one inside a bwrap sandbox, and the script posts as the app after the
 reviewer exits."}
-
-:::: {.columns}
-::: {.column width="50%"}
-- Each run is told to read a prompt file and follow it
-- The prompt files are public, in git
-:::
-::: {.column width="50%"}
-- Simple checks are code. The model is only used for judgement
-- The model that reads a diff never holds a credential
 :::
 ::::
 

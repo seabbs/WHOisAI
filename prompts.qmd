@@ -1,0 +1,52 @@
+---
+title: "Prompts"
+subtitle: "The brief that made these slides, and the steers that followed"
+description-meta: >-
+  The brief given to the coding agents that drafted this talk, and the
+  steers given during the build.
+toc: true
+toc-location: right
+toc-title: "On this page"
+page-layout: full
+---
+
+These slides were built with coding agents, working from a brief and a run
+of corrections.
+This page is what I asked for and what I said back, with the typos
+corrected.
+The [HPRU prompts page](https://samabbott.co.uk/HPRUNetworkAgentsandIDM/prompts.html)
+and the [AIandIDVUB prompts page](https://samabbott.co.uk/AIandIDVUB/prompts.html)
+do the same for earlier talks.
+
+{{< include notes/original-brief.md >}}
+
+## Steers during the build
+
+In the order I sent them.
+
+1. Get a preview up for me as soon as possible as well.
+1. Make sure we have lots of links to all our stuff.
+1. Did you accept the bot access invite for the repo as needed?
+1. We should have these other talks locally, but if not you can update them.
+1. If it's one agent's worth of work, you could just do it yourself.
+1. The chronodist to delaytree rename isn't interesting. This is the kind of thing I didn't want, inventing new things for no reason.
+1. If ComposableRecurrences is getting a steer slide, it needs an intro slide as part of the examples.
+1. I think we open with some ways of working with AI, with our person in the loop and factory material.
+1. The ComposableRecurrences slide is terrible. No images. Use the blog post.
+1. Cut "Where agents fit in the workflow". Keep the workflow slide.
+1. The ComposableRecurrences steering slide should show a benchmark plot and use more of my blog post's words.
+1. Make sure the abstract is my language from previous talks.
+1. How I steered needs both the Japan map and the benchmark plot.
+1. How do we feel about the overall consistency and structure?
+1. Get a local browser preview running for me, open in my browser, or at least give me the Taskfile to do this easily.
+1. Remove the "WHO is AI" prefix from the slides and website as it looks stupid.
+1. What kind of project each workflow is doesn't make sense on the first slide, as we haven't introduced them yet.
+1. Could make the schematics better using seabbs-bot, me and the others in networks.
+1. The delaytree slide should be about what it is, folding a range of methods together into a brms extension. Get it from the docs.
+1. I think we should drop that example anyway for length. We won't lose much, right?
+1. Make the factory schematics use space more generously.
+1. A first slide introducing seabbs-bot and seabbs-review-bot, their workflows and pictures from Münster.
+1. First slide title "Meet my agents".
+1. The schematics on factories are still too small.
+1. Show, don't tell. Watch for LLM speak. Use the language style from previous talks.
+1. Link to the prompts as you do for other talks.
