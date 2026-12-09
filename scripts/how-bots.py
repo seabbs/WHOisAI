@@ -7,17 +7,27 @@ Usage:
 Writes figures/how-bots.png.
 """
 
+import tempfile
+import urllib.request
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 figs = Path(__file__).resolve().parent.parent / "figures"
 out = figs / "how-bots.png"
 
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
-ink, muted = "#333333", "#6b7280"
-plt.rcParams.update({"font.size": 15, "font.family": "DejaVu Sans"})
+ink, muted = "#1d2733", "#8a8f98"
+font = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
+if not font.exists():
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/alata/"
+        "Alata-Regular.ttf", font)
+font_manager.fontManager.addfont(str(font))
+plt.rcParams.update({"font.size": 15,
+                     "font.family": ["Alata", "DejaVu Sans"]})
 fig, ax = plt.subplots(figsize=(12, 6.3), dpi=200)
 fig.subplots_adjust(0, 0, 1, 1)
 ax.set_xlim(0, 120)
@@ -60,12 +70,12 @@ def avatar(x, y, img, edge, r=3.6):
 def row(y0, title, edge, fill, steps, img):
     avatar(4.6, y0 + h + 4.6, img, edge)
     ax.text(10, y0 + h + 4.6, title, color=edge, fontsize=17,
-            fontweight="bold", va="center")
+            fontweight="normal", va="center")
     x = 1
     for i, (head, sub) in enumerate(steps):
         box(x, y0, x + w, y0 + h, edge, fill)
         text(x + w / 2, y0 + h - 4, head, edge, fontsize=14,
-             fontweight="bold")
+             fontweight="normal")
         text(x + w / 2, y0 + 5, sub, ink, fontsize=11.5)
         if i < len(steps) - 1:
             arrow((x + w, y0 + h / 2), (x + w + gap, y0 + h / 2))
