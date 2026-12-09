@@ -14,7 +14,7 @@ website:
   repo-url: "https://github.com/seabbs/WhoisAI"
   favicon: figures/sam.jpg
   search: false
-  image: figures/munster-title.png
+  image: figures/whoisai-title.png
   open-graph: true
   twitter-card: true
   navbar:

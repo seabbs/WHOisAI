@@ -1,14 +1,16 @@
 #!/usr/bin/env -S uv run --with matplotlib --with pillow --script
-"""Title slide banner: Sam talks to a bot, which hands work to agents.
+"""Title slide banner: Sam steers bots, held in by docs, a workflow and a target.
 
 Usage:
-    ./scripts/munster-title.py
+    ./scripts/whoisai-title.py
 
-Sam talks to seabbs-bot, with seabbs-review-bot beside it reviewing. The
-bot hands work to a crowd of agents, which feed four small projects:
-chronodist, the Ebola hub port, fine-tuning, and ComposableRecurrences.
+Sam talks to seabbs-bot, with seabbs-review-bot beside it reviewing. Three
+chips above them, docs, workflow and target, constrain the bot. The bot
+hands work to a crowd of agents, which feed the talk's four examples: the
+Ebola outbreak size model, the Ebola hub port, fine-tuning, and
+ComposableRecurrences.
 Coastlines are Natural Earth 1:50m admin 0 countries (public domain).
-Writes figures/munster-title.png at 2000 by 484 pixels.
+Writes figures/whoisai-title.png at 2000 by 484 pixels.
 """
 
 import json
@@ -83,20 +85,24 @@ def label(ax, x, text):
             color=INK, fontweight="bold")
 
 
-def chronodist(ax, cx):
-    """Observed delays as bars with a fitted delay distribution."""
-    rng = np.random.default_rng(1)
-    d = rng.gamma(2.5, 1.2, 400)
-    counts, edges = np.histogram(d, bins=np.arange(0, 10.5, 1))
-    sx, sy = 0.2, 1.05 / counts.max()
-    x0, y0 = cx - 1.0, 0.35
-    ax.bar(x0 + edges[:-1] * sx + sx / 2, counts * sy, width=sx * 0.8,
-           bottom=y0, color=GREY, alpha=0.55, zorder=2)
-    t = np.linspace(0, 10, 200)
-    pdf = t ** 1.5 * np.exp(-t / 1.2)
-    ax.plot(x0 + t * sx, y0 + pdf / pdf.max() * counts.max() * sy,
-            color=TEAL, lw=2.6, zorder=3)
-    ax.plot([x0 - 0.05, x0 + 2.05], [y0, y0], color=GREY, lw=1.5)
+def outbreak(ax, cx):
+    """Reported cases as bars, then a projected outbreak with a fan."""
+    t = np.arange(14)
+    inc = 9 * np.exp(-((t - 8.5) / 3.6) ** 2) + 0.6
+    obs = np.round(inc[:9] * np.random.default_rng(4).uniform(0.7, 1.2, 9))
+    sx, sy = 0.15, 1.1 / inc.max()
+    x0, y0 = cx - 1.05, 0.35
+    ax.bar(x0 + t[:9] * sx + sx / 2, obs * sy, width=sx * 0.8, bottom=y0,
+           color=GREY, alpha=0.55, zorder=2)
+    tf = np.linspace(8, 13.5, 60)
+    mid = 9 * np.exp(-((tf - 8.5) / 3.6) ** 2) + 0.6
+    spread = (tf - 8) * 0.55
+    ax.fill_between(x0 + tf * sx + sx / 2, y0 + (mid - spread).clip(0) * sy,
+                    y0 + (mid + spread) * sy, color=BRICK, alpha=0.2, lw=0,
+                    zorder=2)
+    ax.plot(x0 + tf * sx + sx / 2, y0 + mid * sy, color=BRICK, lw=2.6,
+            zorder=3)
+    ax.plot([x0 - 0.05, x0 + 2.15], [y0, y0], color=GREY, lw=1.5)
 
 
 def porting(ax, cx):
@@ -179,6 +185,13 @@ ax.add_patch(plt.Circle((4.53, 0.66), 0.13, color=TEAL, zorder=8))
 ax.text(4.53, 0.655, "✓", ha="center", va="center", fontsize=10,
         color="white", fontweight="bold", zorder=9)
 
+# Docs, a workflow and a target hold the bot in.
+for x, name, colour in [(0.75, "docs", TEAL), (2.15, "workflow", SLATE),
+                        (3.55, "target", BRICK)]:
+    box(ax, x, 3.3, 1.2, 0.42, name, colour, size=12)
+    arrow(ax, (x, 3.07), (3.2 + (x - 2.15) * 0.25, 2.55), colour,
+          scale=12, lw=1.6)
+
 # The crowd of agents, talking to each other above the projects.
 rng = np.random.default_rng(3)
 pts = []
@@ -204,13 +217,13 @@ arrow(ax, (3.7, 1.55), pts[0] - (0.1, 0.25), SLATE, rad=-0.2, scale=16,
 
 # Four projects the crowd works on.
 centres = [6.1, 8.75, 11.4, 14.2]
-names = ["chronodist", "Ebola hub port", "fine-tuning",
+names = ["Ebola outbreak size", "Ebola hub port", "fine-tuning",
          "ComposableRecurrences"]
-for cx, draw, name, i in zip(centres, [chronodist, porting, finetune, japan],
+for cx, draw, name, i in zip(centres, [outbreak, porting, finetune, japan],
                              names, (1, 5, 9, 12)):
     draw(ax, cx)
     label(ax, cx, name)
     arrow(ax, (pts[i][0], pts[i][1] - 0.28), (cx, 1.75), TEAL)
 
-fig.savefig("figures/munster-title.png", dpi=160, transparent=True)
-print("wrote figures/munster-title.png")
+fig.savefig("figures/whoisai-title.png", dpi=160, transparent=True)
+print("wrote figures/whoisai-title.png")
