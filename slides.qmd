@@ -33,9 +33,9 @@ format:
 
 {{< include _partials/10-bvd.qmd >}}
 
-{{< include _partials/11-finetune.qmd >}}
-
 {{< include _partials/13-porting.qmd >}}
+
+{{< include _partials/11-finetune.qmd >}}
 
 {{< include _partials/14-recurrences.qmd >}}
 

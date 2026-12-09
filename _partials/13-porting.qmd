@@ -23,12 +23,6 @@ PyRenew code came in as "Sync the PyRenew model code from the prototype"
 - Something like our Julia model
 - Reporting delays from epinowcast, our R and Stan package
 ::::
-:::: {.cbox .brick}
-**How we checked**
-
-- The delay and baseline ports are tested against the original R
-  packages
-::::
 :::::
 :::
 ::: {.column width="60%"}

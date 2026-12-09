@@ -20,12 +20,6 @@
 - Forecast evaluation in real time
 - Infrastructure to fit and check the model in public
 ::::
-:::: {.cbox .brick}
-**An experiment**
-
-- Agent-driven outbreak modelling, meant as an external view
-- It shows both the benefits and the dangers of working this way
-::::
 :::::
 :::
 ::: {.column width="60%"}
