@@ -25,13 +25,6 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 - This implies the code we actually use is best generated on the fly,
   or at least custom for a given setting
 ::::
-:::: {.cbox .slate}
-**A robot factory**
-
-- The first product of my robot factory
-- An experiment in how far agents can get with a clear contract,
-  optimisation loops and guardrails, with me reviewing and steering
-::::
 :::::
 :::
 ::: {.column width="60%"}
