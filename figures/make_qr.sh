@@ -9,4 +9,4 @@ uvx --from segno segno \
   --output "qr-talk.png" \
   --scale 10 --border 2 --error H \
   --dark "#333333" --light "#ffffff" \
-  "https://samabbott.co.uk/MunsterHowILLM/"
+  "https://samabbott.co.uk/WhoisAI/"

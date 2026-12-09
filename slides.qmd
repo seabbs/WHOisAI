@@ -21,10 +21,6 @@ format:
     link-external-newwindow: true
 ---
 
-<!-- CHECK: the title banner and the QR code on the plan and thank you
-slides still point at the Münster talk. Regenerate with task qr once the
-page is live. -->
-
 {{< include _partials/00-plan.qmd >}}
 
 {{< include _partials/10-bvd.qmd >}}

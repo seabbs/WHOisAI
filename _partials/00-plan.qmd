@@ -12,7 +12,6 @@
 :::
 ::: {.column width="32%"}
 ![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
-<!-- CHECK: regenerate QR for samabbott.co.uk/WhoisAI -->
 
 ::: {.attribution}
 [samabbott.co.uk/WhoisAI][talk]
