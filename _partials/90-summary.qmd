@@ -4,13 +4,16 @@
 :::: {.sitem .teal}
 [🔁]{.emoji} **Pick the loop for the project**
 ::::
+:::: {.sitem .brick}
+[💡]{.emoji} **Yeah, we can all do some cool stuff now**
+::::
 :::: {.sitem .slate}
 [📐]{.emoji} **Good docs for people. Point agents at them**
 ::::
-:::: {.sitem .brick}
+:::: {.sitem .teal}
 [🗺️]{.emoji} **Follow a workflow**
 ::::
-:::: {.sitem .teal}
+:::: {.sitem .brick}
 [🎯]{.emoji} **Set targets with independent tests**
 ::::
 :::: {.sitem .slate}
