@@ -47,6 +47,9 @@ ax.spines["left"].set_color(muted)
 ax.set_xticks([])
 ax.tick_params(axis="y", length=0, labelcolor=ink)
 ax.set_xlim(0, 112)
+ax.text(1.0, 0.16, "614 skill loads in all,\n20 July to 6 December 2026",
+        transform=ax.transAxes, ha="right", va="bottom", color=ink,
+        fontsize=18)
 ax.text(1.0, 0.02, "teal: a language guide   slate: a workflow step",
         transform=ax.transAxes, ha="right", va="bottom", color=muted,
         fontsize=14)

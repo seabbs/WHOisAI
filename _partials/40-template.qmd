@@ -93,13 +93,11 @@ the kit's self-drift workflow and how it is used; confirm. -->
 
 :::: {.columns}
 ::: {.column width="40%"}
-- A skill is a named file of instructions. The agent loads it when a
-  task needs it
-- Agents on my laptop loaded my skills 614 times from 20 July to
-  6 December
-- Over time I have relied on them less, and more on agent behaviour, as
-  my workflows moved
-- I want to revisit this
+- A skill is a markdown file with a title and a short summary. The
+  agent sees the summary and loads the rest when a task needs it, or a
+  hook loads it at a set point
+- I have a bunch of agent-written skills for different tasks
+- I need to assess what role these play with newer models
 :::
 ::: {.column width="60%"}
 ![](figures/how-skills-use.png){width="100%"
