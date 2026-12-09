@@ -6,7 +6,7 @@
 fig-alt="Agents write new code. Independent tests check it matches a
 reference set of R, Julia and Stan packages, runs on the GPU, and is
 faster. Failures go back to the agents. A dashed arrow from the agents to
-the tests is crossed out: reward hacking is blocked, as the agents cannot
+the tests is crossed out: reward hacking is blocked, as the agents can't
 change the tests. Code that passes goes to main."}
 :::
 ::: {.column width="58%"}

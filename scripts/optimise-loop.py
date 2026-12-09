@@ -6,7 +6,7 @@ Usage:
 
 Agents write code in a loop. Independent tests compare it with a
 reference set of existing packages, check it runs on a target platform
-and time it. Failures go back to the agents. Agents cannot edit the
+and time it. Failures go back to the agents. Agents can't edit the
 tests. Writes figures/optimise-loop.png.
 """
 
@@ -164,7 +164,7 @@ for name, x in gates:
             color=INK, zorder=4, linespacing=1.1)
 for x in (3.0, 5.75):
     arrow(ax, (x - 0.1, 4.0), (x + 0.35, 4.0), TEAL)
-ax.text(4.5, 2.75, "the agents cannot change these", ha="center",
+ax.text(4.5, 2.75, "the agents can't change these", ha="center",
         fontsize=14, color=GREY)
 
 # Code in, reference in, failures back to the agents.
