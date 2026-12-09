@@ -1,7 +1,7 @@
 ## An agent-driven ecosystem
 
 :::: {.columns}
-::: {.column width="40%"}
+::: {.column width="30%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
 **Person in the loop**
@@ -22,7 +22,7 @@
 ::::
 :::::
 :::
-::: {.column width="60%"}
+::: {.column width="70%"}
 ![](figures/workflows-network.png){width="100%"
 fig-alt="Three workflows for a change. Person in the loop: I scope a
 feature with an agent, the agent writes it while I check, tests and a

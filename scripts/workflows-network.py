@@ -95,7 +95,7 @@ def crowd(ax, x, y, n=4, seed=0):
         avatar(ax, bot, px, py, 0.26, SLATE, alpha=0.85)
 
 
-W, ROW = 12.3, 2.2
+W, ROW = 10.2, 2.2
 fig = plt.figure(figsize=(12.5, 12.5 * 3 * ROW / W))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
@@ -103,7 +103,7 @@ ax.set_ylim(0, 3 * ROW)
 ax.set_aspect("equal")
 ax.axis("off")
 
-XS = [3.25, 5.8, 8.35, 10.9]
+XS = [1.15, 3.7, 6.25, 8.8]
 rows = [
     ("Person in\nthe loop", TEAL,
      ["I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
@@ -123,8 +123,6 @@ for r, (name, colour, steps) in enumerate(rows):
                                 boxstyle="round,pad=0,rounding_size=0.18",
                                 facecolor="white", edgecolor=colour, lw=2.4,
                                 zorder=0))
-    ax.text(1.2, y0 + ROW / 2, name, ha="center", va="center",
-            fontsize=19, color=colour, fontweight="bold", linespacing=1.2)
     for k, s in enumerate(steps):
         ax.text(XS[k], y0 + 0.4, s, ha="center", va="center", fontsize=14,
                 color=colour, fontweight="bold" if k == 3 else None,
