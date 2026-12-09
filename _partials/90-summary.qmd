@@ -2,7 +2,8 @@
 
 ::::: {.summary-list}
 :::: {.sitem .teal}
-[🔁]{.emoji} **Multiple workflows. Different projects likely need different ones**
+[🔁]{.emoji}
+**Multiple workflows. Different projects likely need different ones**
 ::::
 :::: {.sitem .brick}
 [💡]{.emoji} **Yeah, we can all do some cool stuff now**
