@@ -28,8 +28,6 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 TEAL, SLATE, BRICK = "#1f6f8b", "#4a5899", "#b5432f"
 GREY, INK = "#8a8f98", "#1d2733"
-TINT_UNUSED = {TEAL: ("#e8f1f5", "#c9dde6"), SLATE: ("#eef0f7", "#d3d8ea"),
-        BRICK: ("#f8ecea", "#ecd0ca")}
 
 font = Path(tempfile.gettempdir()) / "Alata-Regular.ttf"
 if not font.exists():
