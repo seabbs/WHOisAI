@@ -23,16 +23,6 @@
 :::::
 :::
 ::: {.column width="60%"}
-:::: {.cbox .grey}
-**What kind of workflow each project is**
-
-- **BDBV hub porting and fine-tuning**: twilight. I merged all of the
-  last 100 pull requests
-- **delaytree**: mostly dark. Agents merged 54 of their last 84
-- **ComposableRecurrences**: dark once the design was agreed. Agents
-  merged 76 of their last 98
-::::
-
 ![](figures/epiaware-workflows.png){width="100%"
 fig-alt="Three workflows for a change. Person in the loop: I scope a
 feature with an agent, the agent writes it while I check, tests and a
@@ -44,19 +34,11 @@ main."}
 
 ::: {.attribution}
 Mollick 2026, [The Organizational AI
-Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap) ·
-Who merged the last 100 merged pull requests in each repository,
-GitHub API, 7 December 2026
+Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap)
 :::
 :::
 ::::
 
-<!-- CHECK: counts include the private ComposableProbabilisticIDModels
-repo. First seabbs-bot merge in the org was 28 Jan 2026. "Others" is the
-total minus the named logins. -->
-<!-- CHECK: the workflow for each project is a draft from the lead's
-brief, for Sam to confirm. Mollick's four types: dark factory, twilight
-factory, AI as a teammate, and skills and expertise. -->
 <!-- CHECK: "nearly all the code" is Sam's framing; the evidence is the
 bot's 1,736 of 2,402 merged pull requests (72%), and Dependabot adds
 295 more. -->
