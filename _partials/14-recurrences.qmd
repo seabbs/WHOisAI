@@ -3,11 +3,16 @@
 ![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
 fig-alt="ComposableRecurrences.jl hex logo"}
 
+:::: {.columns}
+::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
 **What it is**
 
-- A shared engine for renewal processes and reporting delays
+- A domain-specific language for discrete-time models built from
+  recurrences and convolutions
+- Gradients comparable to or faster than robot-written ones, on CPU and
+  GPU
 - Our other packages build their models on it
 ::::
 :::: {.cbox .brick}
@@ -18,10 +23,30 @@ fig-alt="ComposableRecurrences.jl hex logo"}
   write, hard to share and need expertise
 - With LLMs, writing them is now easy
 ::::
+:::: {.cbox .slate}
+**A robot factory**
+
+- The first product of my robot factory
+- An experiment in how far agents can get with a clear contract,
+  optimisation loops and guardrails, with me reviewing and steering
+::::
 :::::
+:::
+::: {.column width="60%"}
+![](figures/recurrences-draw.svg){width="100%"
+fig-alt="One draw from the model for four strata (columns). The top row
+shows the instantaneous reproduction number and the effective
+reproduction number after depletion, the middle row infections, and the
+bottom row expected reports (line) and reports drawn from them
+(points)."}
 
 ::: {.attribution}
 [ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl)
-· [docs](https://composablerecurrences.epiaware.org/)
-· [Composable recurrences](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+· [docs](https://composablerecurrences.epiaware.org/) ·
+[ComposableRecurrences.jl: Composable and differentiable recurrences and
+convolutions in
+Julia](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/),
+8 December 2026
 :::
+:::
+::::

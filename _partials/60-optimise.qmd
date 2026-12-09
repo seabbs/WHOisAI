@@ -139,66 +139,54 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
-:::: {.cbox .slate}
-**How agents help**
+:::: {.cbox .teal}
+**The contract**
 
-- I agreed the API design and metrics to optimise against before a
-  holiday in Japan
-- Agents then worked to those metrics for three weeks, run from my phone on
-  trains
-- Its gradients are 2.6 to 3.7 times faster than automatic ones
+- I set up the API contract and the optimisation loops before I left
+- Match or beat a hand-written loop on every backend, and keep only the
+  custom adjoints that earn their place
+::::
+:::: {.cbox .slate}
+**How it ran**
+
+- Mostly from my phone whilst taking trains from northern to southern
+  Japan
+- A single cloud agent, instructed to spin up others as needed
+- TDD and a GitHub review workflow, with seabbs-review-bot reviewing
+  their pull requests
+::::
+:::: {.cbox .brick}
+**CPU and GPU**
+
+- Getting the same model code to run well on both CPU and GPU was
+  another optimisation loop
+- I expect adapting model code for different backends to be a common
+  use of LLMs
 ::::
 :::: {.cbox .grey}
-**Where it is now**
+**Then a review loop**
 
-- A fast, flexible tool for writing these models
-- The code is close to a black box, so we test it against simple loops
-  and numerical gradients
+- I worked through the docs and code complaining about the API,
+  inconsistencies and a general lack of good vibes
+- The agents ironed these out without impacting performance
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/recurrences-japan.png){width="92%" fig-align="center"
-fig-alt="A map of Japan with a dashed line along the main rail corridor
-from Sapporo in the north to Nagasaki in the south west. An inset gives
-changes merged each day from 30 September to 28 October 2026, Japan
-time. Weekday bars from 4 to 26 October are teal, for agents running in
-the cloud, at between 2 and 22 changes a day. Weekends have none."}
+![](figures/recurrences-benchmarks-relative.svg){width="100%"
+fig-alt="Runtime relative to the robot-written CPU baseline, with CPU
+timings on the left and GPU timings on the right. The top panels show
+the log likelihood and the bottom panels show its gradient. Values below
+1x are faster than the baseline."}
 
 ::: {.attribution}
-[ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl),
-GitHub API and git log, 6 December 2026 · design and target
+[ComposableRecurrences.jl: Composable and differentiable recurrences and
+convolutions in
+Julia](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+· targets
 [#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
 [#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
 [performance page](https://composablerecurrences.epiaware.org/stable/performance/)
-· Natural Earth
 :::
 :::
 ::::
-
-<!-- CHECK: trip dates inferred from commits. Commits authored by
-claude.ai/code cloud sessions (962 in all) run 4 to 26 October 2026,
-Japan time, weekdays only; none on 10-11, 17-18 or 24-25 October. 165
-pull requests merged in that window. Confirm the trip dates and whether
-the empty weekends fit the trip. -->
-<!-- CHECK: the route is the main Shinkansen corridor (Hakodate, Sendai,
-Tokyo, Osaka, Hiroshima, Fukuoka), not the stops Sam took. Send the real
-route if it differs. -->
-<!-- CHECK: "design" is the issues opened 30 Sep 2026 in the UK, before
-the cloud sessions start: #16 (a custom adjoint is kept only if it gives
-about 10% or more speed-up), #54 (match or beat a hand-written loop on
-every backend) and #53 (specialisation). No single design document
-found; confirm this is the design Sam means. -->
-<!-- CHECK: "18 of 22" is from benchmark/results/docs.csv (revision
-bbbd9265, Julia 1.13.4, committed 2 Dec 2026): package gradient against
-a hand loop with hand-written Mooncake rules, largest size per example.
-Geometric mean ratio 0.87, from 0.45 (2.2x faster) to 3.2 (slower).
-This is today's state, not the state at the end of the trip. Against
-plain AD the package is 3.7x faster on Mooncake (0.27) and 2.6x on
-Enzyme (0.39), geometric means. -->
-<!-- CHECK: "tested against" examples are from test/ on main, 6 Dec 2026:
-use cases checked against hand-written loops and against model code from
-BVDOutbreakSize, ComposableTuringIDModels and EpiBranch
-(test/usecases/references), and gradients checked against ForwardDiff,
-which is checked against central differences (test/ad/checks.jl). No
-closed-form analytical results found, so those are left out. -->
