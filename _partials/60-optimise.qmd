@@ -137,7 +137,7 @@ read 6 December 2026
 fig-alt="ComposableRecurrences.jl hex logo"}
 
 :::: {.columns}
-::: {.column width="40%"}
+::: {.column width="34%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
 **The contract**
@@ -172,16 +172,16 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 ::::
 :::::
 :::
-::: {.column width="60%"}
+::: {.column width="66%"}
 ::::: {.columns}
-:::: {.column width="38%"}
+:::: {.column width="30%"}
 ![](figures/recurrences-japan.png){width="100%"
 fig-alt="A map of Japan with a dashed line along the main rail corridor
 from Sapporo in the north to Nagasaki in the south west. An inset gives
 changes merged each day from 30 September to 28 October 2026, Japan
 time, with none at weekends."}
 ::::
-:::: {.column width="62%"}
+:::: {.column width="70%"}
 ![](figures/recurrences-benchmarks-relative.svg){width="100%"
 fig-alt="Runtime relative to the robot-written CPU baseline, with CPU
 timings on the left and GPU timings on the right. The top panels show
@@ -191,9 +191,7 @@ the log likelihood and the bottom panels show its gradient. Values below
 :::::
 
 ::: {.attribution}
-[ComposableRecurrences.jl: Composable and differentiable recurrences and
-convolutions in
-Julia](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
+[Blog post](https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/)
 · targets
 [#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
 [#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
