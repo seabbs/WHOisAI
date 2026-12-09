@@ -32,11 +32,15 @@ ComposableRecurrences."}
 
 ::: {.abstract}
 AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
-Here I share practical experience of working with them in infectious disease modelling, including the analysis of the 2026 Bundibugyo virus outbreak.
-I start with example projects, from an outbreak size model to a fine-tuned foundation model and delaytree, a package built over a weekend.
-Then I cover the working patterns we use, from a person in the loop to a dark factory, and some hints, tips and challenges.
-The rest is about what makes agents useful.
-That is constraining them with a template of shared standards, checks and skills, constraining them with a workflow, and giving them a target to optimise against, such as porting code, speed or running on a GPU.
+In our recent work, including our model of the 2026 Ebola outbreak in the Democratic Republic of the Congo, they have read data, implemented and optimised models, built the checks around them and reviewed code.
+Here I share what works when working with them.
+I start with how we work with agents, from a person in the loop to a twilight or dark factory.
+I then show some example projects.
+These are a package built over a weekend from ideas we had no time to try, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
+In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
+Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
+I finish on what helps.
+Write good docs for people and point agents at them, follow a workflow, and give agents a target to optimise against.
 :::
 
 :::
