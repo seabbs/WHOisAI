@@ -9,7 +9,7 @@ fig-alt="delaytree hex logo"}
 :::: {.cbox .teal}
 **What agents built**
 
-- delaytree, now on epinowcast. It began as chronodist
+- delaytree, an R package built on epidist
 - The first model ran on Friday afternoon
 - The rest of the weekend went on checks, speed and documentation
 ::::
@@ -42,15 +42,9 @@ Sunday morning."}
 
 ::: {.attribution}
 [epinowcast/delaytree](https://github.com/epinowcast/delaytree) and GitHub
-API, 6 December 2026, when it was seabbs/chronodist · Pull requests opened
+API, 6 December 2026 · Pull requests opened
 by seabbs-bot, UK time · [epidist](https://epidist.epinowcast.org/) ·
 [chronofix](https://github.com/epic-ic/chronofix)
 :::
 :::
 ::::
-
-<!-- CHECK: delaytree is the renamed chronodist, now at
-epinowcast/delaytree. The docs URL https://delaytree.epinowcast.org/ is
-assumed; confirm. Issue and pull request numbers should redirect after the
-transfer; confirm. The figures still say chronodist and need regenerating
-(scripts/chronodist-*). -->

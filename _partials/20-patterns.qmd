@@ -28,7 +28,7 @@
 
 - **BDBV hub porting and fine-tuning**: twilight. I merged all of the
   last 100 pull requests
-- **chronodist**: mostly dark. Agents merged 54 of their last 84
+- **delaytree**: mostly dark. Agents merged 54 of their last 84
 - **ComposableRecurrences**: dark once the design was agreed. Agents
   merged 76 of their last 98
 ::::

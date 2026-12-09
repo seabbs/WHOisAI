@@ -24,6 +24,6 @@ The repo was scaffolded from `~/code/seabbs/MunsterHowILLM` and keeps its struct
 - A workflow for infectious disease modelling: `~/code/seabbs/a-workflow-for-infectious-disease-modelling`, <https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/>
 - BVD outbreak size: `~/code/seabbs/BVDOutbreakSize`, <https://github.com/epiforecasts/BVDOutbreakSize>, <https://epiforecasts.io/BVDOutbreakSize/dev/>
 - BDBV hub modelling and fine-tuning: `~/code/seabbs/bdbv-hub-modelling`, <https://samabbott.co.uk/bdbv-hub-modelling/>
-- chronodist, now delaytree on epinowcast: `~/code/seabbs/chronodist`, <https://github.com/epinowcast/delaytree>
+- delaytree (was chronodist; do not mention the rename in slides): `~/code/seabbs/chronodist`, <https://github.com/epinowcast/delaytree>
 - EpiAware and its package tools: <https://github.com/EpiAware>
 - Sam's skills: `~/code/seabbs/skills`, <https://github.com/seabbs/skills>
