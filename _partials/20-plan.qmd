@@ -1,0 +1,22 @@
+## Talk plan
+
+:::: {.columns}
+::: {.column width="68%"}
+- Building chronodist over a weekend
+- Porting models between languages for an outbreak forecasting hub
+- Fine-tuning a foundation model for nowcasting
+- EpiAware, a set of small packages with one standard, and
+  ComposableRecurrences, built on a holiday
+- Summary
+:::
+::: {.column width="32%"}
+![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
+
+::: {.attribution}
+[samabbott.co.uk/MunsterHowILLM][talk]
+
+Institute of Epidemiology and Social Medicine and IMMIDD, University of
+Münster.
+:::
+:::
+::::

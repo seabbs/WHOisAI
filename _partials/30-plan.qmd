@@ -1,0 +1,24 @@
+## Talk plan
+
+:::: {.columns}
+::: {.column width="68%"}
+- My setup on every machine
+- Skills
+- Claude next to my editor
+- Two bots and their prompts
+- Who reviews, and in what order
+- How I prompt
+- Reading less agent text
+- Summary
+:::
+::: {.column width="32%"}
+![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
+
+::: {.attribution}
+[samabbott.co.uk/MunsterHowILLM][talk]
+
+Institute of Epidemiology and Social Medicine and IMMIDD, University of
+Münster.
+:::
+:::
+::::

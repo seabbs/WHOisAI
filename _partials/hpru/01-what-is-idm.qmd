@@ -1,0 +1,26 @@
+## What is infectious disease modelling?
+
+:::: {.columns}
+::: {.column width="40%"}
+- A parsimonious representation of what we know
+- Of the mechanism of interest, such as transmission, and of how we
+  observe it
+- Built to answer a specific question
+:::
+::: {.column width="60%"}
+![](figures/agents-davies2020-model-redrawn.png){width="100%"
+fig-alt="Model diagram redrawn from Davies et al. 2020. Susceptible
+people become exposed after successful infection. After a latent period
+they become either preclinical then clinical, both fully infectious, or
+subclinical at half infectiousness. All move to removed through recovery,
+with isolation also removing clinical cases."}
+
+::: {.attribution}
+After Davies et al. 2020,
+[Effects of non-pharmaceutical interventions on COVID-19 cases, deaths,
+and demand for hospital services in the UK: a modelling
+study](https://doi.org/10.1016/S2468-2667(20)30133-X),
+Lancet Public Health, Fig. 1
+:::
+:::
+::::

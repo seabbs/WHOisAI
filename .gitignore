@@ -1,0 +1,15 @@
+_site/
+.quarto/
+*_files/
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb
+_shots/
+__pycache__/
+_research/
+_social/
+figures/agents-deck.mp4
+_site/
+.quarto/
+_shots/

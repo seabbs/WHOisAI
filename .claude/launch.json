@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "whoisai",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "Q=$(command -v $HOME/.local/bin/quarto || command -v quarto); $Q preview --port 4321 --no-browser"],
+      "port": 4321
+    }
+  ]
+}

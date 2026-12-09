@@ -1,0 +1,216 @@
+#!/usr/bin/env -S uv run --with matplotlib --with pillow --script
+"""Title slide banner: Sam talks to a bot, which hands work to agents.
+
+Usage:
+    ./scripts/munster-title.py
+
+Sam talks to seabbs-bot, with seabbs-review-bot beside it reviewing. The
+bot hands work to a crowd of agents, which feed four small projects:
+chronodist, the Ebola hub port, fine-tuning, and ComposableRecurrences.
+Coastlines are Natural Earth 1:50m admin 0 countries (public domain).
+Writes figures/munster-title.png at 2000 by 484 pixels.
+"""
+
+import json
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
+from PIL import Image, ImageDraw
+
+TEAL = "#1f6f8b"
+SLATE = "#4a5899"
+BRICK = "#b5432f"
+GREY = "#8a8f98"
+INK = "#333333"
+BOTS = ["seabbs-bot.jpg", "seabbs-review-bot.jpg"]
+W, H = 16, 3.872  # axes units, matching the 2000 by 484 pixel image
+
+
+def avatar(ax, path, x, y, size, ring, alpha=1.0):
+    """Draw a round avatar with a coloured ring centred on (x, y)."""
+    im = Image.open(f"figures/{path}").convert("RGBA").resize((300, 300))
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 299, 299), fill=int(255 * alpha))
+    im.putalpha(mask)
+    ax.add_patch(plt.Circle((x, y), size / 2 * 1.09, color=ring, zorder=4,
+                            alpha=alpha))
+    ax.imshow(np.asarray(im), extent=(x - size / 2, x + size / 2,
+                                      y - size / 2, y + size / 2),
+              zorder=5, aspect="auto")
+
+
+def bubble(ax, x, y, colour, tail, w=0.85, h=0.42):
+    """A chat bubble with three dots, its tail pointing to (tail)."""
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
+                                boxstyle="round,pad=0.02,rounding_size=0.18",
+                                facecolor="white", edgecolor=colour, lw=2.2,
+                                zorder=6))
+    tx = x + np.sign(tail[0] - x) * 0.12
+    ax.add_patch(Polygon([(tx - 0.09, y - h / 2 + 0.01),
+                          (tx + 0.09, y - h / 2 + 0.01), tail],
+                         closed=True, facecolor="white", edgecolor=colour,
+                         lw=2.2, zorder=5))
+    for dx in (-0.2, 0, 0.2):
+        ax.add_patch(plt.Circle((x + dx, y), 0.055, color=colour, zorder=7))
+
+
+def box(ax, x, y, w, h, text, colour, size=11, fill="white"):
+    """A rounded box centred on (x, y) with a short label."""
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
+                                boxstyle="round,pad=0.02,rounding_size=0.08",
+                                facecolor=fill, edgecolor=colour, lw=2,
+                                zorder=3))
+    ax.text(x, y, text, ha="center", va="center", fontsize=size,
+            color=colour, fontweight="bold", zorder=4)
+
+
+def arrow(ax, p, q, colour=TEAL, rad=0.0, scale=12, lw=1.8):
+    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>",
+                                 mutation_scale=scale, color=colour, lw=lw,
+                                 zorder=2,
+                                 connectionstyle=f"arc3,rad={rad}"))
+
+
+def label(ax, x, text):
+    ax.text(x, 0.1, text, ha="center", va="center", fontsize=12,
+            color=INK, fontweight="bold")
+
+
+def chronodist(ax, cx):
+    """Observed delays as bars with a fitted delay distribution."""
+    rng = np.random.default_rng(1)
+    d = rng.gamma(2.5, 1.2, 400)
+    counts, edges = np.histogram(d, bins=np.arange(0, 10.5, 1))
+    sx, sy = 0.2, 1.05 / counts.max()
+    x0, y0 = cx - 1.0, 0.35
+    ax.bar(x0 + edges[:-1] * sx + sx / 2, counts * sy, width=sx * 0.8,
+           bottom=y0, color=GREY, alpha=0.55, zorder=2)
+    t = np.linspace(0, 10, 200)
+    pdf = t ** 1.5 * np.exp(-t / 1.2)
+    ax.plot(x0 + t * sx, y0 + pdf / pdf.max() * counts.max() * sy,
+            color=TEAL, lw=2.6, zorder=3)
+    ax.plot([x0 - 0.05, x0 + 2.05], [y0, y0], color=GREY, lw=1.5)
+
+
+def porting(ax, cx):
+    """Julia, Stan and R models flowing into one Python model."""
+    for k, name in enumerate(["Julia", "Stan", "R"]):
+        y = 1.42 - k * 0.48
+        box(ax, cx - 0.65, y, 0.72, 0.34, name, SLATE)
+        arrow(ax, (cx - 0.26, y), (cx + 0.2, 0.94), TEAL)
+    box(ax, cx + 0.72, 0.94, 0.98, 0.42, "Python", TEAL, size=12)
+
+
+def finetune(ax, cx):
+    """A reporting triangle feeding a small transformer block."""
+    s = 0.19
+    x0, y0 = cx - 1.05, 0.38
+    for i in range(6):
+        for j in range(6 - i):
+            ax.add_patch(plt.Rectangle((x0 + j * s, y0 + i * s), s * 0.86,
+                                       s * 0.86, color=TEAL,
+                                       alpha=0.25 + 0.1 * j, lw=0))
+    arrow(ax, (cx + 0.1, 0.95), (cx + 0.42, 0.95), TEAL)
+    bx = cx + 0.75
+    ax.add_patch(FancyBboxPatch((bx - 0.3, 0.38), 0.6, 1.14,
+                                boxstyle="round,pad=0.02,rounding_size=0.08",
+                                facecolor="white", edgecolor=SLATE, lw=2,
+                                zorder=3))
+    for k in range(3):
+        ax.add_patch(plt.Rectangle((bx - 0.2, 0.5 + k * 0.34), 0.4, 0.22,
+                                   color=SLATE, alpha=0.35 + 0.2 * k,
+                                   lw=0, zorder=4))
+
+
+def japan(ax, cx):
+    """A small outline of Japan with a dashed route, Sapporo to Nagasaki."""
+    url = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
+           "master/geojson/ne_50m_admin_0_countries.geojson")
+    cache = Path(tempfile.gettempdir()) / "ne_50m_admin_0_countries.geojson"
+    if not cache.exists():
+        urllib.request.urlretrieve(url, cache)
+    feats = json.loads(cache.read_text())["features"]
+    geom = next(f["geometry"] for f in feats
+                if f["properties"]["ADM0_A3"] == "JPN")
+    polys = ([geom["coordinates"]] if geom["type"] == "Polygon"
+             else geom["coordinates"])
+    lon0, lat0, k = 137.5, 38.6, 0.105
+    xy = lambda lon, lat: (cx + (lon - lon0) * k * 0.8,  # noqa: E731
+                           1.02 + (lat - lat0) * k)
+    for poly in polys:
+        ring = np.array(poly[0])
+        if not (129 < ring[:, 0].mean() < 146 and ring[:, 1].mean() > 30.5):
+            continue
+        if len(ring) < 20:
+            continue
+        ax.add_patch(Polygon([xy(*p) for p in ring], closed=True,
+                             facecolor="#e5e7eb", edgecolor=GREY, lw=1,
+                             zorder=2))
+    route = [(141.35, 43.07), (140.65, 41.90), (140.88, 38.26),
+             (139.77, 35.68), (136.88, 35.17), (135.50, 34.73),
+             (132.48, 34.40), (130.42, 33.59), (129.87, 32.75)]
+    pts = np.array([xy(*p) for p in route])
+    ax.plot(*pts.T, color=BRICK, lw=2.2, ls=(0, (3, 1.6)), zorder=3)
+    for p in (pts[0], pts[-1]):
+        ax.plot(*p, "o", color=BRICK, ms=7, mec="white", mew=1.5, zorder=4)
+
+
+fig = plt.figure(figsize=(12.5, 3.025))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, W)
+ax.set_ylim(0, H)
+ax.set_aspect("equal")
+ax.axis("off")
+
+# Sam talks to seabbs-bot, and seabbs-review-bot reviews beside it.
+avatar(ax, "sam.jpg", 0.9, 0.9, 1.3, BRICK)
+avatar(ax, "seabbs-bot.jpg", 3.25, 1.05, 1.1, SLATE)
+bubble(ax, 1.9, 2.05, BRICK, (1.4, 1.55))
+bubble(ax, 3.05, 2.25, SLATE, (3.25, 1.7))
+avatar(ax, "seabbs-review-bot.jpg", 4.25, 0.42, 0.62, SLATE)
+ax.add_patch(plt.Circle((4.53, 0.66), 0.13, color=TEAL, zorder=8))
+ax.text(4.53, 0.655, "✓", ha="center", va="center", fontsize=10,
+        color="white", fontweight="bold", zorder=9)
+
+# The crowd of agents, talking to each other above the projects.
+rng = np.random.default_rng(3)
+pts = []
+for i, x in enumerate(np.linspace(4.7, 15.4, 15)):
+    y = 3.22 if i % 2 else 2.7
+    pts.append((x + rng.uniform(-0.1, 0.1), y + rng.uniform(-0.08, 0.08)))
+pts = np.array(pts)
+for i in range(len(pts)):
+    for j in range(i + 1, min(i + 3, len(pts))):
+        ax.plot(*pts[[i, j]].T, color=SLATE, lw=1.2, alpha=0.45, zorder=1)
+for i, (x, y) in enumerate(pts):
+    avatar(ax, BOTS[(i + i // 2) % 2], x, y, 0.46, SLATE, alpha=0.9)
+for i in (2, 7, 11):
+    mx, my = pts[i:i + 2].mean(axis=0)
+    ax.add_patch(FancyBboxPatch((mx - 0.17, my - 0.08), 0.34, 0.16,
+                                boxstyle="round,pad=0.01,rounding_size=0.08",
+                                facecolor="white", edgecolor=SLATE, lw=1.2,
+                                zorder=6))
+    for dx in (-0.08, 0, 0.08):
+        ax.add_patch(plt.Circle((mx + dx, my), 0.022, color=SLATE, zorder=7))
+arrow(ax, (3.7, 1.55), pts[0] - (0.1, 0.25), SLATE, rad=-0.2, scale=16,
+      lw=2)
+
+# Four projects the crowd works on.
+centres = [6.1, 8.75, 11.4, 14.2]
+names = ["chronodist", "Ebola hub port", "fine-tuning",
+         "ComposableRecurrences"]
+for cx, draw, name, i in zip(centres, [chronodist, porting, finetune, japan],
+                             names, (1, 5, 9, 12)):
+    draw(ax, cx)
+    label(ax, cx, name)
+    arrow(ax, (pts[i][0], pts[i][1] - 0.28), (cx, 1.75), TEAL)
+
+fig.savefig("figures/munster-title.png", dpi=160, transparent=True)
+print("wrote figures/munster-title.png")

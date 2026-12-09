@@ -1,0 +1,285 @@
+## How we use agents to develop EpiAware
+
+![](figures/logo-epiaware.png){.absolute top="-20" right="0" width="110"
+fig-alt="EpiAware hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A set of Julia packages for infectious disease modelling
+- Delays, censoring, reparameterisation and scoring each get their own
+  package
+- You combine the ones your model needs
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Twelve packages is too many for one person to maintain by hand
+::::
+:::: {.cbox .slate}
+**How agents help**
+
+- Agents write most of the code. I set the design
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-approaches.png){width="100%"
+fig-alt="The approaches section of epiaware.org. Two cards, composed
+distributions and composable Turing models, each with a short
+description and a read the approach link, above the line more approaches
+may join these as the ecosystem grows."}
+
+::: {.attribution}
+[epiaware.org/approaches](https://epiaware.org/approaches/), copied from
+`AIandIDVUB/figures/exchange-epiaware-approaches.png` ·
+[github.com/EpiAware](https://github.com/EpiAware), 6 December 2026
+:::
+:::
+::::
+
+<!-- CHECK: "Twelve packages" counts the org's Julia repos with code on
+GitHub, 6 Dec 2026 (EpiAwarePackageTools and EpiAwareADTools included;
+GenerationTime.jl and ReproductionNumber.jl are empty or private and
+left out). -->
+<!-- CHECK: "Agents write most of the code, and I set the design" is my
+gloss; confirm Sam is happy with it. -->
+
+## How we used agents to develop ComposableRecurrences
+
+![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
+fig-alt="ComposableRecurrences.jl hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A shared engine for renewal processes and reporting delays
+- Our other packages build their models on it
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Fitting a model needs its gradient
+- Custom gradients make models much faster. By hand they are slow to
+  write, hard to share and need expertise
+- With LLMs, writing them is now easy
+::::
+:::: {.cbox .slate}
+**How agents help**
+
+- I agreed the API design and metrics to optimise against before a
+  holiday in Japan
+- Agents then worked to those metrics for three weeks, run from my phone on
+  trains
+- Its gradients are 2.6 to 3.7 times faster than automatic ones
+::::
+:::: {.cbox .grey}
+**Where it is now**
+
+- A fast, flexible tool for writing these models
+- The code is close to a black box, so we test it against simple loops
+  and numerical gradients
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/recurrences-japan.png){width="92%" fig-align="center"
+fig-alt="A map of Japan with a dashed line along the main rail corridor
+from Sapporo in the north to Nagasaki in the south west. An inset gives
+changes merged each day from 30 September to 28 October 2026, Japan
+time. Weekday bars from 4 to 26 October are teal, for agents running in
+the cloud, at between 2 and 22 changes a day. Weekends have none."}
+
+::: {.attribution}
+[ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl),
+GitHub API and git log, 6 December 2026 · design and target
+[#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
+[#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
+[performance page](https://composablerecurrences.epiaware.org/stable/performance/)
+· Natural Earth
+:::
+:::
+::::
+
+<!-- CHECK: trip dates inferred from commits. Commits authored by
+claude.ai/code cloud sessions (962 in all) run 4 to 26 October 2026,
+Japan time, weekdays only; none on 10-11, 17-18 or 24-25 October. 165
+pull requests merged in that window. Confirm the trip dates and whether
+the empty weekends fit the trip. -->
+<!-- CHECK: the route is the main Shinkansen corridor (Hakodate, Sendai,
+Tokyo, Osaka, Hiroshima, Fukuoka), not the stops Sam took. Send the real
+route if it differs. -->
+<!-- CHECK: "design" is the issues opened 30 Sep 2026 in the UK, before
+the cloud sessions start: #16 (a custom adjoint is kept only if it gives
+about 10% or more speed-up), #54 (match or beat a hand-written loop on
+every backend) and #53 (specialisation). No single design document
+found; confirm this is the design Sam means. -->
+<!-- CHECK: "18 of 22" is from benchmark/results/docs.csv (revision
+bbbd9265, Julia 1.13.4, committed 2 Dec 2026): package gradient against
+a hand loop with hand-written Mooncake rules, largest size per example.
+Geometric mean ratio 0.87, from 0.45 (2.2x faster) to 3.2 (slower).
+This is today's state, not the state at the end of the trip. Against
+plain AD the package is 3.7x faster on Mooncake (0.27) and 2.6x on
+Enzyme (0.39), geometric means. -->
+<!-- CHECK: "tested against" examples are from test/ on main, 6 Dec 2026:
+use cases checked against hand-written loops and against model code from
+BVDOutbreakSize, ComposableTuringIDModels and EpiBranch
+(test/usecases/references), and gradients checked against ForwardDiff,
+which is checked against central differences (test/ad/checks.jl). No
+closed-form analytical results found, so those are left out. -->
+
+## A shared package of standards and checks
+
+![](figures/logo-epiawarepackagetools.png){.absolute top="-20" right="0" width="110"
+fig-alt="EpiAwarePackageTools.jl hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**EpiAwarePackageTools**
+
+- One call sets up tests, docs and automatic checks in a new package
+- Each week it opens a pull request, a proposed change, in any package
+  that has drifted
+::::
+:::: {.cbox .slate}
+**Written standards**
+
+- 22 rules written for people
+- Tests catch some. A reviewer catches the rest
+::::
+:::: {.cbox .brick}
+**Checks on each change**
+
+- Automatic checks, then an agent review, then a person or an agent
+  merges
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-org.png){width="100%"
+fig-alt="On the left a teal box, EpiAwarePackageTools, holding
+templates for CI, docs and tests, 22 written standards, shared quality
+and AD checks, and agent files that point to the docs. Arrows labelled
+scaffold once and weekly sync opens a PR run to ten package boxes,
+from ComposedDistributions.jl to EpiAwareADTools.jl. A grey arrow
+labelled fixes go back into the kit runs back. Below, on each change, an
+agent opens a pull request, then tests, AD, JET, format and docs build,
+then a review agent, then a person reviews and merges."}
+
+::: {.attribution}
+[EpiAwarePackageTools.jl](https://github.com/EpiAware/EpiAwarePackageTools.jl)
+· [Package standards](https://epiawarepackagetools.epiaware.org/stable/reference/standards)
+· [Template sync](https://epiawarepackagetools.epiaware.org/stable/explanation/infrastructure)
+:::
+:::
+::::
+
+<!-- CHECK: ten packages list the kit in test/Project.toml in local
+clones. CensoredDistributions.jl does not on GitHub main (6 Dec 2026),
+though the kit README says every org package adopts it. -->
+<!-- CHECK: framing of AGENTS.md and checks follows Sam's steer of
+6 Dec 2026 (point agents at human docs; constraints matter less as
+models improve). -->
+<!-- CHECK: "fixes go back into the kit" in the figure is inferred from
+the kit's self-drift workflow and how it is used; confirm. -->
+
+## Agent instructions link to the docs we write for people
+
+:::: {.columns}
+::: {.column width="40%"}
+- Each package has an `AGENTS.md` file that agents read first
+- It only links to our docs and conventions
+- Every package gets the same file
+:::
+::: {.column width="60%"}
+```markdown
+# {{PACKAGE}}
+
+Standards and how-to live in the docs, not here.
+
+- [Ecosystem design](https://epiaware.org/approaches/)
+- [Package standards](…/reference/standards)
+- [Test infrastructure](…/explanation/test-infrastructure)
+- [Infrastructure and template sync](…/explanation/infrastructure)
+- [{{PACKAGE}} documentation](https://{{DOCS_URL}})
+- [EpiAware](https://epiaware.org)
+- [ColPrac](https://github.com/SciML/ColPrac)
+```
+
+::: {.attribution}
+[`templates/AGENTS.md`](https://github.com/EpiAware/EpiAwarePackageTools.jl/blob/main/templates/AGENTS.md),
+EpiAwarePackageTools.jl, 6 December 2026, links shortened
+:::
+:::
+::::
+
+## An agent-driven ecosystem
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**Person in the loop**
+
+- A person works with an agent on each feature, as for EpiNow2
+::::
+:::: {.cbox .slate}
+**Twilight factory**
+
+- Agents do the work and stop for a person at set points
+- A person approves each change before it lands
+::::
+:::: {.cbox .brick}
+**Dark factory**
+
+- Agents do the work and land it with no person in between
+- People steer by setting goals and reading the results
+::::
+:::::
+:::
+::: {.column width="60%"}
+:::: {.cbox .grey}
+**What kind of workflow each project is**
+
+- **BDBV hub porting and fine-tuning**: twilight. I merged all of the
+  last 100 pull requests
+- **chronodist**: mostly dark. Agents merged 54 of their last 84
+- **ComposableRecurrences**: dark once the design was agreed. Agents
+  merged 76 of their last 98
+::::
+
+![](figures/epiaware-workflows.png){width="100%"
+fig-alt="Three workflows for a change. Person in the loop: I scope a
+feature with an agent, the agent writes it while I check, tests and a
+review agent run, then I review and merge. Twilight factory: an agent
+opens a pull request, tests and a review agent run, then a person reviews
+and merges. Dark factory: an agent opens a pull request, tests and a
+review agent run, the agent merges, and I steer by reading the docs and
+main."}
+
+::: {.attribution}
+Mollick 2026, [The Organizational AI
+Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap) ·
+Who merged the last 100 merged pull requests in each repository,
+GitHub API, 7 December 2026
+:::
+:::
+::::
+
+<!-- CHECK: counts include the private ComposableProbabilisticIDModels
+repo. First seabbs-bot merge in the org was 28 Jan 2026. "Others" is the
+total minus the named logins. -->
+<!-- CHECK: the workflow for each project is a draft from the lead's
+brief, for Sam to confirm. Mollick's four types: dark factory, twilight
+factory, AI as a teammate, and skills and expertise. -->
+<!-- CHECK: "nearly all the code" is Sam's framing; the evidence is the
+bot's 1,736 of 2,402 merged pull requests (72%), and Dependabot adds
+295 more. -->

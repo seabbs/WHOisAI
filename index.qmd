@@ -1,0 +1,112 @@
+for fine-tuning, and a map of Japan with a dashed route for
+ComposableRecurrences."}
+:::
+
+[Slides](slides.qmd){.btn .btn-primary}
+
+:::: {.talk-body}
+::: {.talk-main}
+
+## Abstract
+
+::: {.abstract}
+AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
+Here I give four short talks on how I use them in my research, what works and what does not.
+The first covers what agents can do in infectious disease modelling, what goes wrong, and how we collaborate when agents write the code.
+The second shows some example LLM-driven projects.
+These are a package built over a weekend from ideas we had no time to try, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
+In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
+The third is how I work in detail, from the setup on every machine and the skills my agents load to the two bots that write and review my code.
+I will finish on where to start, and why we should agree together what to build and review it together now that agents are the core work loop.
+:::
+
+:::
+
+::: {.talk-side}
+
+## Resources
+
+- [How I LLM][howillm].
+  What coding agents do and do not do in a research workflow.
+- [AI agents in infectious disease modelling][hpru].
+  The HPRU network talk given here as talk one.
+- [A workflow for infectious disease modelling][workflow].
+  The workflow the agents are asked to follow.
+- [chronodist][chronodist].
+  Line list date correction and delay estimation. From talk two.
+- [BDBV hub modelling][bdbv-hub].
+  Our models for the Ebola forecasting hub, from talk two.
+- [EpiAware][epiaware].
+  Composable infectious disease modelling in Julia, with agent tooling.
+- [ComposableRecurrences.jl][recurrences].
+  The shared engine built on trains across Japan, from talk two.
+- [My skills][skills].
+  The skills my agents use.
+
+:::
+::::
+
+## Other recent work you might like {.section-tight}
+
+::: {.grid .links-row}
+::: {.g-col-12 .g-col-md-4}
+### Recent talks
+
+- [Modelling and AI, Brussels 2026][vub].
+  Two talks, a panel and a research exchange on modelling and AI.
+- [JuliaCon 2026][juliacon].
+  Three talks on composable modelling in Julia.
+- [How to serial interval?][serial].
+  Lorentz Center workshop, Leiden, June 2026.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Outbreaks
+
+- [BVDOutbreakSize][bvd].
+  A live joint model of the 2026 DRC outbreak of Ebola disease caused by
+  Bundibugyo virus. [Source][bvd-repo].
+- [Andes virus line list analysis][andv].
+  Joint estimation of the incubation period, transmission timing and
+  $R_t$ for the Epuyén hantavirus outbreak.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Software
+
+- [primarycensored][primarycensored].
+  Delay distributions with primary event censoring and truncation.
+- [EpiNow2][epinow2].
+  Real-time $R_t$ estimation, used by public health agencies.
+- [epinowcast][epinowcast].
+  Nowcasting and delay estimation.
+- [EpiAware][epiaware].
+  Composable infectious disease modelling in Julia.
+:::
+:::
+
+## I am looking for a job in Bristol {.section-tight}
+
+I am looking for a job based in Bristol, ideally still focused on
+infectious disease modelling.
+If you have any ideas, please get in touch at
+[contact@samabbott.co.uk](mailto:contact@samabbott.co.uk), or see
+[samabbott.co.uk](https://samabbott.co.uk).
+
+[howillm]: https://samabbott.co.uk/how-I-llm
+[workflow]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
+[vub]: https://samabbott.co.uk/AIandIDVUB
+[juliacon]: https://samabbott.co.uk/JuliaCon2026
+[serial]: https://samabbott.co.uk/how-to-serial-interval/
+[bvd]: https://epiforecasts.io/BVDOutbreakSize/stable/
+[bvd-repo]: https://github.com/epiforecasts/BVDOutbreakSize
+[andv]: https://epiforecasts.io/andv-linelist-analysis/
+[primarycensored]: https://primarycensored.epinowcast.org/
+[epinow2]: https://epiforecasts.io/EpiNow2/
+[epinowcast]: https://www.epinowcast.org/
+[epiaware]: https://epiaware.org
+[recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
+[hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
+[chronodist]: https://github.com/seabbs/chronodist
+[bdbv-hub]: https://samabbott.co.uk/bdbv-hub-modelling/
+[skills]: https://github.com/seabbs/skills

@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+
+website:
+  title: "WHO is AI: What works when working with AI?"
+  description: |
+    Four short talks on AI agents in research, for the Institute of
+    Epidemiology and Social Medicine and IMMIDD, University of Münster.
+    Sam Abbott.
+  site-url: "https://samabbott.co.uk/WhoisAI"
+  repo-url: "https://github.com/seabbs/WhoisAI"
+  favicon: figures/sam.jpg
+  search: false
+  image: figures/munster-title.png
+  open-graph: true
+  twitter-card: true
+  navbar:
+    title: "WHO is AI: What works when working with AI?"
+    left:
+      - text: "About"
+        href: index.qmd
+      - text: "Slides"
+        href: slides.qmd
+    right:
+      - text: "samabbott.co.uk"
+        href: https://samabbott.co.uk
+      - icon: github
+        href: https://github.com/seabbs/WhoisAI
+  page-footer:
+    left: >-
+      Sam Abbott, London School of Hygiene & Tropical Medicine
+    right: "[Source](https://github.com/seabbs/WhoisAI)"
+
+format:
+  html:
+    theme: cosmo
+    css: site.css
+    toc: false
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

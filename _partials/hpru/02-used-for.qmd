@@ -1,0 +1,65 @@
+## What are infectious disease models used for?
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/agents-davies2020-scenarios.png){height="300px" fig-align="center"
+fig-alt="Simulated daily new COVID-19 cases and ICU beds needed in the
+UK in 2020 under three scenarios, base, school closures and physical
+distancing, each with many thin simulation lines and a bold median."}
+
+::: {style="text-align: center;"}
+**Scenarios.** COVID-19, UK, 2020
+:::
+:::
+::: {.column width="50%"}
+![](figures/agents-cdc-meltzer2014.png){height="300px" fig-align="center"
+fig-alt="Two line graphs from the CDC EbolaResponse model of cumulative
+cases and beds in use in Liberia and Sierra Leone, rising steeply to
+about 1.4 million cases by January 2015."}
+
+::: {style="text-align: center;"}
+**Projections.** Ebola, West Africa, 2014
+:::
+:::
+::::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/agents-mathis2024-flusight.png){height="300px" fig-align="center"
+fig-alt="Weekly US influenza hospital admissions in the 2022 to 2023
+season as black points, with the FluSight ensemble's four-week forecasts
+as blue lines and shaded 50, 80 and 95 percent intervals."}
+
+::: {style="text-align: center;"}
+**Forecasts.** US influenza, 2022/23
+:::
+:::
+::: {.column width="50%"}
+![](figures/agents-example-rt-panel.png){height="300px" fig-align="center"
+fig-alt="Four panels of the estimated reproduction number over time for
+Australia, France, Germany and South Korea."}
+
+::: {style="text-align: center;"}
+**Real-time $R_t$.** COVID-19, 2020
+:::
+:::
+::::
+
+::: {.attribution}
+Davies et al. 2020, [Effects of non-pharmaceutical interventions on
+COVID-19 cases, deaths, and demand for hospital services in the UK: a
+modelling study](https://doi.org/10.1016/S2468-2667(20)30133-X),
+Lancet Public Health ·
+Meltzer et al. 2014, [Estimating the future number of cases in the Ebola
+epidemic, Liberia and Sierra Leone,
+2014–2015](https://www.cdc.gov/mmwr/preview/mmwrhtml/su6303a1.htm),
+MMWR ·
+Mathis et al. 2024, [Evaluation of FluSight influenza forecasting in the
+2021–22 and 2022–23 seasons with a new target laboratory-confirmed
+influenza hospitalizations](https://doi.org/10.1038/s41467-024-50601-9),
+Nat Commun ·
+Abbott et al. 2020, [Estimating the time-varying reproduction number of
+SARS-CoV-2 using national and subnational case
+counts](https://doi.org/10.12688/wellcomeopenres.16006.1),
+Wellcome Open Res
+:::

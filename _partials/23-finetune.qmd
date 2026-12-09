@@ -1,0 +1,260 @@
+## Fine-tuning a time series foundation model on simulated outbreaks
+
+<!-- CHECK: the fine-tuning work first appears in bdbv-hub-modelling on
+13 November 2026 (paper skeleton, Figure 1); the dashboard of
+16 November already shows rounds r4 and "slots", so earlier work lived
+elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A foundation model is a neural network trained on very many time
+  series. It forecasts new ones with no setup
+- Fine-tuning trains it further on data from your problem
+- Chronos-2 can take other series as covariates, such as reporting
+  delays
+::::
+:::: {.cbox .slate}
+**What we did**
+
+- We simulate outbreaks, and how they are reported, with
+  [our PyRenew port](#porting-our-models-into-cdcs-pyrenew) from
+  the hub
+- We fine-tune Chronos-2 on them
+- We tell it which series belong together, such as one place's delays
+- Tested on past German COVID-19 data, and live for Ebola
+::::
+:::: {.cbox .brick}
+**Why we did it**
+
+- Foundation models were turning up in forecasting hubs
+- Mostly used zero-shot, or fed by improvised nowcasts
+- No one appeared to be passing reporting delays to these models
+::::
+:::: {.cbox .grey}
+**Where it came from**
+
+- "An outbreak-specific foundation model that handles data changing
+  over time is a project I would like to be involved in." September 2026
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-pipeline-inputs.png){width="100%"
+fig-alt="Top, five boxes in a row for the simulation layers, infections,
+observation, reporting delays, reporting system, and places and strata.
+Below, the model inputs for three places, C and its two children A and
+B. Each place has a target row, three lag rows of counts reported so
+far, and a 7-day sum row. A vertical line marks the last complete date,
+then a nowcast stretch where the lag rows fill in a staircase, then a
+forecast stretch."}
+
+::: {.attribution}
+Abbott et al., in preparation, Fine-tuning a time series foundation model
+on synthetic infectious disease surveillance data,
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/`, Fig. 1 A and B · Ansari et al. 2025, Chronos-2 ·
+[Kalahasti et al. 2026](https://doi.org/10.1016/j.epidem.2026.100916),
+Epidemics ·
+[FluSight](https://github.com/cdcepi/FluSight-forecast-hub) and
+[RespiCast](https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators)
+hubs · BDBV Modeling Hub metadata,
+[OHTJHU-BM](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/OHTJHU-BM.yml)
+and
+[ACCIDDA-insightcast](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/ACCIDDA-insightcast.yml)
+· Quote from my
+[VUB keynote](https://samabbott.co.uk/AIandIDVUB/keynote/slides.html#/foundation-time-series-models),
+September 2026
+:::
+:::
+::::
+
+## What agents built around the model
+
+<!-- CHECK: commit counts are from `git log` on bdbv-hub-modelling,
+27 October to 5 December 2026: 3,267 commits, 2,119 by seabbs-bot and
+954 by "Sam Abbott (bot)". Is the second identity also agent work? -->
+<!-- CHECK: the RTX 2070 is named in workflow/config.yaml without a
+host; the figure puts it on archie. The laptop's role is from
+workflow/README.md (checkpoint scoring on an M4 Max) and
+config/local.env (FORECAST_DEVICE=mps); confirm it also trains. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**A dashboard**
+
+- Loss, scores and German nowcasts while the model trains
+- Agents on each machine post what they did to a shared log
+::::
+:::: {.cbox .slate}
+**One workflow on three machines**
+
+- Simulation, training, scoring and the paper's figures in one workflow
+- It runs on a laptop, a workstation and a GPU cluster
+- Agents sized each training step to the GPU's free memory
+::::
+:::: {.cbox .brick}
+**Scale**
+
+- 3,267 commits in under six weeks, most by agents
+- A side project with no direct funding. Not possible without heavy
+  use of LLMs
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-dashboard.png){width="100%" fig-align="center"
+fig-alt="The fine-tuning dashboard on 16 November 2026. A row of status
+tiles, step 2300, 28 steps a minute, next checkpoint, time to finish,
+learning rate and trainer alive. Below, three plots of training loss
+and held-out loss by source falling over steps."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/figures/dashboard-2026-11-16.png`, `workflow/`, git log, PRs
+[#328](https://github.com/seabbs/bdbv-hub-modelling/pull/328),
+[#1476](https://github.com/seabbs/bdbv-hub-modelling/pull/1476),
+[#1472](https://github.com/seabbs/bdbv-hub-modelling/pull/1472),
+read 6 December 2026
+:::
+:::
+::::
+
+## How I steered the agents on fine-tuning
+
+<!-- CHECK: the 15, 17 and 22 November steers (fixed grid with no agent
+loop tuning it to Germany, report the last checkpoint, one Snakemake
+workflow) come from the agents' notes of decisions Sam took in
+conversation, not from GitHub. The grid did change later for realism
+(#1399, 2 December); "No grid changes" (#1123) was about fixing the
+Ebola results. 3 hours against 10 minutes is a validation-loss shard on
+archie's CPU against an M4 Max (workflow/README.md); confirm the M4 Max
+figure is on its GPU. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What I asked for**
+
+- A grid of simulated outbreaks from our epinowcast port in PyRenew,
+  fixed once I approved it and never tuned to the German data
+- Compare with the zero-shot model, with and without delays, and with a
+  simple nowcast adjustment
+- Everything runs in one workflow
+::::
+:::: {.cbox .slate}
+**What agents did**
+
+- Implemented all of it: simulation, fine-tuning, scoring and reports
+- Reviewed our paper plan against the code, again and again, and fixed
+  where they drifted apart
+- Optimised fine-tuning and scoring on a GPU. Scoring went from about 3
+  hours to about 10 minutes
+::::
+:::: {.cbox .brick}
+**Where I said no to the agents**
+
+- Making the simulated grid exactly like our test scenarios
+- When we hit problems, cheating by using another nowcasting method,
+  dropping delays or otherwise simplifying the problem
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-steers.png){width="100%"
+fig-alt="Nine steers from 15 November to 5 December 2026, coloured by
+kind. Design, a fixed simulation grid I approve with no agent tuning
+it, report the last checkpoint and never pick on real data, validation
+simulations and a true held-out set, one workflow with no side scripts,
+and check Chronos-2's claim that it learns how places relate. Said no,
+no grid changes to fix the Ebola results, and drop the imputed weekly
+releases. Compute, score checkpoints on the GPU, and scoring is bursty
+so do not hold a GPU for it."}
+
+::: {.steers}
+"No grid changes" ·
+"Remove all work on this from main and close the investigation" ·
+"Scoring is bursty so we don't need to sit on the GPU?"
+:::
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues [#408](https://github.com/seabbs/bdbv-hub-modelling/issues/408),
+[#1114](https://github.com/seabbs/bdbv-hub-modelling/issues/1114),
+[#1123](https://github.com/seabbs/bdbv-hub-modelling/issues/1123),
+[#1141](https://github.com/seabbs/bdbv-hub-modelling/issues/1141) and
+pull requests
+[#1277](https://github.com/seabbs/bdbv-hub-modelling/pull/1277),
+[#1496](https://github.com/seabbs/bdbv-hub-modelling/pull/1496),
+read 6 December 2026
+:::
+:::
+::::
+
+## Working with an early career researcher
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**Her role**
+
+- Mostly reviewing text. Flagging inconsistencies and parts that are
+  hard to understand
+- Discussing ideas, and working out which are good, is now the critical
+  part
+::::
+:::: {.cbox .slate}
+**What changed**
+
+- In the past she would have implemented parts
+- That is now for a machine guided by someone with more domain
+  expertise
+- A student guiding the agents is less efficient. With a less clear
+  picture of the result, they are more likely to be steered by the model
+::::
+:::: {.cbox .brick}
+**The hard parts**
+
+- Showing the value of her contribution
+- Making sure she learns what matters now, a feel for a project and
+  critical judgement
+- Pointing her to where it is useful to look, as the project churns
+- Balancing time spent on her understanding against doing the
+  project
+- This is not a training project. In one, the balance would tip
+  towards learning
+- Making sure the work pauses to take her advice
+::::
+:::::
+:::
+::: {.column width="60%"}
+```{=html}
+<div class="people" style="grid-template-columns: 1fr;">
+<div><img src="figures/charlotte-holt.png" alt="Charlotte Holt"
+style="height: 120px;">Charlotte Holt, PhD student</div>
+</div>
+```
+
+![](figures/finetune-holt.png){width="100%"
+fig-alt="Nine of Charlotte Holt's issues from 20 November to
+3 December 2026, coloured by kind. Ideas to discuss, nowcast first then
+the model, are we duplicating hub models, and a checkpoint per target. Text and
+figures, the introduction, a first read-through, and Figures 1 and 2.
+Text against code, models planned against built, and text that does
+not match the code. Running it, a GPU run on the cluster."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues by [ch-holt](https://github.com/ch-holt), 9 of 13, read
+6 December 2026. Grouping ours ·
+[#1421](https://github.com/seabbs/bdbv-hub-modelling/issues/1421)
+:::
+:::
+::::

@@ -1,0 +1,226 @@
+## Ideas for improving chronofix
+
+![](figures/logo-epidist.png){.absolute top="-20" right="0" width="110"
+fig-alt="epidist hex logo"}
+
+:::: {.columns}
+::: {.column width="42%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- An R package by Ed Knock and Rebecca Nash at Imperial
+- It corrects wrong and missing dates in outbreak line lists
+- It estimates the delays between events
+::::
+:::: {.cbox .slate}
+**What we talked about**
+
+- Estimate the curve of onset dates with the delays, instead of a flat
+  prior
+- Sum over the possible true dates instead of sampling them
+- Build it on epidist, our delay package, so delays can vary with
+  covariates
+- Allow for events that have not happened yet
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- No one had capacity to investigate these ideas
+::::
+:::::
+<!-- CHECK: "we talked about" is Sam's account of conversations with the
+chronofix authors. Confirm these four are the ideas discussed. -->
+:::
+::: {.column width="58%"}
+![](figures/chronofix-what.png){width="100%"
+fig-alt="Left, four people in a line list, each with onset and hospital
+admission dates. One admission date is wrong, with an arrow moving it to
+its estimate. One admission date is missing and is filled in. Right, the
+estimated onset to admission delay with draws showing its uncertainty."}
+
+![](figures/chronodist-vs-chronofix.png){width="100%"
+fig-alt="Two panels compare one person's onset and hospital admission.
+In chronofix the true times are continuous and sampled, the prior on
+onset dates is flat, and every event is assumed to have happened. In
+chronodist every whole day is weighted and summed out, the prior on onset
+dates is a smooth curve estimated with the delays, and a later event is
+either missing or has not happened yet."}
+
+::: {.attribution}
+Knock and Nash 2026,
+[chronofix](https://github.com/epic-ic/chronofix), R package v0.0.20 ·
+Howes, Park and Abbott 2026,
+[epidist](https://epidist.epinowcast.org/) ·
+Figure from
+[chronodist and chronofix](https://samabbott.co.uk/chronodist/articles/chronofix.html)
+:::
+:::
+::::
+
+## Building chronodist over a weekend whilst I was at the allotment
+
+![](figures/chronodist-logo.png){.absolute top="-20" right="0" width="110"
+fig-alt="chronodist hex logo"}
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What agents built**
+
+- chronodist, an R package built on epidist
+- The first model ran on Friday afternoon
+- The rest of the weekend went on checks, speed and documentation
+::::
+:::: {.cbox .slate}
+**What it adds**
+
+- All four ideas we talked about, in one model
+- Articles comparing it with chronofix
+::::
+:::: {.cbox .brick}
+**By Sunday night**
+
+- 131 changes merged since Friday afternoon
+- About 4,800 lines of R and 2,600 of Stan, with 204 tests
+::::
+:::::
+<!-- CHECK: "whilst I was at the allotment" is from Sam's brief. Merges
+also ran overnight (agents working unattended). Confirm framing. -->
+:::
+::: {.column width="60%"}
+![](figures/chronodist-weekend.png){width="100%"
+fig-alt="Merged chronodist pull requests over time from Friday 4 December
+2026 at 16:00 to midnight on Sunday, with nights shaded. The count rises
+in steps to 131. Marked points are the first model,
+on Friday afternoon, the comparison with chronofix on Ebola on Friday
+evening, speed measured against chronofix and the smooth prior on onset
+dates on Saturday, and real-time fits checked against final data on
+Sunday morning."}
+
+::: {.attribution}
+[seabbs/chronodist](https://github.com/seabbs/chronodist), main at
+`b527a21`, and GitHub API, 6 December 2026 · Pull requests opened by
+seabbs-bot, UK time
+:::
+:::
+::::
+
+## How chronodist compares with chronofix
+
+:::: {.columns}
+::: {.column width="42%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What was the result?**
+
+- Both fitted to the West African Ebola line list
+- The fits agree on most delays when both use the same settings
+- chronofix's flat prior on onset dates biases imputed dates when cases
+  rise or fall
+- 2 to 9 times faster than chronofix with default settings
+- 37 to 243 times faster when set up like chronofix
+::::
+:::: {.cbox .brick}
+**What went wrong**
+
+- Until Saturday night a bug made the share of wrong dates look too low
+- The documentation claimed more than the analyses showed. We cut it back
+- My review added a fit of chronodist with chronofix's settings, so the
+  Ebola comparison is like for like
+::::
+:::::
+<!-- CHECK: has chronodist been shared with Ed Knock and Rebecca Nash?
+If so, say so here; if not, consider saying it will be before release. -->
+<!-- CHECK: bug is seabbs/chronodist#149, fixed in #158 (Sat 23:13).
+An agent filed #149; confirm whether Sam prompted the check. Claims cut
+in #265 (onset prior and delay bias in real time) and #270 ("strictly
+more general" than epidist). Sam's review is #266. -->
+<!-- CHECK: #266 says the Ebola articles wait on #258 and #260 before a
+re-knit. The scaling figure and the 2-9x and 37-243x numbers are from
+main at b527a21 and may change after it. -->
+<!-- CHECK: three boxes may crowd the column; cut "Where chronofix does
+better" to one bullet if so. -->
+:::
+::: {.column width="58%"}
+![](figures/chronodist-ebola-scaling.png){width="100%"
+fig-alt="Two panels against cases in the line list, 250, 500 and 1000.
+Left, minimum bulk effective samples per second on a log scale. chronodist
+set up like chronofix is highest at about 40 to 85, chronodist with its
+defaults is between 1 and 6, and chronofix is lowest at about 0.3 to 1.4.
+Right, run time in seconds. chronodist set up like chronofix takes about
+15 to 30 seconds, while the other two take from about 130 to 1,500
+seconds."}
+
+::: {.attribution}
+Garske et al. 2017 line list, prepared as in
+[chronofix-analysis](https://github.com/epic-ic/chronofix-analysis) ·
+[Ebola: comparing chronodist with chronofix](https://samabbott.co.uk/chronodist/articles/ebola.html) ·
+chronodist [#149](https://github.com/seabbs/chronodist/issues/149),
+[#265](https://github.com/seabbs/chronodist/pull/265) and
+[#266](https://github.com/seabbs/chronodist/pull/266)
+:::
+:::
+::::
+
+## How I steered the agents on chronodist
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What I asked for**
+
+- Marginalise the true dates, and compute only unique events, as had
+  worked so well in epidist
+- Reuse epidist and the analytical solutions in primarycensored
+- Follow the epidist approach, with formulas for every model component
+::::
+:::: {.cbox .slate}
+**How they worked**
+
+- One pull request per change, 144 in all
+- seabbs-review-bot reviewed them, and agents fixed what it found
+- Benchmarks and tests ran before each merge
+- I steered through comments on issues and pull requests
+::::
+:::::
+<!-- CHECK: "What I asked for" is from Sam's steer relayed by seabbs-bot
+on #46 (Sat 5 Dec 04:02, "From @seabbs: ... much faster"). #37 (closed
+form) was filed by the bot; #45 says it came from Sam's review on 5 Dec.
+Confirm the closed-form idea was Sam's. Analytical solutions: Sam on
+#83, and #74 notes the pmfs already use primarycensored's. -->
+<!-- CHECK: "per step" is ms per gradient, 35.1 to 2.49 at D = 60 (#64).
+100 times is min bulk ESS/s, 37 against 0.39, flat prior, 500 Ebola
+cases (#74). The 2 to 4 times is from #25 via #46. -->
+<!-- CHECK: the last bar is k = 3 as the default root curve (#245) after
+Sam questioned "he decided" on #244. Confirm this counts as a steer. The
+fast path is Sam's "curve that is actually constant" idea on #244;
+0% of Ebola rows qualified for smooth or monthly curves. -->
+:::
+::: {.column width="60%"}
+![](figures/chronodist-steers.png){width="100%"
+fig-alt="Bars show how many times faster chronodist became after each of
+six steers, on a log scale. Summing in closed form rather than day by day
+gave 14 times. Building lookups once gave 1.2 times, building each delay
+once 1.8 times and not repeating unchanged work 1.3 times. C++ functions
+from primarycensored gave 1.1 times and were not adopted. Questioning the
+slow default prior gave 3.8 times."}
+
+::: {.attribution}
+Ebola line list, 500 cases, maximum delay 60 days ·
+[seabbs/chronodist](https://github.com/seabbs/chronodist) issues
+[#46](https://github.com/seabbs/chronodist/issues/46),
+[#143](https://github.com/seabbs/chronodist/issues/143),
+[#162](https://github.com/seabbs/chronodist/issues/162) and
+[#244](https://github.com/seabbs/chronodist/issues/244), pull requests
+[#64](https://github.com/seabbs/chronodist/pull/64),
+[#74](https://github.com/seabbs/chronodist/pull/74),
+[#98](https://github.com/seabbs/chronodist/pull/98),
+[#159](https://github.com/seabbs/chronodist/pull/159),
+[#225](https://github.com/seabbs/chronodist/pull/225) and
+[#245](https://github.com/seabbs/chronodist/pull/245)
+:::
+:::
+::::
