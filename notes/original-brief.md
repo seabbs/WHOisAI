@@ -26,3 +26,8 @@ Title: "WHO is AI: What works when working with AI?"
 > Use Sonnet subagents and be careful of tokens.
 > Push to GitHub as soon as possible and iterate; pushing to main is fine at the moment.
 > Get a preview up as soon as possible.
+
+## Follow-up steer, 9 December 2026
+
+> My agent files in the template signpost to human docs.
+> I mostly think we should aim to write good human docs and good AI signposts and leave it at that.
