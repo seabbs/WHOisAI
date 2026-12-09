@@ -17,7 +17,7 @@ Hackathon, Berlin · 10 December 2026 · 15 minutes · Sam Abbott
 ![](figures/munster-title.png){width="100%" fig-alt="Sam talks to
 seabbs-bot through chat bubbles, with seabbs-review-bot beside it. The bot
 hands work to a crowd of agents, which feed four small projects. These are
-a delay distribution for delaytree, Julia, Stan and R boxes flowing into
+a delay distribution for epidisttree, Julia, Stan and R boxes flowing into
 Python for the Ebola hub port, a reporting triangle feeding a model block
 for fine-tuning, and a map of Japan with a dashed route for
 ComposableRecurrences."}
@@ -36,7 +36,7 @@ In our recent work, including our model of the 2026 Ebola outbreak in the Democr
 Here I share what works when working with them.
 I start with how we work with agents, from a person in the loop to a twilight or dark factory.
 I then show some example projects.
-These are a package built over a weekend from ideas we had no time to try, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
+These are a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
 In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
 Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
 I finish on what helps.
@@ -61,7 +61,7 @@ Write good docs for people and point agents at them, follow a workflow, and give
   The workflow the agents are asked to follow.
 - [BVDOutbreakSize][bvd].
   A live joint model of the 2026 Ebola outbreak. [Source][bvd-repo].
-- [delaytree][delaytree].
+- [epidisttree][epidisttree].
   Line list date correction and delay estimation, on epinowcast.
 - [BDBV hub modelling][bdbv-hub].
   Our models for the Ebola forecasting hub.
@@ -136,7 +136,7 @@ If you have any ideas, please get in touch at
 [epiaware]: https://epiaware.org
 [recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
 [hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
-[delaytree]: https://github.com/epinowcast/delaytree
+[epidisttree]: https://github.com/epinowcast/epidisttree
 [talk]: https://samabbott.co.uk/WhoisAI/
 [munster]: https://samabbott.co.uk/MunsterHowILLM/
 [note]: https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/

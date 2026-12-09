@@ -7,7 +7,7 @@ factory, depending on the project
 ::::
 :::: {.sitem .slate}
 [💡]{.emoji} **Examples.** An outbreak size model, a fine-tuned foundation
-model, delaytree, a port into PyRenew and ComposableRecurrences
+model, a port into PyRenew and ComposableRecurrences
 ::::
 :::: {.sitem .brick}
 [👀]{.emoji} **Never be the first reviewer.** Tests, checks and a review bot

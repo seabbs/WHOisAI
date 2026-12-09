@@ -29,8 +29,6 @@ format:
 
 {{< include _partials/11-finetune.qmd >}}
 
-{{< include _partials/12-delaytree.qmd >}}
-
 {{< include _partials/13-porting.qmd >}}
 
 {{< include _partials/14-recurrences.qmd >}}
@@ -55,7 +53,7 @@ format:
 - [A workflow for infectious disease modelling][workflow]
 - [BVDOutbreakSize report](https://epiforecasts.io/BVDOutbreakSize/dev/)
   and [repo][bvd-repo]
-- [delaytree](https://github.com/epinowcast/delaytree)
+- [epidisttree](https://github.com/epinowcast/epidisttree)
 - [BDBV hub modelling](https://samabbott.co.uk/bdbv-hub-modelling/)
 - [EpiAware](https://epiaware.org)
 - [ComposableRecurrences note][note]

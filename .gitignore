@@ -13,3 +13,4 @@ figures/agents-deck.mp4
 _site/
 .quarto/
 _shots/
+*_files/
