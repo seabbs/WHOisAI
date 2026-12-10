@@ -6,8 +6,8 @@ Usage:
 
 Agents write code in a loop. Independent tests compare it with a
 reference set of existing packages, check it runs on a target platform
-and time it. Failures go back to the agents. Agents can't edit the
-tests. Writes figures/optimise-loop.png.
+and time it. Failures go back to the agents. Reward hacking is blocked.
+Writes figures/optimise-loop.png.
 """
 
 import tempfile
@@ -126,7 +126,7 @@ W, H = 9.0, 9.0
 fig = plt.figure(figsize=(W, H))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
-ax.set_ylim(0, H)
+ax.set_ylim(1.2, H)
 ax.set_aspect("equal")
 ax.axis("off")
 
@@ -147,7 +147,7 @@ for k, (dx, dy) in enumerate([(-0.9, 0.35), (-0.95, -0.45), (0.6, 0.55),
 card(ax, 8.15, 7.4, ["new", "code"], SLATE, w=0.8)
 
 # Independent tests, outside the agents' reach.
-ax.add_patch(FancyBboxPatch((0.35, 2.35), 8.3, 3.25,
+ax.add_patch(FancyBboxPatch((0.35, 3.0), 8.3, 2.6,
                             boxstyle="round,pad=0,rounding_size=0.3",
                             facecolor=TINT[TEAL][0], edgecolor="none",
                             zorder=-1))
@@ -164,8 +164,6 @@ for name, x in gates:
             color=INK, zorder=4, linespacing=1.1)
 for x in (3.0, 5.75):
     arrow(ax, (x - 0.1, 4.0), (x + 0.35, 4.0), TEAL)
-ax.text(4.5, 2.75, "the agents can't change these", ha="center",
-        fontsize=14, color=GREY)
 
 # Code in, reference in, failures back to the agents.
 arrow(ax, (1.6, 7.45), (1.6, 4.75), TEAL)
@@ -182,9 +180,9 @@ ax.text(6.4, 6.3, "reward\nhacking", ha="right", va="center",
         fontsize=13, color=BRICK, linespacing=1.05)
 
 # Pass: merge.
-arrow(ax, (4.5, 2.35), (4.5, 1.35), TEAL)
-card(ax, 4.5, 0.95, ["main"], INK, w=0.95)
-tick(ax, 4.9, 1.2)
+arrow(ax, (4.5, 3.0), (4.5, 2.1), TEAL)
+card(ax, 4.5, 1.7, ["main"], INK, w=0.95)
+tick(ax, 4.9, 1.95)
 
 out = ROOT / "figures" / "optimise-loop.png"
 fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
