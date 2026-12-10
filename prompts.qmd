@@ -118,3 +118,5 @@ In the order I sent them.
 1. Make sure the colour scheme is reminiscent of the website and consistent across all schematics.
 1. Add to What I noticed on porting: it remains to be seen how high quality the port is, watch this space.
 1. Cut "Chronos-2 can take other series as covariates, such as reporting delays" from the fine-tuning slide.
+1. Cut "Robots do like a spurious issue".
+1. Cut "By hand they are slow to write, hard to share and need expertise".

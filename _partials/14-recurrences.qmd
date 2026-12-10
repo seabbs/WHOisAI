@@ -14,8 +14,7 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 **The problem**
 
 - Fitting a model needs its gradient
-- Custom gradients make models much faster. By hand they are slow to
-  write, hard to share and need expertise
+- Custom gradients make models much faster
 - With LLMs, writing them is now easy
 - This implies the code we actually use is best generated on the fly,
   or at least custom for a given setting
@@ -28,7 +27,7 @@ fig-alt="ComposableRecurrences.jl hex logo"}
 - A separate review loop for the API and docs, complaining until it felt
   right
 - Supporting many backends needed many workarounds and burnt many
-  tokens. Robots do like a spurious issue
+  tokens
 ::::
 :::::
 :::
