@@ -116,3 +116,4 @@ In the order I sent them.
 1. You reverted the title page schematic rather than improving it with the loops combined into one large workflow.
 1. The emojis on the summary are bad.
 1. Make sure the colour scheme is reminiscent of the website and consistent across all schematics.
+1. Add to What I noticed on porting: it remains to be seen how high quality the port is, watch this space.
