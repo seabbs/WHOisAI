@@ -11,7 +11,7 @@ website:
     Open Agent Skills Hackathon, Berlin.
     Sam Abbott.
   site-url: "https://samabbott.co.uk/WHOisAI"
-  repo-url: "https://github.com/seabbs/WhoisAI"
+  repo-url: "https://github.com/seabbs/WHOisAI"
   favicon: figures/sam.jpg
   search: false
   image: figures/whoisai-title.png
@@ -30,11 +30,11 @@ website:
       - text: "samabbott.co.uk"
         href: https://samabbott.co.uk
       - icon: github
-        href: https://github.com/seabbs/WhoisAI
+        href: https://github.com/seabbs/WHOisAI
   page-footer:
     left: >-
       Sam Abbott, London School of Hygiene & Tropical Medicine
-    right: "[Source](https://github.com/seabbs/WhoisAI)"
+    right: "[Source](https://github.com/seabbs/WHOisAI)"
 
 format:
   html:

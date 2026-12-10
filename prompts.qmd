@@ -123,3 +123,4 @@ In the order I sent them.
 1. Cut "Later decisions change earlier choices".
 1. Cut "the agents cannot change these" text in the schematic.
 1. Cut the ComposableRecurrences performance plot from the optimisation loops slide and put the schematic on the right.
+1. Does the abstract and the rest of the site reflect all the changes to the slides, especially the language? Make it so.

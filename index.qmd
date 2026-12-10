@@ -33,11 +33,13 @@ ComposableRecurrences, a map of Japan with a dashed route."}
 
 ::: {.abstract}
 AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
-In our recent work, including our model of the 2026 Ebola outbreak in the Democratic Republic of the Congo, they have read data, implemented and optimised models, built the checks around them and reviewed code.
+In our recent work they have read data, implemented and optimised models, built the checks around them and reviewed code.
 We work with them with a person in the loop, as a twilight factory where agents stop for a person at set points, or as a dark factory where they land changes with no person in between.
-Our examples are a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
-In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
-What helps is good docs for people that agents are pointed at, a workflow to follow, and a target to optimise against.
+Different projects likely need different ones.
+Our examples are a model of the size of the 2026 Ebola outbreak in the Democratic Republic of the Congo, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and ComposableRecurrences.jl, a shared engine for our models.
+Yeah, we can all do some cool stuff now.
+But agents write a lot of code quickly, with odd bugs that are hard to spot, and inspecting the results visually seems to work quite well.
+Some potential ways to work well with agents are good docs for people that agents are pointed at, a workflow to follow, and targets set with independent tests.
 :::
 
 :::
@@ -60,14 +62,17 @@ What helps is good docs for people that agents are pointed at, a workflow to fol
   The workflow the agents are asked to follow.
 - [BVDOutbreakSize][bvd].
   A live joint model of the 2026 Ebola outbreak. [Source][bvd-repo].
-- [epidisttree][epidisttree].
-  Line list date correction and delay estimation, on epinowcast.
 - [BDBV hub modelling][bdbv-hub].
-  Our models for the Ebola forecasting hub.
+  Our PyRenew port and fine-tuning for the Ebola forecasting hub.
+- [PyRenew][pyrenew].
+  The CDC's Python package for renewal models.
 - [EpiAware][epiaware].
   Composable infectious disease modelling in Julia.
-- [ComposableRecurrences note][note].
-  How the shared engine was built against a speed target.
+- [EpiAwarePackageTools.jl][kit].
+  Our shared package of standards and checks.
+- [ComposableRecurrences.jl][recurrences].
+  Composable and differentiable recurrences and convolutions in Julia.
+  [Blog post][note].
 - [My skills][skills].
   The skills my agents use.
 
@@ -135,7 +140,8 @@ If you have any ideas, please get in touch at
 [epiaware]: https://epiaware.org
 [recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
 [hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
-[epidisttree]: https://github.com/epinowcast/epidisttree
+[pyrenew]: https://github.com/CDCgov/PyRenew
+[kit]: https://github.com/EpiAware/EpiAwarePackageTools.jl
 [talk]: https://samabbott.co.uk/WHOisAI/
 [munster]: https://samabbott.co.uk/MunsterHowILLM/
 [note]: https://samabbott.co.uk/posts/2026-12-08-composable-recurrences/
