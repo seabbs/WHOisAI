@@ -18,8 +18,6 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 - A foundation model is a neural network trained on very many time
   series
 - Fine-tuning trains it further on data from your problem
-- Chronos-2 can take other series as covariates, such as reporting
-  delays
 ::::
 :::: {.cbox .slate}
 **What we did**
