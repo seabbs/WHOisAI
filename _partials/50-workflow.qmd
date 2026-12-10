@@ -10,7 +10,7 @@ steps to earlier ones, such as identifiability issues leading to more data
 or a simpler or more complex model."}
 
 :::: {.sitem .teal}
-**Nine steps with feedback loops.** Later decisions change earlier choices
+**Nine steps with feedback loops**
 ::::
 
 ::: {.attribution}

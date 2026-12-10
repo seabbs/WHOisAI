@@ -120,3 +120,4 @@ In the order I sent them.
 1. Cut "Chronos-2 can take other series as covariates, such as reporting delays" from the fine-tuning slide.
 1. Cut "Robots do like a spurious issue".
 1. Cut "By hand they are slow to write, hard to share and need expertise".
+1. Cut "Later decisions change earlier choices".
